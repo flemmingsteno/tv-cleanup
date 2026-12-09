@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.tv.quickpanel">
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <!-- granted via adb (pm grant): lets KeyService see volume key presses/releases in the system log -->
+  <uses-permission android:name="android.permission.READ_LOGS"/>
+  <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA"/>
+  <queries>
+    <package android:name="com.valvesoftware.steamlink"/>
+    <package android:name="com.google.android.apps.mediashell"/>
+    <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/></intent>
+    <!-- any launchable app, so remote buttons can be rebound to open it -->
+    <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent>
+    <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+  </queries>
+  <application android:label="@string/app_name" android:icon="@drawable/ic_launcher" android:banner="@drawable/banner" android:theme="@style/Panel" android:allowBackup="false">
+    <activity android:name=".PanelActivity" android:exported="true" android:launchMode="singleTask"
+        android:excludeFromRecents="true" android:taskAffinity=""
+        android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <service android:name=".KeyService" android:exported="true" android:label="Quick Panel button"
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/key_service"/>
+    </service>
+  </application>
+</manifest>

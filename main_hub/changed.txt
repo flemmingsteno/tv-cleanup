@@ -1,0 +1,35 @@
+# Parents' Sony: packages disabled with `pm disable-user --user 0` (restore.sh re-enables all). One per line, date + why.
+com.google.android.tvlauncher  # 2026-12-08 old home, replaced by Hjem
+tv.samba.ssm  # 2026-12-09 Samba TV: recognises what's on screen (viewing profile)
+com.sony.dtv.interactivetvutil.output  # 2026-12-09 Sony action/app/voice log collector (output part)
+com.sony.dtv.interactivetvutil  # 2026-12-09 Sony action/app/voice log collectors [persistent: also pm uninstall -k --user 0, 2026-12-09]
+com.sonyericsson.idd.agent  # 2026-12-09 Sony IDD usage-data agent
+com.sony.dtv.sonybugreportsys  # 2026-12-09 Sony bug report sender
+com.google.android.tv.bugreportsender  # 2026-12-09 Google bug report sender
+com.google.android.feedback  # 2026-12-09 Google feedback/crash reports
+com.sony.dtv.promos  # 2026-12-09 Sony promotions/ads
+com.sony.dtv.sonyselect  # 2026-12-09 Sony Select app promos (+Netflix promo)
+com.google.android.tvrecommendations  # 2026-12-09 recommendation feeds (old launcher gone)
+com.google.android.tv.assistant  # 2026-12-09 voice: Google TV assistant (parents don't want voice)
+com.google.android.katniss  # 2026-12-09 voice: Google Assistant / voice search, remote mic button
+com.sony.dtv.assistantadapter  # 2026-12-09 voice: Sony assistant adapter (mic mute receiver)
+com.sony.dtv.seeds.iot.remotestart  # 2026-12-09 remote start over network (parents don't use)
+com.sony.dtv.airplayapp  # 2026-12-09 AirPlay (parents don't use) [persistent: also pm uninstall -k --user 0, 2026-12-09]
+com.sony.dtv.homekit  # 2026-12-09 Apple HomeKit (parents don't use) [persistent: also pm uninstall -k --user 0, 2026-12-09]
+com.google.android.apps.tachyon  # 2026-12-09 Google Meet/Duo, camera+mic (parents don't use)
+com.sony.dtv.b2b.rs232csupport  # 2026-12-09 speed: hotel/pro RS-232 control service, always running
+com.sony.dtv.demosupport  # 2026-12-09 speed: shop demo mode
+com.sony.dtv.demosystemsupport  # 2026-12-09 speed: shop demo mode
+com.sony.dtv.multiscreendemo  # 2026-12-09 speed: shop demo
+com.sony.dtv.youview  # 2026-12-09 speed: YouView (UK only)
+com.sony.dtv.hbbtvplayer  # 2026-12-09 no antenna: HbbTV red button
+com.sony.dtv.reminderservice  # 2026-12-09 no antenna: programme reminders
+com.sony.dtv.recapp  # 2026-12-09 no antenna: USB recording app
+com.sony.dtv.recservice  # 2026-12-09 no antenna: USB recording service
+com.sony.dtv.oadservice  # 2026-12-09 no antenna: firmware over the air (broadcast)
+com.sony.dtv.broadcastservicesetup  # 2026-12-09 no antenna: channel setup service
+com.sony.dtv.broadcastclock.broadcastrequirementcontrol  # 2026-12-09 no antenna: broadcast clock
+com.sony.dtv.broadcastclock.clocksyncservice  # 2026-12-09 no antenna: clock from broadcast (network time used)
+com.sony.dtv.tvinput.tuner  # 2026-12-09 no antenna: tuner TV input (TV-kanaler)
+2026-12-09 com.spocky.projengmenu  UNINSTALLED (adb uninstall; reinstall from Play Store if ever needed) - user: remove Projectivy, Hjem is home
+2026-12-09 setting system dim_screen 0 (was 1) - user: no dimming before the screensaver

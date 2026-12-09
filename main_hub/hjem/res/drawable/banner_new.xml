@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item><shape><gradient android:startColor="#FF14A44D" android:endColor="#FF0B4A2A" android:angle="315"/></shape></item>
+  <item android:gravity="center" android:width="64dp" android:height="64dp" android:drawable="@drawable/ic_home"/>
+</layer-list>

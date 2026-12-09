@@ -1,0 +1,2 @@
+com.google.android.youtube.tvmusic
+com.netflix.ninja

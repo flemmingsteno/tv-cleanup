@@ -1,0 +1,170 @@
+User Ids (Current user: 0):
+  0
+UserState (0):
+  inputMap: inputId -> TvInputState
+    org.videolan.vlc/.PreviewVideoInputService: info: TvInputInfo{id=org.videolan.vlc/.PreviewVideoInputService, pkg=org.videolan.vlc, service=org.videolan.vlc.PreviewVideoInputService}; state: 0
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW2: info: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW2, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}; state: 0
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3: info: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}; state: 1
+    com.sony.dtv.tvinput.tuner/.DvbTerrCableInputService/HW0: info: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbTerrCableInputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbTerrCableInputService}; state: 0
+    com.sony.dtv.tvinput.tuner/.DvbGenSatInputService/HW0: info: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbGenSatInputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbGenSatInputService}; state: 0
+    com.sony.dtv.tvinput.tuner/.DvbRegionAnalogInputService/HW1: info: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbRegionAnalogInputService/HW1, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbRegionAnalogInputService}; state: 0
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW6: info: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW6, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}; state: 2
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HDMI100004: info: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HDMI100004, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}; state: 0
+    com.google.android.videos/.tv.usecase.tvinput.playback.TvInputService: info: TvInputInfo{id=com.google.android.videos/.tv.usecase.tvinput.playback.TvInputService, pkg=com.google.android.videos, service=com.google.android.videos.tv.usecase.tvinput.playback.TvInputService}; state: 0
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW4: info: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW4, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}; state: 0
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW5: info: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW5, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}; state: 1
+    com.google.android.videos/com.google.android.apps.play.movies.tv.usecase.tvinput.playback.VideoPreviewInputService: info: TvInputInfo{id=com.google.android.videos/com.google.android.apps.play.movies.tv.usecase.tvinput.playback.VideoPreviewInputService, pkg=com.google.android.videos, service=com.google.android.apps.play.movies.tv.usecase.tvinput.playback.VideoPreviewInputService}; state: 0
+    com.sony.dtv.tvinput.tuner/.DvbOpv1InputService/HW0: info: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbOpv1InputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbOpv1InputService}; state: 0
+    com.sony.dtv.tvinput.tuner/.DvbPrefSatInputService/HW0: info: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbPrefSatInputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbPrefSatInputService}; state: 0
+    com.skyshowtime.skyshowtime.google/com.peacock.peacocktv.recs.PreviewVideoInputService: info: TvInputInfo{id=com.skyshowtime.skyshowtime.google/com.peacock.peacocktv.recs.PreviewVideoInputService, pkg=com.skyshowtime.skyshowtime.google, service=com.peacock.peacocktv.recs.PreviewVideoInputService}; state: 0
+  packageSet:
+    com.google.android.videos
+    com.sony.dtv.tvinput.tuner
+    com.sony.dtv.tvinput.external
+    org.videolan.vlc
+    com.skyshowtime.skyshowtime.google
+  clientStateMap: ITvInputClient -> ClientState
+    android.os.BinderProxy@320e5cd: com.android.server.tv.TvInputManagerService$ClientState@bad9e31
+      sessionTokens:
+        android.os.Binder@d5ac722
+      clientTokens: android.os.BinderProxy@320e5cd
+      userId: 0
+  serviceStateMap: ComponentName -> ServiceState
+    ComponentInfo{com.sony.dtv.tvinput.tuner/com.sony.dtv.tvinput.tuner.DvbTerrCableInputService}: com.android.server.tv.TvInputManagerService$ServiceState@a057916
+      sessionTokens:
+      service: android.media.tv.ITvInputService$Stub$Proxy@c3d7297
+      callback: com.android.server.tv.TvInputManagerService$ServiceCallback@6ddfc84
+      bound: true
+      reconnecting: false
+    ComponentInfo{com.sony.dtv.tvinput.tuner/com.sony.dtv.tvinput.tuner.DvbPrefSatInputService}: com.android.server.tv.TvInputManagerService$ServiceState@18cec6d
+      sessionTokens:
+      service: android.media.tv.ITvInputService$Stub$Proxy@25810a2
+      callback: com.android.server.tv.TvInputManagerService$ServiceCallback@3dca133
+      bound: true
+      reconnecting: false
+    ComponentInfo{com.sony.dtv.tvinput.external/com.sony.dtv.tvinput.external.ExternalTvInputService}: com.android.server.tv.TvInputManagerService$ServiceState@e805cf0
+      sessionTokens:
+        android.os.Binder@d5ac722
+      service: android.media.tv.ITvInputService$Stub$Proxy@a98e269
+      callback: com.android.server.tv.TvInputManagerService$ServiceCallback@e4a94ee
+      bound: true
+      reconnecting: false
+    ComponentInfo{com.sony.dtv.tvinput.tuner/com.sony.dtv.tvinput.tuner.DvbRegionAnalogInputService}: com.android.server.tv.TvInputManagerService$ServiceState@d361d8f
+      sessionTokens:
+      service: android.media.tv.ITvInputService$Stub$Proxy@8a6581c
+      callback: com.android.server.tv.TvInputManagerService$ServiceCallback@f543c25
+      bound: true
+      reconnecting: false
+    ComponentInfo{com.sony.dtv.tvinput.tuner/com.sony.dtv.tvinput.tuner.DvbGenSatInputService}: com.android.server.tv.TvInputManagerService$ServiceState@acf11fa
+      sessionTokens:
+      service: android.media.tv.ITvInputService$Stub$Proxy@30103ab
+      callback: com.android.server.tv.TvInputManagerService$ServiceCallback@7ceda08
+      bound: true
+      reconnecting: false
+    ComponentInfo{com.sony.dtv.tvinput.tuner/com.sony.dtv.tvinput.tuner.DvbOpv1InputService}: com.android.server.tv.TvInputManagerService$ServiceState@3b175a1
+      sessionTokens:
+      service: android.media.tv.ITvInputService$Stub$Proxy@fec53c6
+      callback: com.android.server.tv.TvInputManagerService$ServiceCallback@a4a2f87
+      bound: true
+      reconnecting: false
+  sessionStateMap: ITvInputSession -> SessionState
+    android.os.Binder@d5ac722: com.android.server.tv.TvInputManagerService$SessionState@57b8eb4
+      inputId: com.sony.dtv.tvinput.external/.ExternalTvInputService/HDMI100004
+      client: android.media.tv.ITvInputClient$Stub$Proxy@e4ecadd
+      seq: 0
+      callingUid: 10027
+      userId: 0
+      sessionToken: android.os.Binder@d5ac722
+      session: android.media.tv.ITvInputSession$Stub$Proxy@d49e652
+      logUri: null
+      hardwareSessionToken: null
+  mCallbacks:
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@2103d23
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@f9ce220
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@77237d9
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@37c159e
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@9f887f
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@be004c
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@bc57895
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@60fedaa
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@aae2d9b
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@ef0d538
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@ed20911
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@2573a76
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@380877
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@d7a0ce4
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@93d254d
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@6f48802
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@b1ab513
+    android.media.tv.TvInputManager$2@8dba515
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@d3d1350
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@ec3c949
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@827224e
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@b718f6f
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@7e8147c
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@7f6b105
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@cd7155a
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@db1b38b
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@1dffc68
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@bb65881
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@612d26
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@685fd67
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@eec7714
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@46efbbd
+    android.media.tv.ITvInputManagerCallback$Stub$Proxy@522f5b2
+  mainSessionToken: android.os.Binder@d5ac722
+TvInputHardwareManager Info:
+  mConnections: deviceId -> Connection
+    0: Connection{ mHardwareInfo: TvInputHardwareInfo {id=0, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    1: Connection{ mHardwareInfo: TvInputHardwareInfo {id=1, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    2: Connection{ mHardwareInfo: TvInputHardwareInfo {id=2, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=1, cable_connection_status=2}, mInfo: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HDMI100004, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}, mCallback: android.media.tv.ITvInputHardwareCallback$Stub$Proxy@6b0903, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: 1000, mResolvedUserId: 0 }
+    3: Connection{ mHardwareInfo: TvInputHardwareInfo {id=3, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=2, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    4: Connection{ mHardwareInfo: TvInputHardwareInfo {id=4, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=3, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    5: Connection{ mHardwareInfo: TvInputHardwareInfo {id=5, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=4, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    6: Connection{ mHardwareInfo: TvInputHardwareInfo {id=6, type=3, audio_type=-2147450880, audio_addr=, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [], mCallingUid: null, mResolvedUserId: null }
+    7: Connection{ mHardwareInfo: TvInputHardwareInfo {id=7, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    8: Connection{ mHardwareInfo: TvInputHardwareInfo {id=8, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    9: Connection{ mHardwareInfo: TvInputHardwareInfo {id=9, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=1, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    10: Connection{ mHardwareInfo: TvInputHardwareInfo {id=10, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=2, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    11: Connection{ mHardwareInfo: TvInputHardwareInfo {id=11, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=3, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    12: Connection{ mHardwareInfo: TvInputHardwareInfo {id=12, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=4, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [TvStreamConfig {mStreamId=0;mType=1;mGeneration=1}, TvStreamConfig {mStreamId=1;mType=1;mGeneration=1}], mCallingUid: null, mResolvedUserId: null }
+    13: Connection{ mHardwareInfo: TvInputHardwareInfo {id=13, type=3, audio_type=-2147450880, audio_addr=, cable_connection_status=2}, mInfo: null, mCallback: null, mConfigs: [], mCallingUid: null, mResolvedUserId: null }
+  mHardwareList:
+    TvInputHardwareInfo {id=0, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}
+    TvInputHardwareInfo {id=1, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}
+    TvInputHardwareInfo {id=2, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=1, cable_connection_status=2}
+    TvInputHardwareInfo {id=3, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=2, cable_connection_status=2}
+    TvInputHardwareInfo {id=4, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=3, cable_connection_status=2}
+    TvInputHardwareInfo {id=5, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=4, cable_connection_status=2}
+    TvInputHardwareInfo {id=6, type=3, audio_type=-2147450880, audio_addr=, cable_connection_status=2}
+    TvInputHardwareInfo {id=7, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}
+    TvInputHardwareInfo {id=8, type=2, audio_type=-2147467264, audio_addr=, cable_connection_status=2}
+    TvInputHardwareInfo {id=9, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=1, cable_connection_status=2}
+    TvInputHardwareInfo {id=10, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=2, cable_connection_status=2}
+    TvInputHardwareInfo {id=11, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=3, cable_connection_status=2}
+    TvInputHardwareInfo {id=12, type=9, audio_type=-2147483616, audio_addr=, hdmi_port=4, cable_connection_status=2}
+    TvInputHardwareInfo {id=13, type=3, audio_type=-2147450880, audio_addr=, cable_connection_status=2}
+  mHdmiDeviceList:
+    CEC: logical_address: 0x04 device_type: 4 vendor_id: 524358 display_name: PlayStation 5 power_status: 0 physical_address: 0x1000 port_id: 1
+  mHardwareInputIdMap: deviceId -> inputId
+    0: com.sony.dtv.tvinput.tuner/.DvbOpv1InputService/HW0
+    1: com.sony.dtv.tvinput.tuner/.DvbRegionAnalogInputService/HW1
+    2: com.sony.dtv.tvinput.external/.ExternalTvInputService/HW2
+    3: com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3
+    4: com.sony.dtv.tvinput.external/.ExternalTvInputService/HW4
+    5: com.sony.dtv.tvinput.external/.ExternalTvInputService/HW5
+    6: com.sony.dtv.tvinput.external/.ExternalTvInputService/HW6
+  mHdmiInputIdMap: id -> inputId
+    4: com.sony.dtv.tvinput.external/.ExternalTvInputService/HDMI100004
+  mInputMap: inputId -> inputInfo
+    com.sony.dtv.tvinput.tuner/.DvbOpv1InputService/HW0: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbOpv1InputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbOpv1InputService}
+    com.sony.dtv.tvinput.tuner/.DvbPrefSatInputService/HW0: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbPrefSatInputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbPrefSatInputService}
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HDMI100004: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HDMI100004, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW2: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW2, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW4: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW4, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW5: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW5, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}
+    com.sony.dtv.tvinput.external/.ExternalTvInputService/HW6: TvInputInfo{id=com.sony.dtv.tvinput.external/.ExternalTvInputService/HW6, pkg=com.sony.dtv.tvinput.external, service=com.sony.dtv.tvinput.external.ExternalTvInputService}
+    com.sony.dtv.tvinput.tuner/.DvbRegionAnalogInputService/HW1: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbRegionAnalogInputService/HW1, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbRegionAnalogInputService}
+    com.sony.dtv.tvinput.tuner/.DvbGenSatInputService/HW0: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbGenSatInputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbGenSatInputService}
+    com.sony.dtv.tvinput.tuner/.DvbTerrCableInputService/HW0: TvInputInfo{id=com.sony.dtv.tvinput.tuner/.DvbTerrCableInputService/HW0, pkg=com.sony.dtv.tvinput.tuner, service=com.sony.dtv.tvinput.tuner.DvbTerrCableInputService}

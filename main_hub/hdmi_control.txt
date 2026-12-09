@@ -1,0 +1,283 @@
+mProhibitMode: false
+mPowerStatus: 0
+System_settings:
+  mHdmiControlEnabled: true
+  mMhlInputChangeEnabled: true
+  mSystemAudioActivated: true
+  mHdmiCecVolumeControlEnabled true
+mMhlController: 
+mPortInfo:
+  port_id: 1, type: HDMI_IN, address: 0x1000, cec: true, arc: false, mhl: false
+  port_id: 2, type: HDMI_IN, address: 0x2000, cec: true, arc: false, mhl: false
+  port_id: 3, type: HDMI_IN, address: 0x3000, cec: true, arc: true, mhl: false
+  port_id: 4, type: HDMI_IN, address: 0x4000, cec: true, arc: false, mhl: false
+mCecController: 
+  HdmiCecLocalDevice #0:
+    mDeviceType: 0
+    mAddress: 0
+    mPreferredAddress: 0
+    mDeviceInfo: CEC: logical_address: 0x00 device_type: 0 vendor_id: 524358 display_name: TV power_status: 0 physical_address: 0x0000 port_id: -1
+    mActiveSource: (0x04, 0x1000)
+    mActiveRoutingPath: 0x1000
+    mArcEstablished: true
+    mArcFeatureEnabled: {1=false, 2=false, 3=true, 4=false}
+    mSystemAudioMute: false
+    mSystemAudioControlFeatureEnabled: true
+    mAutoDeviceOff: true
+    mAutoWakeup: true
+    mPrevPortId: -1
+    CEC devices:
+      CEC: logical_address: 0x00 device_type: 0 vendor_id: 524358 display_name: TV power_status: 0 physical_address: 0x0000 port_id: -1
+      CEC: logical_address: 0x04 device_type: 4 vendor_id: 524358 display_name: PlayStation 5 power_status: 0 physical_address: 0x1000 port_id: 1
+      CEC: logical_address: 0x05 device_type: 5 vendor_id: 3075 display_name: POWERNODE 2i power_status: 0 physical_address: 0x3000 port_id: 3
+  CEC message history:
+    [S] time=2026-12-08 17:43:51 message=<Device Vendor Id> 0F:87:08:00:46
+    [S] time=2026-12-08 17:43:51 message=<Active Source> 0F:82:00:00
+    [R] time=2026-12-08 17:43:52 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:52 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:43:52 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:52 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:43:52 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:43:53 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:53 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:43:53 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:43:53 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:43:54 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:54 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:43:54 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:43:55 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:55 message=<Feature Abort> 05:00:C0:01
+    [S] time=2026-12-08 17:43:55 message=<Give Physical Address> 05:83
+    [R] time=2026-12-08 17:43:55 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:43:55 message=<Report Physical Address> 5F:84:30:00:05
+    [S] time=2026-12-08 17:43:55 message=<Give Physical Address> 04:83
+    [R] time=2026-12-08 17:43:55 message=<Report Physical Address> 4F:84:10:00:04
+    [S] time=2026-12-08 17:43:55 message=<Give Osd Name> 05:46
+    [R] time=2026-12-08 17:43:56 message=<Set Osd Name> 50:47 <Redacted len=12>
+    [S] time=2026-12-08 17:43:56 message=<Give Osd Name> 04:46
+    [R] time=2026-12-08 17:43:56 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:56 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:43:56 message=<Set Osd Name> 40:47 <Redacted len=13>
+    [S] time=2026-12-08 17:43:56 message=<Feature Abort> 04:00:47:00
+    [S] time=2026-12-08 17:43:57 message=<Report Physical Address> 0F:84:00:00:00
+    [S] time=2026-12-08 17:43:57 message=<Device Vendor Id> 0F:87:08:00:46
+    [S] time=2026-12-08 17:43:57 message=<Active Source> 0F:82:00:00
+    [R] time=2026-12-08 17:43:58 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:58 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:43:59 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:43:59 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:43:59 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:43:59 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:44:00 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:00 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:44:00 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:44:01 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:01 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:44:02 message=<Feature Abort> 50:00:00:00
+    [S] time=2026-12-08 17:44:02 message=<Give Physical Address> 05:83
+    [R] time=2026-12-08 17:44:02 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:02 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:44:02 message=<Report Physical Address> 5F:84:30:00:05
+    [S] time=2026-12-08 17:44:02 message=<Give Physical Address> 04:83
+    [R] time=2026-12-08 17:44:02 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:44:02 message=<Report Physical Address> 4F:84:10:00:04
+    [S] time=2026-12-08 17:44:02 message=<Give Osd Name> 05:46
+    [R] time=2026-12-08 17:44:03 message=<Set Osd Name> 50:47 <Redacted len=12>
+    [S] time=2026-12-08 17:44:03 message=<Give Osd Name> 04:46
+    [R] time=2026-12-08 17:44:03 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:03 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:44:04 message=<Set Osd Name> 40:47 <Redacted len=13>
+    [S] time=2026-12-08 17:44:04 message=<Give Device Vendor Id> 05:8C
+    [R] time=2026-12-08 17:44:04 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:44:04 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:04 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:44:05 message=<Device Vendor Id> 5F:87:00:0C:03
+    [S] time=2026-12-08 17:44:05 message=<Give Device Vendor Id> 04:8C
+    [R] time=2026-12-08 17:44:05 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:44:05 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:05 message=<Feature Abort> 05:00:C0:01
+    [R] time=2026-12-08 17:44:05 message=<Device Vendor Id> 4F:87:08:00:46
+    [S] time=2026-12-08 17:44:05 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:44:05 message=<Feature Abort> 50:00:00:00
+    [R] time=2026-12-08 17:44:05 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:44:05 message=<Give Device Power Status> 04:8F
+    [R] time=2026-12-08 17:44:06 message=<Report Power Status> 40:90:01
+    [S] time=2026-12-08 17:44:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:44:06 message=<Give Device Power Status> 05:8F
+    [S] time=2026-12-08 17:44:06 message=<Give System Audio Mode Status> 05:7D
+    [S] time=2026-12-08 17:44:06 message=<Request ARC Initiation> 05:C3
+    [R] time=2026-12-08 17:44:07 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:07 message=<Request Short Audio Descriptor> 05:A4:0A:0F
+    [S] time=2026-12-08 17:44:07 message=<Report ARC Initiated> 05:C1
+    [R] time=2026-12-08 17:44:08 message=<Report Power Status> 40:90:01
+    [S] time=2026-12-08 17:44:09 message=<System Audio Mode Request> 05:70:00:00
+    [S] time=2026-12-08 17:44:09 message=<Vendor Command With Id> 05:A0:08:00:46:00:30:00
+    [R] time=2026-12-08 17:44:09 message=<Report Power Status> 50:90:00
+    [R] time=2026-12-08 17:44:09 message=<System Audio Mode Status> 50:7E:01
+    [R] time=2026-12-08 17:44:09 message=<Initiate ARC> 50:C0
+    [S] time=2026-12-08 17:44:09 message=<Report ARC Initiated> 05:C1
+    [R] time=2026-12-08 17:44:09 message=<Feature Abort> 50:00:A4:03
+    [R] time=2026-12-08 17:44:09 message=<Set System Audio Mode> 50:72:01
+    [S] time=2026-12-08 17:44:09 message=<Give Audio Status> 05:71
+    [R] time=2026-12-08 17:44:09 message=<Feature Abort> 50:00:A0:00
+    [R] time=2026-12-08 17:44:10 message=<Report Audio Status> 50:7A:8F
+    [S] time=2026-12-08 17:44:12 message=<Give Device Power Status> 04:8F
+    [R] time=2026-12-08 17:44:12 message=<Report Power Status> 40:90:01
+    [S] time=2026-12-08 17:44:12 message=<User Control Pressed> 04:44 <Redacted len=1>
+    [S] time=2026-12-08 17:44:12 message=<User Control Release> 04:45
+    [S] time=2026-12-08 17:44:12 message=<User Control Pressed> 04:44 <Redacted len=1>
+    [S] time=2026-12-08 17:44:12 message=<User Control Release> 04:45
+    [S] time=2026-12-08 17:44:12 message=<Give Audio Status> 05:71
+    [R] time=2026-12-08 17:44:13 message=<Report Audio Status> 50:7A:8F
+    [S] time=2026-12-08 17:44:13 message=<User Control Pressed> 05:44 <Redacted len=1>
+    [S] time=2026-12-08 17:44:13 message=<User Control Release> 05:45
+    [R] time=2026-12-08 17:44:13 message=<Report Audio Status> 50:7A:0F
+    [H] time=2026-12-08 17:44:14 hotplug port=1 connected=true
+    [S] time=2026-12-08 17:44:14 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:01:00:00:00:00
+    [R] time=2026-12-08 17:44:14 message=<Report Physical Address> 4F:84:10:00:04
+    [S] time=2026-12-08 17:44:14 message=<Give Osd Name> 04:46
+    [R] time=2026-12-08 17:44:14 message=<Device Vendor Id> 4F:87:08:00:46
+    [R] time=2026-12-08 17:44:15 message=<Set Osd Name> 40:47 <Redacted len=13>
+    [S] time=2026-12-08 17:44:15 message=<Give Device Vendor Id> 04:8C
+    [R] time=2026-12-08 17:44:15 message=<Device Vendor Id> 4F:87:08:00:46
+    [S] time=2026-12-08 17:44:17 message=<Give Device Power Status> 04:8F
+    [R] time=2026-12-08 17:44:17 message=<Report Physical Address> 4F:84:10:00:04
+    [S] time=2026-12-08 17:44:17 message=<Give Osd Name> 04:46
+    [R] time=2026-12-08 17:44:17 message=<Device Vendor Id> 4F:87:08:00:46
+    [R] time=2026-12-08 17:44:17 message=<Report Power Status> 40:90:00
+    [S] time=2026-12-08 17:44:17 message=<Set Stream Path> 0F:86:10:00
+    [R] time=2026-12-08 17:44:18 message=<Set Osd Name> 40:47 <Redacted len=13>
+    [S] time=2026-12-08 17:44:18 message=<Give Device Vendor Id> 04:8C
+    [R] time=2026-12-08 17:44:18 message=<Device Vendor Id> 4F:87:08:00:46
+    [S] time=2026-12-08 17:44:22 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [R] time=2026-12-08 17:44:22 message=<Text View On> 40:0D
+    [R] time=2026-12-08 17:44:22 message=<Active Source> 4F:82:10:00
+    [R] time=2026-12-08 17:44:22 message=<Menu Status> 40:8E:00
+    [R] time=2026-12-08 17:44:22 message=<Give Device Power Status> 40:8F
+    [S] time=2026-12-08 17:44:22 message=<Report Power Status> 04:90:00
+    [S] time=2026-12-08 17:44:22 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [S] time=2026-12-08 17:44:23 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [S] time=2026-12-08 17:44:23 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [S] time=2026-12-08 17:44:28 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:10:01:00:00:00:00
+    [S] time=2026-12-08 17:44:29 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:10:01:00:00:00:00
+    [S] time=2026-12-08 17:44:30 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:10:01:00:00:00:00
+    [S] time=2026-12-08 17:44:33 message=<Active Source> 0F:82:00:00
+    [S] time=2026-12-08 17:45:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:45:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:45:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:45:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:46:00 message=<Vendor Command With Id> 05:A0:08:00:46:00:33:00
+    [R] time=2026-12-08 17:46:01 message=<Feature Abort> 50:00:A0:00
+    [S] time=2026-12-08 17:46:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:46:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:46:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:46:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:47:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:47:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:47:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:47:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:47:13 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:10:01:00:00:00:00
+    [S] time=2026-12-08 17:47:14 message=<Give Device Power Status> 04:8F
+    [R] time=2026-12-08 17:47:14 message=<Report Power Status> 40:90:00
+    [S] time=2026-12-08 17:47:14 message=<Set Stream Path> 0F:86:10:00
+    [S] time=2026-12-08 17:47:14 message=<Give Device Power Status> 04:8F
+    [R] time=2026-12-08 17:47:14 message=<Active Source> 4F:82:10:00
+    [R] time=2026-12-08 17:47:15 message=<Menu Status> 40:8E:00
+    [S] time=2026-12-08 17:47:15 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [R] time=2026-12-08 17:47:15 message=<Report Power Status> 40:90:00
+    [S] time=2026-12-08 17:47:15 message=<Set Stream Path> 0F:86:10:00
+    [S] time=2026-12-08 17:47:16 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [R] time=2026-12-08 17:47:16 message=<Active Source> 4F:82:10:00
+    [S] time=2026-12-08 17:47:16 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [S] time=2026-12-08 17:47:16 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [R] time=2026-12-08 17:47:16 message=<Menu Status> 40:8E:00
+    [R] time=2026-12-08 17:47:21 message=<Text View On> 40:0D
+    [R] time=2026-12-08 17:47:21 message=<Active Source> 4F:82:10:00
+    [R] time=2026-12-08 17:47:21 message=<Menu Status> 40:8E:00
+    [R] time=2026-12-08 17:47:21 message=<Give Device Power Status> 40:8F
+    [S] time=2026-12-08 17:47:21 message=<Report Power Status> 04:90:00
+    [R] time=2026-12-08 17:47:35 message=<Text View On> 40:0D
+    [R] time=2026-12-08 17:47:35 message=<Active Source> 4F:82:10:00
+    [R] time=2026-12-08 17:47:35 message=<Menu Status> 40:8E:00
+    [R] time=2026-12-08 17:47:35 message=<Give Device Power Status> 40:8F
+    [S] time=2026-12-08 17:47:35 message=<Report Power Status> 04:90:00
+    [S] time=2026-12-08 17:48:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:48:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:48:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:48:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:49:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:49:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:49:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:49:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:49:33 message=<Active Source> 0F:82:00:00
+    [S] time=2026-12-08 17:50:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:50:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:50:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:50:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:51:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:51:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:51:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:51:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:52:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:52:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:52:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:52:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:52:37 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:10:01:00:00:00:00
+    [S] time=2026-12-08 17:53:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:53:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:53:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:53:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:53:55 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:53:56 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:01:00:00:00:00
+    [R] time=2026-12-08 17:53:56 message=<Report Power Status> 40:90:00
+    [S] time=2026-12-08 17:53:56 message=<Set Stream Path> 0F:86:10:00
+    [R] time=2026-12-08 17:53:56 message=<Active Source> 4F:82:10:00
+    [S] time=2026-12-08 17:53:56 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [R] time=2026-12-08 17:53:57 message=<Menu Status> 40:8E:00
+    [S] time=2026-12-08 17:53:57 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [S] time=2026-12-08 17:53:57 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [S] time=2026-12-08 17:53:57 message=<Vendor Command With Id> 0F:A0:08:00:46:00:13:00:10:00:40:50:00:00:00:00
+    [S] time=2026-12-08 17:54:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:54:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:54:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:54:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:55:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:55:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:55:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:55:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:56:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:56:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:56:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:56:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:57:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:57:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:57:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:57:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:58:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:58:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:58:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:58:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 17:59:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 17:59:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 17:59:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 17:59:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 18:00:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 18:00:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 18:00:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 18:00:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 18:01:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 18:01:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 18:01:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 18:01:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 18:02:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 18:02:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 18:02:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 18:02:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 18:03:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 18:03:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 18:03:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 18:03:06 message=<Report Power Status> 50:90:00
+    [S] time=2026-12-08 18:04:06 message=<Give Device Power Status> 04:8F
+    [S] time=2026-12-08 18:04:06 message=<Give Device Power Status> 05:8F
+    [R] time=2026-12-08 18:04:06 message=<Report Power Status> 40:90:00
+    [R] time=2026-12-08 18:04:06 message=<Report Power Status> 50:90:00

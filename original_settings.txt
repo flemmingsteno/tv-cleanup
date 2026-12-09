@@ -1,0 +1,7 @@
+window_animation_scale 1.0
+transition_animation_scale 1.0
+animator_duration_scale null
+screensaver_components com.google.android.apps.tv.dreamx/.service.Backdrop
+enabled_accessibility_services com.spocky.projengmenu/com.spocky.projengmenu.services.ProjectivyAccessibilityService
+location_mode 0
+tcl_app_settings_network_standby true

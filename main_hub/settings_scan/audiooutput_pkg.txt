@@ -1,0 +1,129 @@
+Receiver Resolver Table:
+  Non-Data Actions:
+      android.intent.action.LOCKED_BOOT_COMPLETED:
+        f826833 com.sony.dtv.audiooutput/.BroadcastIntentReceiver filter 581f039
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.BOOT_COMPLETED:
+        f826833 com.sony.dtv.audiooutput/.BroadcastIntentReceiver filter 581f039
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Category: "android.intent.category.DEFAULT"
+
+Service Resolver Table:
+  Non-Data Actions:
+      com.sony.dtv.audiooutput.intent.action.CheckOutputDevice:
+        b817f0 com.sony.dtv.audiooutput/.AudioOutputService filter 49ad67e
+          Action: "com.sony.dtv.audiooutput.IAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.MtkTVCallbackForAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.StreamMuteOff"
+          Action: "com.sony.dtv.audiooutput.intent.action.CheckOutputDevice"
+          Action: "com.sony.dtv.audiooutput.intent.action.StartAudioOutputService"
+      com.sony.dtv.audiooutput.intent.action.MtkTVCallbackForAudioOutputService:
+        b817f0 com.sony.dtv.audiooutput/.AudioOutputService filter 49ad67e
+          Action: "com.sony.dtv.audiooutput.IAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.MtkTVCallbackForAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.StreamMuteOff"
+          Action: "com.sony.dtv.audiooutput.intent.action.CheckOutputDevice"
+          Action: "com.sony.dtv.audiooutput.intent.action.StartAudioOutputService"
+      com.sony.dtv.audiooutput.IAudioOutputService:
+        b817f0 com.sony.dtv.audiooutput/.AudioOutputService filter 49ad67e
+          Action: "com.sony.dtv.audiooutput.IAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.MtkTVCallbackForAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.StreamMuteOff"
+          Action: "com.sony.dtv.audiooutput.intent.action.CheckOutputDevice"
+          Action: "com.sony.dtv.audiooutput.intent.action.StartAudioOutputService"
+      com.sony.dtv.audiooutput.intent.action.StartAudioOutputService:
+        b817f0 com.sony.dtv.audiooutput/.AudioOutputService filter 49ad67e
+          Action: "com.sony.dtv.audiooutput.IAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.MtkTVCallbackForAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.StreamMuteOff"
+          Action: "com.sony.dtv.audiooutput.intent.action.CheckOutputDevice"
+          Action: "com.sony.dtv.audiooutput.intent.action.StartAudioOutputService"
+      com.sony.dtv.audiooutput.intent.action.StreamMuteOff:
+        b817f0 com.sony.dtv.audiooutput/.AudioOutputService filter 49ad67e
+          Action: "com.sony.dtv.audiooutput.IAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.MtkTVCallbackForAudioOutputService"
+          Action: "com.sony.dtv.audiooutput.intent.action.StreamMuteOff"
+          Action: "com.sony.dtv.audiooutput.intent.action.CheckOutputDevice"
+          Action: "com.sony.dtv.audiooutput.intent.action.StartAudioOutputService"
+
+Key Set Manager:
+  [com.sony.dtv.audiooutput]
+      Signing KeySets: 1
+
+Packages:
+  Package [com.sony.dtv.audiooutput] (2938183):
+    userId=10081
+    pkg=Package{8963f00 com.sony.dtv.audiooutput}
+    codePath=/system/app/AudioOutputService
+    resourcePath=/system/app/AudioOutputService
+    legacyNativeLibraryDir=/system/app/AudioOutputService/lib
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    versionCode=29 minSdk=29 targetSdk=29
+    versionName=10
+    splits=[base]
+    apkSigningVersion=3
+    applicationInfo=ApplicationInfo{92b0339 com.sony.dtv.audiooutput}
+    flags=[ SYSTEM HAS_CODE PERSISTENT ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE DIRECT_BOOT_AWARE ]
+    dataDir=/data/user/0/com.sony.dtv.audiooutput
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesLibraries:
+      com.mediatek.twoworlds.tv
+    usesLibraryFiles:
+      /vendor/framework/com.mediatek.twoworlds.tv.jar
+    timeStamp=2009-01-01 01:00:00
+    firstInstallTime=2008-12-31 16:00:00
+    lastUpdateTime=2009-01-01 01:00:00
+    signatures=PackageSignatures{961ed7e version:3, signatures:[cfab4b3a], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ SYSTEM HAS_CODE PERSISTENT ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    requested permissions:
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.MODIFY_AUDIO_ROUTING
+      android.permission.HDMI_CEC
+      com.sony.dtv.settingsprovider.permission.READ_SETTINGS
+      android.permission.INTERACT_ACROSS_USERS
+    install permissions:
+      android.permission.MODIFY_AUDIO_ROUTING: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      com.sony.dtv.settingsprovider.permission.READ_SETTINGS: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      android.permission.HDMI_CEC: granted=true
+    User 0: ceDataInode=-4294723763 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      runtime permissions:
+
+Package Changes:
+  Sequence number=23
+  User 0:
+    seq=4, package=com.google.android.gms
+    seq=6, package=com.sony.dtv.livingfit
+    seq=8, package=com.google.android.apps.tachyon
+    seq=9, package=com.netflix.ninja
+    seq=16, package=com.android.shell
+    seq=22, package=com.google.android.tvrecommendations
+
+
+Dexopt state:
+  [com.sony.dtv.audiooutput]
+    path: /system/app/AudioOutputService/AudioOutputService.apk
+      arm: [status=speed-profile] [reason=bg-dexopt]
+
+
+Compiler stats:
+  [com.sony.dtv.audiooutput]
+     AudioOutputService.apk - 198
+
+Active APEX packages:
+
+
+Inactive APEX packages:
+
+
+Factory APEX packages:
+
+
+  APEX session state:

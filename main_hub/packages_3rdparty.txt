@@ -1,0 +1,16 @@
+package:com.disney.disneyplus
+package:com.esaba.downloader
+package:com.google.android.apps.tachyon
+package:com.nbaimd.gametime.nba2011
+package:com.skyshowtime.skyshowtime.google
+package:com.spocky.projengmenu
+package:com.spotify.tv.android
+package:com.stremio.one
+package:com.tcl.browser
+package:com.viaplay.android
+package:de.twokit.castbrowser
+package:dk.dr.tvplayer
+package:dk.tv2.tv2playtv
+package:org.smarttube.stable
+package:org.videolan.vlc
+package:tv.twitch.android.app

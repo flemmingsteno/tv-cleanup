@@ -1,0 +1,6 @@
+package:com.sony.dtv.b2b.softap
+package:com.sony.dtv.b2b.vendorprotocol
+package:com.sony.dtv.seeds.iot
+package:com.sony.dtv.smarthomesettings
+package:com.youview.poa
+package:screnmirroring.com

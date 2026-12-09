@@ -1,0 +1,8 @@
+=== start 2026-11-26 16:45:54
+2026-11-26 16:45:55 DOWN 
+2026-11-26 16:46:17 UP  mWakefulness=Awake  mLastSleepReason=sleep_button mScreenState=ON
+2026-11-26 16:46:37 DOWN 
+2026-11-26 16:46:48 UP  mWakefulness=Awake  mLastSleepReason=power_button mScreenState=ON
+2026-11-26 16:46:54 state mWakefulness=Awake
+2026-11-26 16:49:14 DOWN 
+2026-11-26 16:49:25 UP  mWakefulness=Awake  mLastSleepReason=power_button mScreenState=ON

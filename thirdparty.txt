@@ -1,0 +1,15 @@
+com.esaba.downloader
+com.fgl27.twitch
+com.phlox.tvwebbrowser
+com.s0und.s0undtv
+com.spocky.projengmenu
+com.spotify.tv.android
+com.stremio.one
+com.tcl.browser
+com.valvesoftware.steamlink
+dk.tv2.tv2playtv
+nextapp.fx
+org.smarttube.beta
+org.smarttube.stable
+org.videolan.vlc
+tv.twitch.android.app

@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Forældre-launcher (mockup)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Designed at TV resolution (1920x1080) and scaled to fit the window. */
+  :root { --text:#fff; --muted:rgba(255,255,255,.75); --panel:rgba(12,14,18,.82); --dim:.45; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#000; overflow:hidden; color:var(--text);
+    font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  #stage { position:absolute; width:1920px; height:1080px; left:50%; top:50%; overflow:hidden; background:#111; }
+
+  /* Wallpaper: two layers that crossfade */
+  .bg { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1.6s ease; }
+  .bg.show { opacity:1; }
+  #shade { position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(0,0,0,calc(var(--dim) + .15)) 0%, rgba(0,0,0,var(--dim)) 40%, rgba(0,0,0,calc(var(--dim) + .25)) 100%); }
+  .ts { text-shadow:0 2px 10px rgba(0,0,0,.65); }
+
+  #view { position:absolute; inset:0; }
+  .clock { font-size:120px; font-weight:300; line-height:1; letter-spacing:-2px; }
+  .date { font-size:40px; color:var(--muted); margin-top:12px; text-transform:capitalize; }
+  .greet { font-size:40px; color:var(--muted); }
+  .section { font-size:32px; font-weight:600; margin:0 0 16px 4px; }
+
+  /* Generic tile */
+  .tile { position:relative; flex:none; border-radius:18px; display:flex; align-items:center; justify-content:center;
+    text-align:center; font-weight:700; cursor:pointer; user-select:none; box-shadow:0 8px 24px rgba(0,0,0,.45);
+    outline:0 solid #fff; transition:transform .15s ease, outline-width .15s ease, box-shadow .15s ease; }
+  .tile .sub { position:absolute; bottom:10px; left:0; right:0; font-size:22px; font-weight:500; opacity:.85; }
+  .tile.focus { transform:scale(1.08); outline-width:6px; outline-offset:4px; box-shadow:0 16px 40px rgba(0,0,0,.6); z-index:2; }
+  .tile.util { background:rgba(255,255,255,.16) !important; color:#fff !important; font-weight:600; }
+
+  /* ---- Layout A: apps top-left, clock/weather top-right, inputs bottom-left, small round buttons bottom-right ---- */
+  .A-grid { position:absolute; left:96px; top:80px; display:grid; grid-template-columns:repeat(3,340px); gap:30px; }
+  .A-grid .tile { width:340px; height:200px; font-size:42px; }
+  .A-right { position:absolute; right:72px; top:56px; width:640px; text-align:right; padding:24px 24px 26px;
+    border-radius:32px; cursor:pointer; transition:background .25s, box-shadow .25s; }
+  .A-right.focus { background:rgba(255,255,255,.10); box-shadow:inset 0 0 0 3px rgba(255,255,255,.75); }
+  .A-right .wx-hint { font-size:22px; color:var(--muted); margin-top:16px; opacity:0; transition:opacity .25s; }
+  .A-right.focus .wx-hint { opacity:1; }
+  /* Calm mode: only time/weather stays; everything else fades slowly out, quickly back in */
+  .A-grid, .A-inputs, .A-util, #credit, #devbar { transition:opacity .35s ease; }
+  #stage.ambient .A-grid, #stage.ambient .A-inputs, #stage.ambient .A-util, #stage.ambient #credit { opacity:0; transition:opacity 3s ease; }
+  #stage.ambient .A-right.focus { background:transparent; box-shadow:none; transition:background 3s, box-shadow 3s; }
+  #stage.ambient .A-right .wx-hint { opacity:0; transition:opacity 3s; }
+  #stage #shade { transition:opacity .35s ease; }
+  #stage.ambient #shade { opacity:.55; transition:opacity 3s ease; }
+  .A-right .wx-now { justify-content:flex-end; }
+  .A-right .wx-days { justify-content:flex-end; }
+  .A-inputs { position:absolute; left:96px; bottom:72px; }
+  .A-inputs .row { display:flex; gap:24px; }
+  .A-inputs .tile { width:300px; height:100px; font-size:32px; flex-direction:column; align-items:flex-start; justify-content:center; padding-left:28px; text-align:left; }
+  .A-inputs .tile .sub { position:static; font-size:21px; margin-top:4px; }
+  /* Round buttons: small circles that expand into a labelled pill when focused */
+  .A-util { position:absolute; right:48px; bottom:44px; display:flex; gap:16px; align-items:center; }
+  .A-util .tile { width:68px; height:68px; border-radius:34px; padding:0; justify-content:flex-start; overflow:hidden;
+    font-size:26px; transition:width .22s ease, background .15s, outline-width .15s; }
+  .A-util .tile svg { width:34px; height:34px; margin-left:17px; fill:#fff; flex:none; }
+  .A-util .tile .plabel { margin-left:14px; white-space:nowrap; opacity:0; transition:opacity .15s; }
+  .A-util .tile.focus { width:var(--pill-w, 260px); transform:none; background:#fff !important; color:#111 !important; outline-width:0; }
+  .A-util .tile.focus svg { fill:#111; }
+  .A-util .tile.focus .plabel { opacity:1; transition-delay:.08s; }
+  /* Sizes (user's pick): apps -30%, time/weather -40%, connections -40%, round buttons -50% until focused */
+  /* App arrangements (compare with the bottom bar): */
+  .A-grid.g-left   { left:96px; top:80px; transform:scale(.7); transform-origin:top left; }                 /* a: old, top-left */
+  .A-grid.g-center { left:50%; top:50%; transform:translate(-50%,-50%) scale(.7); transform-origin:center; } /* b: centred 3x3 */
+  .A-grid.g-row    { left:50%; top:50%; transform:translate(-50%,-50%); grid-template-columns:repeat(9,176px); gap:16px; } /* c: one row */
+  .A-grid.g-row .tile { width:176px; height:110px; font-size:23px; border-radius:14px; }
+  .A-grid.g-bento  { left:50%; top:50%; transform:translate(-50%,-50%) scale(.7); transform-origin:center;
+    grid-template-columns:repeat(4,340px); grid-auto-rows:200px; }                                            /* d: one big + 8 small */
+  .A-grid.g-bento .tile:first-child { grid-column:span 2; grid-row:span 2; width:auto; height:auto; font-size:72px; }
+  .A-right  { transform:scale(.6); transform-origin:top right; }
+  .A-inputs { transform:scale(.6); transform-origin:bottom left; }
+  .A-util   { transform:scale(.5); transform-origin:bottom right; transition:transform .25s ease, opacity .35s ease; }
+  .A-util:has(.focus) { transform:scale(1); }
+  #stage.ambient .A-util { transition:transform .25s ease, opacity 3s ease; }
+
+
+  /* ---- Weather (layout A, left column) ---- */
+  .wx { margin-top:26px; }
+  .wx-now { display:flex; align-items:center; gap:18px; }
+  .wx-now svg { width:76px; height:76px; flex:none; }
+  .wx-temp { font-size:72px; font-weight:300; line-height:1; }
+  .wx-desc { font-size:30px; line-height:1.2; }
+  .wx-desc small { display:block; font-size:24px; color:var(--muted); }
+  .wx-days { display:flex; gap:30px; margin-top:18px; }
+  .wx-day { text-align:center; font-size:24px; color:var(--muted); }
+  .wx-day b { display:block; color:#fff; font-weight:600; text-transform:capitalize; }
+  .wx-day svg { display:block; width:44px; height:44px; margin:4px auto; }
+  .wx svg .s { fill:#FFD54A; } .wx svg .c { fill:#E8ECF1; } .wx svg .d { fill:#9FB3C8; } .wx svg .r { stroke:#6EC6FF; stroke-width:2.4; stroke-linecap:round; fill:none; }
+  .wx svg .n { fill:#fff; } .wx svg .z { fill:#FFD54A; }
+
+  /* ---- Layout B: one big row (carousel) ---- */
+  .B-head { position:absolute; left:96px; right:96px; top:72px; display:flex; justify-content:space-between; align-items:flex-start; }
+  .B-band { position:absolute; left:0; right:0; top:390px; height:330px; overflow:visible; }
+  .B-track { position:absolute; left:96px; top:30px; display:flex; gap:36px; transition:transform .3s ease; }
+  .B-track .tile { width:420px; height:240px; font-size:50px; }
+  .B-bottom { position:absolute; left:96px; right:96px; top:770px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .B-bottom .row { display:flex; gap:24px; }
+  .B-bottom .tile { width:280px; height:120px; font-size:30px; }
+  .B-bottom .util .tile { width:230px; height:90px; font-size:26px; }
+  .B-title { position:absolute; left:96px; top:330px; font-size:40px; font-weight:600; }
+
+  /* ---- Layout C: big list ---- */
+  .C-panel { position:absolute; left:0; top:0; bottom:0; width:720px; background:rgba(8,10,14,.72);
+    backdrop-filter:blur(6px); padding:56px 64px; }
+  .C-panel .group { color:var(--muted); font-size:26px; margin:20px 0 8px 4px; text-transform:uppercase; letter-spacing:2px; }
+  .C-item.tile { width:100%; height:56px; border-radius:14px; justify-content:flex-start; padding-left:22px;
+    font-size:34px; font-weight:600; background:transparent !important; color:#fff !important; box-shadow:none; margin-bottom:4px; }
+  .C-item .dot { width:34px; height:34px; border-radius:9px; margin-right:22px; flex:none; }
+  .C-item .sub { position:static; margin-left:auto; margin-right:24px; font-size:24px; width:auto; }
+  .C-item.focus { transform:none; background:rgba(255,255,255,.95) !important; color:#111 !important; outline-width:0; }
+  .C-util { display:flex; gap:12px; position:absolute; left:64px; right:64px; bottom:48px; }
+  .C-util .tile { flex:1; height:70px; font-size:24px; }
+  .C-right { position:absolute; left:820px; right:96px; top:80px; text-align:right; }
+  .C-hero { position:absolute; left:820px; right:96px; bottom:150px; text-align:right; font-size:72px; font-weight:700; }
+  .C-hero small { display:block; font-size:32px; font-weight:400; color:var(--muted); margin-top:8px; }
+
+  #credit { position:absolute; right:48px; bottom:112px; max-width:700px; text-align:right; font-size:18px; color:var(--muted); }
+
+  /* Overlays */
+  .overlay { position:absolute; inset:0; background:rgba(0,0,0,.92); display:none; padding:80px 96px; }
+  .overlay.open { display:block; }
+  .overlay h2 { font-size:56px; font-weight:600; margin:0 0 40px; }
+  #allGrid { display:grid; grid-template-columns:repeat(5,300px); gap:36px 32px; }
+  #allGrid .tile { width:300px; height:150px; font-size:36px; }
+  .hint { position:absolute; bottom:56px; left:96px; font-size:28px; color:var(--muted); }
+
+  #toast { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(.96); background:var(--panel);
+    padding:40px 64px; border-radius:24px; font-size:48px; opacity:0; transition:opacity .25s, transform .25s;
+    pointer-events:none; text-align:center; z-index:20; }
+  #toast.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #toast small { display:block; font-size:26px; color:var(--muted); margin-top:12px; }
+
+
+  /* ---- Settings panel: same look as the user's Quick Panel (~/Documents/GitHub/tv-cleanup/quickpanel) ---- */
+  #qpScrim { position:absolute; inset:0; background:rgba(0,0,0,.35); display:none; z-index:25; }
+  #qp { position:absolute; top:32px; right:48px; width:544px; border-radius:40px; background:rgba(0,0,0,.8);
+    display:none; z-index:26; color:#E3E5E8; transform:translateX(600px); transition:transform .22s cubic-bezier(.2,.8,.2,1); }
+  #qp.open, #qpScrim.open { display:block; }
+  #qp.in { transform:none; }
+  #qp .qp-date { position:absolute; left:30px; top:54px; font-size:25px; color:#C2C6CC; text-transform:capitalize; }
+  #qp .qp-time { position:absolute; left:29px; top:88px; font-size:42px; }
+  #qp .qp-round { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:background .12s, transform .12s; }
+  #qp .qp-round svg { fill:#D5D8DD; }
+  #qp .qp-round.focus { background:#CFDFED; }
+  #qp .qp-round.focus svg { fill:#1B1F26; }
+  #qp .qp-gearlabel { position:absolute; left:326px; top:118px; width:180px; text-align:center; font-size:20px; color:#C2C6CC; visibility:hidden; }
+  #qp .qp-avatar .face { width:48px; height:48px; border-radius:50%; background:#3A4150; display:flex; align-items:center; justify-content:center; }
+  #qp .qp-avatar.focus { transform:scale(1.1); }
+  #qp .qp-tile { position:absolute; width:240px; height:108px; border-radius:26px; background:#272B34; display:flex; align-items:center;
+    padding:0 16px 0 26px; font-size:24px; cursor:pointer; transition:transform .12s, background .12s, box-shadow .12s; }
+  #qp .qp-tile svg { width:30px; height:30px; fill:#D5D8DD; flex:none; }
+  #qp .qp-tile .lbl { margin-left:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #qp .qp-tile .val { display:block; font-size:19px; color:#9AA0A8; margin-top:2px; }
+  #qp .qp-tile.focus { background:#CFDFED; color:#1B1F26; transform:scale(1.03); box-shadow:0 10px 24px rgba(0,0,0,.4); }
+  #qp .qp-tile.focus svg { fill:#1B1F26; }
+  #qp .qp-tile.focus .val { color:#3a4250; }
+  #qp .qp-footer { position:absolute; left:35px; font-size:24px; color:#C2C6CC; }
+
+  /* ---- Edit mode (hold OK) ---- */
+  .tile.empty { background:rgba(255,255,255,.06) !important; color:rgba(255,255,255,.75) !important; box-shadow:none;
+    border:3px dashed rgba(255,255,255,.35); flex-direction:column; font-size:30px; font-weight:600; }
+  .tile.empty .plus { font-size:64px; font-weight:300; line-height:1; margin-bottom:6px; }
+  .tile.empty.focus { background:rgba(255,255,255,.18) !important; color:#fff !important; border-color:#fff; outline-width:0; }
+  .A-grid.editing .tile:not(.moving) { opacity:.45; }
+  .tile.moving { transform:scale(1.12); outline:6px solid #4FC3F7; outline-offset:4px; z-index:5; box-shadow:0 24px 50px rgba(0,0,0,.7); }
+  .tile .arr { position:absolute; width:0; height:0; border:16px solid transparent; }
+  .tile .arr.l { left:-44px; top:50%; margin-top:-16px; border-right-color:#4FC3F7; }
+  .tile .arr.r { right:-44px; top:50%; margin-top:-16px; border-left-color:#4FC3F7; }
+  .tile .arr.u { top:-44px; left:50%; margin-left:-16px; border-bottom-color:#4FC3F7; }
+  .tile .arr.d { bottom:-44px; left:50%; margin-left:-16px; border-top-color:#4FC3F7; }
+  .A-grid.placing .tile.focus { outline-color:#FFB74D; }
+  .tile .badge { position:absolute; top:10px; right:12px; font-size:18px; font-weight:600; padding:3px 10px; border-radius:20px;
+    background:rgba(0,0,0,.55); color:#fff; }
+  #editHint { position:absolute; left:960px; top:790px; transform:translateX(-50%); background:rgba(12,14,18,.9); padding:18px 34px;
+    border-radius:40px; font-size:28px; display:none; z-index:15; white-space:nowrap; }
+  #editHint.show { display:block; }
+  #editHint b { color:#4FC3F7; }
+  #menu { position:absolute; display:none; z-index:28; background:rgba(20,23,29,.97); border-radius:24px; padding:14px; min-width:420px;
+    box-shadow:0 20px 50px rgba(0,0,0,.6); }
+  #menu.open { display:block; }
+  #menu .mtitle { font-size:24px; color:var(--muted); padding:8px 18px 12px; }
+  #menu .mi { font-size:30px; padding:16px 22px; border-radius:14px; cursor:pointer; display:flex; align-items:center; gap:16px; }
+  #menu .mi svg { width:30px; height:30px; fill:currentColor; flex:none; }
+  #menu .mi.focus { background:#fff; color:#111; }
+  #allApps .sub-title { font-size:30px; color:var(--muted); margin:-26px 0 34px; }
+
+  /* ---- Detailed weather ---- */
+  #wxDetail { position:absolute; inset:0; z-index:24; background:rgba(6,9,14,.86); backdrop-filter:blur(14px);
+    opacity:0; pointer-events:none; transition:opacity .3s ease; color:#fff; }
+  #wxDetail.open { opacity:1; pointer-events:auto; }
+  #wxDetail .wd-now { position:absolute; left:96px; top:70px; width:900px; }
+  #wxDetail .wd-town { font-size:34px; color:var(--muted); }
+  #wxDetail .wd-main { display:flex; align-items:center; gap:28px; margin-top:6px; }
+  #wxDetail .wd-main svg { width:150px; height:150px; }
+  #wxDetail .wd-temp { font-size:150px; font-weight:200; line-height:1; letter-spacing:-4px; }
+  #wxDetail .wd-desc { font-size:40px; }
+  #wxDetail .wd-desc small { display:block; font-size:28px; color:var(--muted); margin-top:6px; }
+  #wxDetail .wd-cards { position:absolute; left:96px; top:330px; display:grid; grid-template-columns:repeat(3,280px); gap:20px; }
+  #wxDetail .wd-card { background:rgba(255,255,255,.07); border-radius:22px; padding:18px 22px; height:118px; }
+  #wxDetail .wd-card .k { font-size:21px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; }
+  #wxDetail .wd-card .v { font-size:38px; margin-top:8px; display:flex; align-items:center; gap:12px; }
+  #wxDetail .wd-card .v small { font-size:22px; color:var(--muted); }
+  #wxDetail .wd-card svg.arrow { width:34px; height:34px; fill:#6EC6FF; }
+  #wxDetail .wd-week { position:absolute; left:1060px; right:96px; top:70px; }
+  #wxDetail h3 { font-size:26px; font-weight:600; color:var(--muted); margin:0 0 14px; text-transform:uppercase; letter-spacing:2px; }
+  #wxDetail .wd-day { display:grid; grid-template-columns:120px 56px 70px 60px 1fr 60px; align-items:center; gap:14px; height:66px;
+    font-size:30px; border-top:1px solid rgba(255,255,255,.08); }
+  #wxDetail .wd-day:first-of-type { border-top:0; }
+
+  #wxDetail .wd-day svg { width:48px; height:48px; }
+  #wxDetail .wd-day .pp { font-size:22px; color:#6EC6FF; }
+  #wxDetail .wd-day .lo { color:var(--muted); text-align:right; }
+  #wxDetail .wd-day .bar { height:10px; border-radius:5px; background:rgba(255,255,255,.12); position:relative; }
+  #wxDetail .wd-day .bar i { position:absolute; top:0; bottom:0; border-radius:5px; }
+  #wxDetail .wd-chart { position:absolute; left:96px; right:96px; top:610px; }
+  #wxDetail .wd-attrib { position:absolute; left:96px; top:30px; font-size:18px; color:rgba(255,255,255,.45); }
+  #wxDetail .wd-close { position:absolute; right:96px; top:28px; font-size:22px; color:var(--muted); }
+  .wx svg .s, #wxDetail svg .s { fill:#FFD54A; } #wxDetail svg .c { fill:#E8ECF1; } #wxDetail svg .d { fill:#9FB3C8; }
+  #wxDetail svg .r { stroke:#6EC6FF; stroke-width:2.4; stroke-linecap:round; fill:none; } #wxDetail svg .n { fill:#fff; } #wxDetail svg .z { fill:#FFD54A; }
+
+  /* Mockup-only settings panel */
+  #settings { position:absolute; top:0; right:0; bottom:0; width:760px; background:var(--panel); backdrop-filter:blur(8px);
+    padding:48px 56px; display:none; font-size:26px; overflow:auto; z-index:30; }
+  #settings.open { display:block; }
+  #settings h2 { font-size:42px; margin:0 0 6px; }
+  #settings .note { color:var(--muted); font-size:22px; margin-bottom:20px; }
+  #settings label { display:block; margin:18px 0 8px; color:var(--muted); font-size:23px; }
+  #settings input[type=text], #settings select { width:100%; font-size:26px; padding:9px 14px; border-radius:10px;
+    border:2px solid rgba(255,255,255,.25); background:rgba(0,0,0,.4); color:#fff; }
+  #settings input[type=range] { width:100%; }
+  #settings .checks label { display:flex; align-items:center; gap:14px; margin:8px 0; color:#fff; font-size:25px; }
+  #settings .checks input { width:26px; height:26px; }
+  #settings .btns { display:flex; gap:14px; margin-top:26px; flex-wrap:wrap; }
+  #settings button { font-size:24px; padding:12px 20px; border-radius:12px; border:0; background:#fff; color:#111; cursor:pointer; font-weight:600; }
+  #settings button.secondary { background:rgba(255,255,255,.18); color:#fff; }
+  #status { margin-top:20px; font-size:21px; color:var(--muted); min-height:50px; }
+  #settings :focus { outline:4px solid #fff; outline-offset:2px; }
+
+  #devbar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:8px; align-items:center; padding:6px 10px;
+    font:13px sans-serif; color:#aaa; background:rgba(0,0,0,.6); z-index:40; }
+  #devbar button { font:13px sans-serif; padding:3px 10px; border-radius:6px; border:1px solid #555; background:#222; color:#ddd; cursor:pointer; }
+  #devbar button.on { background:#fff; color:#000; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgA"></div>
+  <div class="bg" id="bgB"></div>
+  <div id="shade"></div>
+  <div id="view"></div>
+  <div id="credit" class="ts"></div>
+
+  <div class="overlay" id="allApps">
+    <h2 id="allTitle">Alle apps</h2>
+    <div class="sub-title" id="allSub"></div>
+    <div id="allGrid"></div>
+    <div class="hint" id="allHint">Hold OK på en app for at tilføje den til forsiden · Tilbage lukker</div>
+  </div>
+
+
+  <div id="qpScrim"></div>
+  <div id="qp"></div>
+  <div id="wxDetail"></div>
+  <div id="menu"></div>
+  <div id="editHint"></div>
+  <div id="toast"></div>
+
+  <div id="settings">
+    <h2>Mockup settings</h2>
+    <div class="note">Only for us while designing. S opens/closes. Saved in this browser.</div>
+
+    <label>HDMI: what is connected (simulated; the real app will detect it)</label>
+    <div class="checks" id="hdmiChecks"></div>
+
+    <label for="city">Weather: town</label>
+    <input id="city" type="text" placeholder="e.g. Odense">
+    <label for="wpSource">Wallpaper source (needs devserver.py)</label>
+    <select id="wpSource">
+      <option value="google">Google backgrounds (Chrome new-tab collections: landscapes + seascapes)</option>
+      <option value="google-old">Old Chromecast photo list (~560, no longer updated)</option>
+      <option value="google+bing">Google photos + Bing photo of the day</option>
+      <option value="bing">Bing photo of the day (no setup)</option>
+      <option value="reddit">Reddit (needs client id)</option>
+      <option value="both">Both</option>
+    </select>
+    <label for="sub">Subreddit(s) for backgrounds, comma separated</label>
+    <input id="sub" type="text">
+    <label for="sort">Which posts</label>
+    <select id="sort">
+      <option value="top-week">Top this week</option>
+      <option value="top-month">Top this month</option>
+      <option value="top-year">Top this year</option>
+      <option value="hot">Hot</option>
+    </select>
+    <label for="idle">Calm mode: fade everything but time/weather after</label>
+    <select id="idle">
+      <option value="5">5 seconds</option>
+      <option value="8">8 seconds</option>
+      <option value="15">15 seconds</option>
+      <option value="30">30 seconds</option>
+      <option value="0">Never</option>
+    </select>
+    <label for="interval">Change background every</label>
+    <select id="interval">
+      <option value="daily">Daily (like Chrome "Refresh daily")</option>
+      <option value="0">Never (only on start)</option>
+      <option value="60">1 minute</option>
+      <option value="300">5 minutes</option>
+      <option value="900">15 minutes</option>
+      <option value="3600">1 hour</option>
+    </select>
+    <label for="dim">Darken background: <span id="dimVal"></span></label>
+    <input id="dim" type="range" min="0" max="0.8" step="0.05">
+    <div class="btns">
+      <button id="btnApply">Apply + reload backgrounds</button>
+      <button id="btnNext" class="secondary">Next background</button>
+      <button id="btnClose" class="secondary">Close</button>
+    </div>
+    <div id="status"></div>
+  </div>
+</div>
+
+<div id="devbar">
+  <span>Mockup · layout:</span>
+  <button data-layout="A">1 · Gitter</button>
+  <button data-layout="B">2 · Bånd</button>
+  <button data-layout="C">3 · Liste</button>
+  <span style="margin-left:12px">apps:</span>
+  <button data-apps="left">4 · Venstre (gammel)</button>
+  <button data-apps="center">5 · Midten (nu)</button>
+  <button data-apps="row">6 · Én række</button>
+  <button data-apps="bento">7 · Stor + små</button>
+  <button id="btnCalm" style="margin-left:12px">Test calm mode</button>
+  <span style="margin-left:12px">arrows + Enter = remote (hold Enter = edit) · Esc = Back · Q = settings button · S = mockup settings</span>
+</div>
+
+<script>
+/* ---------- Data ---------- */
+// Brand colours only, no logos. Package names are from the TV, for the real app later.
+const APPS = {
+  drtv:    { name:"DR TV",       color:"#1f1f1f", fg:"#fff",    pkg:"dk.dr.tvplayer" },
+  tv2:     { name:"TV 2 Play",   color:"#e5141f", fg:"#fff",    pkg:"dk.tv2.tv2playtv" },
+  netflix: { name:"Netflix",     color:"#141414", fg:"#e50914", pkg:"com.netflix.ninja" },
+  youtube: { name:"YouTube",     color:"#ffffff", fg:"#e00",    pkg:"com.google.android.youtube.tv" },
+  viaplay: { name:"Viaplay",     color:"#2a0f3d", fg:"#fff",    pkg:"com.viaplay.android" },
+  sky:     { name:"SkyShowtime", color:"#0b1b4d", fg:"#fff",    pkg:"com.skyshowtime.skyshowtime.google" },
+  disney:  { name:"Disney+",     color:"#0e2a6b", fg:"#fff",    pkg:"com.disney.disneyplus" },
+  prime:   { name:"Prime Video", color:"#0f79af", fg:"#fff",    pkg:"com.amazon.amazonvideo.livingroom" },
+  spotify: { name:"Spotify",     color:"#1db954", fg:"#000",    pkg:"com.spotify.tv.android" },
+  stremio: { name:"Stremio",     color:"#2b1d55", fg:"#fff",    pkg:"com.stremio.one" },
+  twitch:  { name:"Twitch",      color:"#6441a5", fg:"#fff",    pkg:"tv.twitch.android.app" },
+  smarttube:{name:"SmartTube",   color:"#c00",    fg:"#fff",    pkg:"org.smarttube.stable" },
+  vlc:     { name:"VLC",         color:"#f58220", fg:"#000",    pkg:"org.videolan.vlc" },
+  nba:     { name:"NBA",         color:"#1d428a", fg:"#fff",    pkg:"com.nbaimd.gametime.nba2011" },
+  meet:    { name:"Google Meet", color:"#00832d", fg:"#fff",    pkg:"com.google.android.apps.tachyon" },
+  browser: { name:"Browser",     color:"#444",    fg:"#fff",    pkg:"com.tcl.browser" },
+  tuner:   { name:"TV-kanaler",  color:"#333",    fg:"#fff",    sub:"Antenne", input:"Tuner" },
+  allapps: { name:"Alle apps",   action:"allapps", util:true },
+  settings:{ name:"Indstillinger", action:"settings", util:true },
+  classic: { name:"Gammel menu", action:"classic", util:true },
+  fixsound:{ name:"Genopret lyd", action:"fixsound", util:true },
+};
+// HDMI 3 is the Bluesound Powernode (ARC audio), so it is not a picture source and not listed.
+const HDMI = [
+  { id:"hdmi1", port:"HDMI 1", label:"PlayStation", color:"#003791", fg:"#fff", connected:true },
+  { id:"hdmi2", port:"HDMI 2", label:"HDMI 2",      color:"#3a3a3a", fg:"#fff", connected:false },
+  { id:"hdmi4", port:"HDMI 4", label:"HDMI 4",      color:"#3a3a3a", fg:"#fff", connected:false },
+];
+// The ~9 favourites. Placeholder: which apps the parents actually use is still to be decided.
+const DEFAULT_FAVS = ["drtv","tv2","netflix","youtube","viaplay","sky","disney","prime","spotify"];
+const UTIL = ["fixsound","allapps","classic","settings"];
+const ALL = ["drtv","tv2","netflix","youtube","viaplay","sky","disney","prime","spotify",
+             "stremio","twitch","smarttube","vlc","nba","meet","browser","tuner"];
+
+/* ---------- Config (persisted) ---------- */
+const DEFAULTS = { layout:"A", interval:900, wpSource:"google", apps:"center", idle:8, favs:null, city:"Langå", sub:"EarthPorn, LandscapePhotography", sort:"top-week", dim:0.45,
+                   hdmi:{ hdmi1:true, hdmi2:false, hdmi4:false } };
+let cfg = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem("launcherCfg") || "{}"));
+if (cfg.city === "København") { cfg.city = "Langå"; }
+if (!cfg.interval15) { cfg.interval = 900; cfg.interval15 = true; } // user's choice: new photo every 15 min // old placeholder -> parents' town
+const hashLayout = location.hash.slice(1, 2).toUpperCase(); // e.g. index.html#B, index.html#Bqp opens the settings panel
+if ("ABC".includes(hashLayout) && hashLayout) cfg.layout = hashLayout;
+const save = () => localStorage.setItem("launcherCfg", JSON.stringify(cfg));
+// The 9 front-page slots; null = empty slot. Saved, so the parents' arrangement survives restarts.
+let FAVS = Array.isArray(cfg.favs) && cfg.favs.length === 9 ? cfg.favs.slice() : DEFAULT_FAVS.slice();
+const saveFavs = () => { cfg.favs = FAVS.slice(); save(); };
+const $ = id => document.getElementById(id);
+
+/* ---------- Tiles ---------- */
+function inputTiles() {
+  // Connected HDMI ports first, then the antenna tuner.
+  return HDMI.filter(h => cfg.hdmi[h.id]).map(h => ({ key:h.id, name:h.label, sub:h.label === h.port ? "" : h.port,
+    color:h.color, fg:h.fg, input:h.port })).concat([{ key:"tuner", ...APPS.tuner }]);
+}
+function tile(item, cls = "") {
+  const a = typeof item === "string" ? { key:item, ...APPS[item] } : item;
+  const el = document.createElement("div");
+  el.className = "tile " + cls + (a.util ? " util" : "");
+  el.dataset.key = a.key;
+  el._item = a;
+  if (!a.util) { el.style.background = a.color; el.style.color = a.fg; }
+  el.innerHTML = a.name + (a.sub ? `<div class="sub">${a.sub}</div>` : "");
+  el.addEventListener("click", () => { if (isMouseLong) return; focus(el); ok(); });
+  el.addEventListener("contextmenu", e => { e.preventDefault(); focus(el); longPress(); });
+  el.addEventListener("mouseenter", () => { if (mode !== "move") focus(el); });
+  return el;
+}
+function emptyTile(slot) {
+  const el = document.createElement("div");
+  el.className = "tile empty"; el.dataset.key = "empty"; el._item = { empty:true, name:"Tom plads" };
+  el.innerHTML = '<div class="plus">+</div>Tilføj app';
+  el.addEventListener("click", () => { focus(el); ok(); });
+  el.addEventListener("mouseenter", () => { if (mode !== "move") focus(el); });
+  return el;
+}
+function listItem(item) {
+  const a = typeof item === "string" ? { key:item, ...APPS[item] } : item;
+  const el = tile(a, "C-item");
+  el.innerHTML = `<span class="dot" style="background:${a.color};box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)"></span>${a.name}` +
+                 (a.sub ? `<span class="sub">${a.sub}</span>` : "");
+  return el;
+}
+function div(cls, html = "") { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; }
+function clockBlock(align = "left") {
+  const d = div("ts"); d.style.textAlign = align;
+  d.innerHTML = `<div class="clock" data-clock></div><div class="date" data-date></div>`;
+  return d;
+}
+
+/* ---------- Layouts ---------- */
+const LAYOUTS = {
+  // A: clock + inputs on the left, 3x3 app grid on the right
+  A(view) {
+    const grid = div("A-grid g-" + (cfg.apps || "center"));
+    FAVS.forEach((k, i) => { const el = k ? tile(k) : emptyTile(i); el._slot = i; grid.append(el); });
+    view._grid = grid;
+    const right = div("A-right fx"); right.append(clockBlock("right"));
+    right.dataset.key = "weather"; right._item = { action:"weather", name:"Vejr" };
+    right.addEventListener("mouseenter", () => { if (mode === "home") focus(right); });
+    right.addEventListener("click", () => { focus(right); ok(); });
+    const g = div("greet ts"); g.dataset.greet = ""; g.style.marginTop = "18px"; right.append(g);
+    const wx = div("wx ts"); wx.dataset.wx = ""; right.append(wx);
+    right.append(div("wx-hint ts", "Tryk OK for mere vejr"));
+    const inputs = div("A-inputs"); inputs.append(div("section ts", "Tilslutninger"));
+    const row = div("row"); inputTiles().forEach(t => row.append(tile(t))); inputs.append(row);
+    const util = div("A-util");
+    const UTIL_ICON = { fixsound:"speaker", allapps:"apps", classic:"home", settings:"settings" };
+    UTIL.forEach(k => {
+      const el = tile(k);
+      el.innerHTML = svg(UTIL_ICON[k], 34) + `<span class="plabel">${APPS[k].name}</span>`;
+      el.style.setProperty("--pill-w", (68 + 14 + APPS[k].name.length * 15 + 24) + "px"); // pill fits its label
+      util.append(el);
+    });
+    view.append(grid, right, inputs, util);
+    return grid.firstChild;
+  },
+  // B: one big scrolling row of apps, inputs + utilities below
+  B(view) {
+    const head = div("B-head");
+    head.append(clockBlock());
+    const g = div("greet ts"); g.dataset.greet = ""; g.style.marginTop = "18px"; head.append(g);
+    const title = div("B-title ts", "Apps");
+    const band = div("B-band"), track = div("B-track"); band.append(track);
+    FAVS.filter(Boolean).forEach(k => track.append(tile(k)));
+    const bottom = div("B-bottom");
+    const ins = div(""); ins.append(div("section ts", "Tilslutninger"));
+    const insRow = div("row"); inputTiles().forEach(t => insRow.append(tile(t))); ins.append(insRow);
+    const util = div("row util"); UTIL.forEach(k => util.append(tile(k)));
+    bottom.append(ins, util);
+    view.append(head, title, band, bottom);
+    view._track = track;
+    return track.firstChild;
+  },
+  // C: big readable list on the left, clock + focused name on the right
+  C(view) {
+    const panel = div("C-panel");
+    panel.append(div("group", "Apps"));
+    FAVS.filter(Boolean).forEach(k => panel.append(listItem(k)));
+    panel.append(div("group", "Tilslutninger"));
+    inputTiles().forEach(t => panel.append(listItem(t)));
+    const util = div("C-util"); UTIL.forEach(k => util.append(tile(k))); panel.append(util);
+    const right = div("C-right"); right.append(clockBlock("right"));
+    const g = div("greet ts"); g.dataset.greet = ""; g.style.marginTop = "18px"; right.append(g);
+    const hero = div("C-hero ts"); hero.id = "hero";
+    view.append(panel, right, hero);
+    return panel.querySelector(".tile");
+  },
+};
+
+let current = null, mode = "home";
+function render() {
+  const view = $("view"); view.innerHTML = ""; view._track = null; view._grid = null;
+  const first = LAYOUTS[cfg.layout](view);
+  document.querySelectorAll("#devbar [data-layout]").forEach(b => b.classList.toggle("on", b.dataset.layout === cfg.layout));
+  document.querySelectorAll("#devbar [data-apps]").forEach(b => b.classList.toggle("on", b.dataset.apps === (cfg.apps || "center")));
+  tick(); renderWeather();
+  current = null; focus(first);
+}
+
+/* ---------- Spatial navigation (works for any layout) ---------- */
+function focusables() {
+  if (mode === "qp") return [...$("qp").querySelectorAll(".qp-focusable")];
+  if (mode === "menu") return [...$("menu").querySelectorAll(".mi")];
+  if (mode === "place") return [...$("view")._grid.children];
+  if (mode === "pick") return [...$("allGrid").querySelectorAll(".tile")];
+  const root = mode === "all" ? $("allGrid") : $("view");
+  return [...root.querySelectorAll(".tile, .fx")];
+}
+function center(el) { const r = el.getBoundingClientRect(); return { x:r.left + r.width / 2, y:r.top + r.height / 2, r }; }
+function nearest(list, from, dx, dy) {
+  const c = center(from);
+  let best = null, bestScore = Infinity;
+  for (const el of list) {
+    if (el === from) continue;
+    const p = center(el);
+    const ddx = p.x - c.x, ddy = p.y - c.y;
+    const along = dx ? ddx * dx : ddy * dy;          // distance in the pressed direction
+    const across = dx ? Math.abs(ddy) : Math.abs(ddx); // sideways offset
+    if (along <= 4) continue;
+    const score = along + across * 2.5;
+    if (score < bestScore) { bestScore = score; best = el; }
+  }
+  return best;
+}
+function move(dx, dy) {
+  if (!current) return;
+  const best = nearest(focusables(), current, dx, dy);
+  if (best) focus(best);
+}
+function focus(el) {
+  if (!el) return;
+  if (current) current.classList.remove("focus");
+  if (current && current._gearLabel) current._gearLabel.style.visibility = "hidden";
+  current = el; el.classList.add("focus");
+  if (el._gearLabel) el._gearLabel.style.visibility = "visible";
+  // Layout B: scroll the row so the focused tile stays on screen
+  const track = $("view")._track;
+  if (track && track.contains(el)) {
+    const idx = [...track.children].indexOf(el);
+    const w = 420 + 36, visible = 3.6;
+    const shift = Math.max(0, Math.min(idx - 1, track.children.length - visible)) * w;
+    track.style.transform = `translateX(${-shift}px)`;
+  }
+  const hero = $("hero");
+  if (hero && el._item) { const a = el._item; hero.innerHTML = a.name + (a.input ? `<small>Skift indgang til ${a.input}</small>` : a.util ? "" : "<small>Tryk OK for at åbne</small>"); }
+}
+
+/* ---------- Actions ---------- */
+function toast(msg, sub, ms = 1800) {
+  const t = $("toast"); t.innerHTML = msg + (sub ? `<small>${sub}</small>` : ""); t.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), ms);
+}
+function activate(a) {
+  if (a.action === "allapps") return openAll();
+  if (a.action === "weather") return openWeather();
+  if (a.action === "fixsound") return fixSound();
+  if (a.action === "settings") return openQP();
+  if (a.action === "classic") return toast("Skifter til gammel menu…", "(mode toggle: home goes back to the stock Sony launcher)", 2600);
+  if (a.input) return toast("Skifter til " + a.name, "(would switch input to " + a.input + ")");
+  toast("Åbner " + a.name, "(would launch " + a.pkg + ")");
+}
+let homeFocus = null;
+function setFocusNone() { current && current.classList.remove("focus"); current = null; }
+function buildAllGrid() {
+  const g = $("allGrid"); g.innerHTML = "";
+  ALL.forEach(k => {
+    const el = tile(k);
+    if (FAVS.includes(k)) el.insertAdjacentHTML("beforeend", '<span class="badge">På forsiden</span>');
+    g.append(el);
+  });
+}
+function openAll(pickSlot) {
+  if (mode === "home") homeFocus = current;
+  buildAllGrid();
+  const picking = pickSlot !== undefined;
+  mode = picking ? "pick" : "all"; pickTarget = picking ? pickSlot : null;
+  $("allTitle").textContent = picking ? "Vælg en app" : "Alle apps";
+  $("allSub").textContent = picking ? `Den kommer på plads ${pickSlot + 1} på forsiden` : "";
+  $("allHint").textContent = picking ? "OK vælger · Tilbage annullerer" : "Hold OK på en app for at tilføje den til forsiden · Tilbage lukker";
+  $("allApps").classList.add("open");
+  setFocusNone(); focus($("allGrid").firstChild);
+}
+function closeAll() { $("allApps").classList.remove("open"); mode = "home"; setFocusNone(); }
+function back() {
+  if (mode === "wx") return closeWeather();
+  if (mode === "qp") return closeQP();
+  if (mode === "menu") return closeMenu(true);
+  if (mode === "move") return endMove();
+  if (mode === "place") return endPlace(null);
+  if (mode === "pick") { closeAll(); return refocusSlot(pickTarget); }
+  if (mode === "all") { closeAll(); focus(homeFocus && homeFocus.isConnected ? homeFocus : $("view").querySelector(".tile")); }
+}
+
+/* ---------- OK button: short press = open, hold = edit menu ---------- */
+let pickTarget = null;
+function ok() {
+  if (mode === "wx") return closeWeather();
+  if (!current) return;
+  if (mode === "wx") return closeWeather();
+  if (mode === "qp") return activateQP(current);
+  if (mode === "menu") return current._run && current._run();
+  if (mode === "move") return endMove();
+  if (mode === "place") return endPlace(current._slot);
+  if (mode === "pick") return pickApp(current.dataset.key);
+  if (current._item && current._item.empty) return openAll(current._slot);
+  activate(current._item);
+}
+function longPress() {
+  if (!current) return;
+  if (mode === "home" && current._slot !== undefined) {
+    const slot = current._slot, key = FAVS[slot];
+    if (!key) return openAll(slot);
+    const name = APPS[key].name;
+    openMenu(name, [
+      { icon:"move",    label:"Flyt",                        run:() => startMove(slot) },
+      { icon:"swap",    label:"Udskift med en anden app",     run:() => openAll(slot) },
+      { icon:"remove",  label:"Fjern fra forsiden",           run:() => removeFav(slot) },
+      { icon:"close",   label:"Annuller",                     run:() => {} },
+    ]);
+  } else if (mode === "all") {
+    const key = current.dataset.key, name = APPS[key].name, slot = FAVS.indexOf(key);
+    openMenu(name, slot >= 0
+      ? [{ icon:"remove", label:"Fjern fra forsiden", run:() => { FAVS[slot] = null; saveFavs(); render(); buildAllGrid(); refocusAll(key); toast(name + " er fjernet fra forsiden", "Appen er stadig installeret"); } },
+         { icon:"close", label:"Annuller", run:() => {} }]
+      : [{ icon:"add", label:"Tilføj til forsiden", run:() => addFav(key) },
+         { icon:"close", label:"Annuller", run:() => {} }]);
+  } else ok();
+}
+
+/* Small pop-up menu next to the focused tile */
+let menuReturn = null, menuMode = null;
+const MENU_ICONS = {
+  move:   "M10 9h4V6h3l-5-5-5 5h3v3zm-1 1H6V7l-5 5 5 5v-3h3v-4zm14 2l-5-5v3h-3v4h3v3l5-5zm-9 3h-4v3H7l5 5 5-5h-3v-3z",
+  swap:   "M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z",
+  remove: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z",
+  add:    "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
+  close:  "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+};
+function openMenu(title, items) {
+  const m = $("menu");
+  m.innerHTML = `<div class="mtitle">${title}</div>`;
+  items.forEach(it => {
+    const el = document.createElement("div");
+    el.className = "mi";
+    el.innerHTML = `<svg viewBox="0 0 24 24"><path d="${MENU_ICONS[it.icon]}"/></svg>${it.label}`;
+    el._run = () => { closeMenu(false); it.run(); };
+    el.addEventListener("click", () => { focus(el); el._run(); });
+    el.addEventListener("mouseenter", () => focus(el));
+    m.append(el);
+  });
+  // place next to the tile, on whichever side has room (stage coordinates)
+  const r = current.getBoundingClientRect(), st = $("stage").getBoundingClientRect(), k = st.width / 1920;
+  const x = (r.left - st.left) / k, y = (r.top - st.top) / k, w = r.width / k;
+  m.classList.add("open");
+  const mw = m.offsetWidth, mh = m.offsetHeight;
+  m.style.left = (x + w + 30 + mw < 1900 ? x + w + 30 : x - mw - 30) + "px";
+  m.style.top = Math.max(30, Math.min(y, 1050 - mh)) + "px";
+  menuReturn = current; menuMode = mode; mode = "menu";
+  setFocusNone(); focus(m.querySelector(".mi"));
+}
+function closeMenu(restore) {
+  $("menu").classList.remove("open");
+  mode = menuMode; setFocusNone();
+  if (restore && menuReturn && menuReturn.isConnected) focus(menuReturn);
+}
+
+/* Move: arrows swap the app with its neighbour in the 3x3 grid */
+let movingSlot = null;
+function hint(html) { const h = $("editHint"); h.innerHTML = html; h.classList.toggle("show", !!html); }
+function refocusSlot(slot) {
+  setFocusNone();
+  const g = $("view")._grid;
+  focus(g ? g.children[slot] : $("view").querySelector(".tile"));
+}
+function refocusAll(key) { setFocusNone(); focus($("allGrid").querySelector(`[data-key="${key}"]`) || $("allGrid").firstChild); }
+function startMove(slot) {
+  movingSlot = slot; mode = "move"; drawMove();
+  hint("Flyt med <b>pilene</b> · Tryk <b>OK</b> når du er færdig");
+}
+function drawMove() {
+  render();
+  const g = $("view")._grid; g.classList.add("editing");
+  const el = g.children[movingSlot];
+  el.classList.add("moving");
+  const all = [...g.children];
+  [["l", -1, 0], ["r", 1, 0], ["u", 0, -1], ["d", 0, 1]].forEach(([cls, dx, dy]) => {
+    if (nearest(all, el, dx, dy)) el.insertAdjacentHTML("beforeend", `<span class="arr ${cls}"></span>`);
+  });
+  setFocusNone(); current = el;
+}
+function moveBy(dx, dy) {
+  const g = $("view")._grid, t = nearest([...g.children], g.children[movingSlot], dx, dy);
+  if (!t) return;
+  const to = t._slot;
+  [FAVS[movingSlot], FAVS[to]] = [FAVS[to], FAVS[movingSlot]];
+  movingSlot = to; saveFavs(); drawMove();
+}
+function endMove() {
+  mode = "home"; hint(""); const slot = movingSlot; movingSlot = null;
+  render(); refocusSlot(slot);
+}
+function removeFav(slot) {
+  const name = APPS[FAVS[slot]].name;
+  FAVS[slot] = null; saveFavs(); render(); refocusSlot(slot);
+  toast(name + " er fjernet fra forsiden", "Appen er stadig installeret");
+}
+/* Picking an app for a slot (from an empty slot or "Udskift") */
+function pickApp(key) {
+  const slot = pickTarget, from = FAVS.indexOf(key);
+  if (from >= 0 && from !== slot) FAVS[from] = FAVS[slot]; // already on the front page: swap places
+  FAVS[slot] = key; saveFavs();
+  closeAll(); render(); refocusSlot(slot);
+  toast(APPS[key].name + " er på forsiden");
+}
+/* "Tilføj til forsiden" from Alle apps: first empty slot, else choose which app to replace */
+let placeKey = null;
+function addFav(key) {
+  const empty = FAVS.indexOf(null);
+  if (empty >= 0) {
+    FAVS[empty] = key; saveFavs(); render(); buildAllGrid(); refocusAll(key);
+    return toast(APPS[key].name + " er tilføjet til forsiden");
+  }
+  placeKey = key; closeAll(); mode = "place";
+  $("view")._grid.classList.add("placing");
+  focus($("view")._grid.children[0]);
+  hint(`Vælg den app som <b>${APPS[key].name}</b> skal erstatte · <b>OK</b> vælger · Tilbage annullerer`);
+}
+function endPlace(slot) {
+  hint(""); mode = "home";
+  if (slot === null) { render(); return refocusSlot(0); }
+  const old = FAVS[slot] ? APPS[FAVS[slot]].name : null;
+  FAVS[slot] = placeKey; saveFavs(); render(); refocusSlot(slot);
+  toast(APPS[placeKey].name + " er på forsiden", old ? old + " er fjernet (stadig installeret)" : "");
+}
+
+let pressTimer = null;
+const LONG_MS = 600; // how long OK must be held to open the edit menu
+document.addEventListener("keyup", e => {
+  if (e.key !== "Enter" || mode === "settings") return;
+  if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; ok(); } // released before LONG_MS = normal press
+});
+document.addEventListener("keydown", e => {
+  if (mode === "settings") { if (e.key === "Escape") { e.preventDefault(); toggleSettings(false); } return; }
+  if (mode === "move" && e.key.startsWith("Arrow")) {
+    e.preventDefault();
+    return moveBy(e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0, e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0);
+  }
+  switch (e.key) {
+    case "ArrowLeft":  move(-1, 0); break;
+    case "ArrowRight": move(1, 0); break;
+    case "ArrowUp":    move(0, -1); break;
+    case "ArrowDown":  move(0, 1); break;
+    case "Enter":
+      if (!e.repeat && !pressTimer) pressTimer = setTimeout(() => { pressTimer = null; longPress(); }, LONG_MS);
+      break;
+    case "Escape": case "Backspace": back(); break;
+    case "1": case "2": case "3": if (mode === "home") setLayout("ABC"[+e.key - 1]); break;
+    case "4": case "5": case "6": case "7": if (mode === "home") setApps(["left","center","row","bento"][+e.key - 4]); break;
+    case "q": case "Q": case "ContextMenu": if (mode === "home") openQP(); else if (mode === "qp") closeQP(); break;
+    case "s": case "S": toggleSettings(true); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+let isMouseLong = false, mouseTimer = null;
+document.addEventListener("mousedown", e => {
+  if (e.button !== 0 || !e.target.closest(".tile") || mode === "settings") return;
+  isMouseLong = false;
+  mouseTimer = setTimeout(() => { isMouseLong = true; longPress(); }, LONG_MS);
+});
+document.addEventListener("mouseup", () => { clearTimeout(mouseTimer); setTimeout(() => isMouseLong = false, 0); });
+function setApps(a) { cfg.apps = a; if (cfg.layout !== "A") cfg.layout = "A"; save(); render(); }
+document.querySelectorAll("#devbar [data-apps]").forEach(b => b.onclick = () => { if (mode !== "home") back(); setApps(b.dataset.apps); });
+function setLayout(l) { cfg.layout = l; save(); render(); }
+document.querySelectorAll("#devbar [data-layout]").forEach(b => b.onclick = () => { if (mode === "all") back(); setLayout(b.dataset.layout); });
+
+
+/* ---------- Settings panel (Quick Panel look; contents = user's panel + Lydfunktion) ---------- */
+const ICONS = {"input": {"vb": "0 0 24 24", "d": ["M21 3.01H3c-1.1 0-2 .9-2 2V9h2V4.99h18v14.03H3V15H1v4.01c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98v-14c0-1.11-.9-2-2-2zM11 16l4-4-4-4v3H1v2h10v3z"]}, "display": {"vb": "0 0 24 24", "d": ["M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16.01H3V4.99h18v14.02zM8 16h2.5l1.5 1.5 1.5-1.5H16v-2.5l1.5-1.5-1.5-1.5V8h-2.5L12 6.5 10.5 8H8v2.5L6.5 12 8 13.5V16zm4-7c1.66 0 3 1.34 3 3s-1.34 3-3 3V9z"]}, "sound": {"vb": "0 0 24 24", "d": ["M17 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 1.99 2 1.99L17 22c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 20V4h10v16H7zm5-11c1.1 0 2-.9 2-2s-.9-2-2-2c-1.11 0-2 .9-2 2s.89 2 2 2zm0 2c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"]}, "wifi": {"vb": "0 0 24 24", "d": ["M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"]}, "bluetooth": {"vb": "0 0 24 24", "d": ["M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z"]}, "accessibility": {"vb": "0 0 24 24", "d": ["M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"]}, "settings": {"vb": "0 0 24 24", "d": ["M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z"]}, "help": {"vb": "0 0 24 24", "d": ["M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"]}, "person": {"vb": "0 0 24 24", "d": ["M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"]}, "hdmi": {"vb": "0 0 24 24", "d": ["M18 7V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v3H5v6l3 6v3h8v-3l3-6V7h-1zM8 4h8v3h-2V5h-1v2h-2V5h-1v2H8V4z"]}, "antenna": {"vb": "0 0 24 24", "d": ["M12 5c-3.87 0-7 3.13-7 7h2c0-2.76 2.24-5 5-5s5 2.24 5 5h2c0-3.87-3.13-7-7-7zm1 9.29c.88-.39 1.5-1.26 1.5-2.29 0-1.38-1.12-2.5-2.5-2.5S9.5 10.62 9.5 12c0 1.02.62 1.9 1.5 2.29v3.3L7.59 21 9 22.41l3-3 3 3L16.41 21 13 17.59v-3.3zM12 1C5.93 1 1 5.93 1 12h2c0-4.97 4.03-9 9-9s9 4.03 9 9h2c0-6.07-4.93-11-11-11z"]}, "home": {"vb": "0 0 24 24", "d": ["M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"]}};
+ICONS.speaker = { vb:"0 0 24 24", d:["M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"] };
+ICONS.apps = { vb:"0 0 24 24", d:["M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"] };
+function svg(name, size = 30) {
+  const i = ICONS[name];
+  return `<svg viewBox="${i.vb}" width="${size}" height="${size}">${i.d.map(d => `<path d="${d}"/>`).join("")}</svg>`;
+}
+const SOUND_MODES = ["Biograf", "Musik", "Sport", "Dolby Audio"]; // Sony "Lydfunktion" choices, current = Musik
+let soundMode = 1;
+const QP_TILES = [
+  { key:"fixsound",    label:"Genopret lyd",      icon:"speaker", fix:true },
+  { key:"screensaver", label:"Pauseskærm",       icon:"display", info:"would start the screensaver" },
+  { key:"inputs",      label:"Indgange",          icon:"input",   info:"would show the inputs bar" },
+  { key:"picture",     label:"Billede",           icon:"display", info:"would open Sony picture settings" },
+  { key:"sound",       label:"Lyd",               icon:"sound",   info:"would open Sony sound settings" },
+  { key:"wifi",        label:"Wi-Fi",             icon:"wifi",    info:"would open Wi-Fi settings" },
+  { key:"bluetooth",   label:"Bluetooth",         icon:"bluetooth", info:"would open Bluetooth settings" },
+  { key:"access",      label:"Hjælpefunktioner",  icon:"accessibility", info:"would open accessibility settings" },
+];
+function buildQP() {
+  const qp = $("qp"); qp.innerHTML = "";
+  const add = (html, cls, x, y, w, h) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html;
+    Object.assign(d.style, { left:x + "px", top:y + "px" }); if (w) { d.style.width = w + "px"; d.style.height = h + "px"; } qp.append(d); return d; };
+  add("", "qp-date", 30, 54).dataset.date = "";
+  add("", "qp-time", 29, 88).dataset.clock = "";
+  const gear = add(svg("settings", 36), "qp-round qp-focusable", 416 - 31, 79 - 31, 62, 62);
+  const gearLabel = add("Alle indstillinger", "qp-gearlabel", 326, 118);
+  gear._qp = { label:"Alle indstillinger", info:"would open the full Sony settings" }; gear._gearLabel = gearLabel;
+  const av = add(`<div class="face">${svg("person", 30)}</div>`, "qp-round qp-avatar qp-focusable", 492 - 27, 79 - 27, 54, 54);
+  av._qp = { label:"Konto", info:"would open accounts" };
+  const COL_X = [24, 278], GRID_TOP = 170, ROW_PITCH = 120;
+  QP_TILES.forEach((t, i) => {
+    const el = add("", "qp-tile qp-focusable", COL_X[i % 2], GRID_TOP + Math.floor(i / 2) * ROW_PITCH);
+    el._qp = t; renderQPTile(el);
+  });
+  const rows = Math.ceil(QP_TILES.length / 2), bottom = GRID_TOP + rows * ROW_PITCH - 12, h = bottom + 130;
+  qp.style.height = h + "px";
+  add("Sony BRAVIA", "qp-footer", 35, h - 58);
+  const help = add(svg("help", 28), "qp-round qp-focusable", 500 - 24, h - 42 - 24, 48, 48);
+  help._qp = { label:"Hjælp", info:"would open About this TV" };
+  qp.querySelectorAll(".qp-focusable").forEach(el => {
+    el.classList.add("tile-like");
+    el.addEventListener("mouseenter", () => focus(el));
+    el.addEventListener("click", () => { focus(el); activateQP(el); });
+  });
+  tick();
+}
+function renderQPTile(el) {
+  const t = el._qp;
+  const small = t.label.length > 14 ? ' style="font-size:19px"' : t.label.length > 12 ? ' style="font-size:21px"' : "";
+  el.innerHTML = svg(t.icon) + `<div class="lbl"${small}>${t.label}${t.cycle ? `<span class="val">${SOUND_MODES[soundMode]}</span>` : ""}</div>`;
+}
+function activateQP(el) {
+  const t = el._qp;
+  if (t.fix) { closeQP(); return fixSound(); }
+  if (t.cycle) { soundMode = (soundMode + 1) % SOUND_MODES.length; renderQPTile(el); return toast("Lydfunktion: " + SOUND_MODES[soundMode], "(OK cycles Biograf / Musik / Sport / Dolby Audio)"); }
+  toast(t.label, "(" + t.info + ")");
+}
+let qpReturn = null;
+function openQP() {
+  qpReturn = current; mode = "qp"; buildQP();
+  $("qp").classList.add("open"); $("qpScrim").classList.add("open");
+  requestAnimationFrame(() => requestAnimationFrame(() => $("qp").classList.add("in")));
+  current && current.classList.remove("focus"); current = null;
+  focus($("qp").querySelector(".qp-tile"));
+}
+function closeQP() {
+  $("qp").classList.remove("in");
+  setTimeout(() => { $("qp").classList.remove("open"); $("qpScrim").classList.remove("open"); }, 200);
+  mode = "home"; current && current.classList.remove("focus"); current = null; focus(qpReturn);
+}
+$("qpScrim").onclick = () => closeQP();
+
+
+/* ---------- Weather (Open-Meteo: free, no key) ---------- */
+// WMO weather codes -> Danish text + icon kind
+const WMO = { 0:["Klart","sun"], 1:["Overvejende klart","sun"], 2:["Delvist skyet","part"], 3:["Overskyet","cloud"],
+  45:["Tåge","fog"], 48:["Rimtåge","fog"], 51:["Let støvregn","rain"], 53:["Støvregn","rain"], 55:["Kraftig støvregn","rain"],
+  56:["Isslag","rain"], 57:["Isslag","rain"], 61:["Let regn","rain"], 63:["Regn","rain"], 65:["Kraftig regn","rain"],
+  66:["Isregn","rain"], 67:["Isregn","rain"], 71:["Let sne","snow"], 73:["Sne","snow"], 75:["Kraftig sne","snow"], 77:["Snefnug","snow"],
+  80:["Regnbyger","rain"], 81:["Regnbyger","rain"], 82:["Kraftige byger","rain"], 85:["Snebyger","snow"], 86:["Snebyger","snow"],
+  95:["Torden","storm"], 96:["Torden og hagl","storm"], 99:["Torden og hagl","storm"] };
+const CLOUD = '<path class="c" d="M14 40h34a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 14 40z"/>';
+const WX_ICONS = {
+  sun:   '<circle class="s" cx="32" cy="32" r="12"/>' + [0,45,90,135,180,225,270,315].map(a => `<rect class="s" x="30" y="6" width="4" height="10" rx="2" transform="rotate(${a} 32 32)"/>`).join(""),
+  part:  '<circle class="s" cx="24" cy="22" r="10"/>' + CLOUD.replace('class="c"', 'class="c" transform="translate(6 10)"'),
+  cloud: CLOUD.replace('class="c"', 'class="c" transform="translate(0 6)"'),
+  fog:   CLOUD + '<rect class="d" x="10" y="46" width="44" height="4" rx="2"/><rect class="d" x="16" y="54" width="34" height="4" rx="2"/>',
+  rain:  CLOUD + '<path class="r" d="M22 46l-4 10M34 46l-4 10M46 46l-4 10"/>',
+  snow:  CLOUD + '<circle class="n" cx="20" cy="50" r="3"/><circle class="n" cx="32" cy="56" r="3"/><circle class="n" cx="44" cy="50" r="3"/>',
+  storm: CLOUD + '<path class="z" d="M34 40l-8 12h7l-4 10 11-14h-7l4-8z"/>',
+};
+WX_ICONS.moon = '<path class="m" d="M40 10a22 22 0 1 0 14 34A18 18 0 0 1 40 10z" fill="#E8E3C8"/>';
+WX_ICONS.partnight = '<path d="M30 6a14 14 0 1 0 10 22A11 11 0 0 1 30 6z" fill="#E8E3C8"/>' + CLOUD.replace('class="c"', 'class="c" transform="translate(6 10)"');
+const wxIcon = (code, night) => {
+  let kind = (WMO[code] || ["", "cloud"])[1];
+  if (night && kind === "sun") kind = "moon";
+  if (night && kind === "part") kind = "partnight";
+  return `<svg viewBox="0 0 64 64">${WX_ICONS[kind]}</svg>`;
+};
+let wxData = null;
+
+async function loadWeather() {
+  try {
+    let loc = JSON.parse(localStorage.getItem("wxLoc") || "null");
+    if (!loc || loc.query !== cfg.city) {
+      const g = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cfg.city)}&count=1&language=da&countryCode=DK`)).json();
+      if (!g.results || !g.results.length) throw new Error(`town "${cfg.city}" not found`);
+      const r = g.results[0];
+      loc = { query:cfg.city, name:r.name, lat:r.latitude, lon:r.longitude };
+      localStorage.setItem("wxLoc", JSON.stringify(loc));
+    }
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
+      `&current=is_day,temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation` +
+      `&hourly=temperature_2m,weather_code,precipitation_probability,precipitation,is_day` +
+      `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max` +
+      `&wind_speed_unit=ms&timezone=auto&forecast_days=7&models=icon_seamless`; // DWD (one of TV 2 Vejr's sources)
+    const w = await (await fetch(url)).json();
+    wxData = { loc, w };
+  } catch (e) { wxData = { error:e.message }; }
+  renderWeather();
+}
+function renderWeather() {
+  document.querySelectorAll("[data-wx]").forEach(el => {
+    if (!wxData) { el.innerHTML = ""; return; }
+    if (wxData.error) { el.innerHTML = `<div class="wx-desc"><small>Vejr ikke tilgængeligt</small></div>`; return; }
+    const { loc, w } = wxData, c = w.current, d = w.daily;
+    const desc = (WMO[c.weather_code] || ["—"])[0];
+    const days = [1, 2, 3].map(i => {
+      const name = new Date(d.time[i] + "T12:00").toLocaleDateString("da-DK", { weekday:"short" }).replace(".", "");
+      return `<div class="wx-day"><b>${name}</b>${wxIcon(d.weather_code[i])}${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°</div>`;
+    }).join("");
+    el.innerHTML = `<div class="wx-now">${wxIcon(c.weather_code, !c.is_day)}<div class="wx-temp">${Math.round(c.temperature_2m)}°</div>
+      <div class="wx-desc">${desc}<small>${loc.name} · ${Math.round(d.temperature_2m_max[0])}° / ${Math.round(d.temperature_2m_min[0])}°</small></div></div>
+      <div class="wx-days">${days}</div>`;
+  });
+}
+setInterval(loadWeather, 30 * 60 * 1000); // refresh every 30 min
+
+/* ---------- "Genopret lyd": what the parents do by hand, as one button ----------
+   Real app: bind com.sony.dtv.audiooutput (action com.sony.dtv.audiooutput.IAudioOutputService),
+   IAudioOutputService transaction 2 = setSpeakers(String): "tv_speakers", wait 3 s, "audio_system". */
+let fixing = false;
+function fixSound() {
+  if (fixing) return;
+  fixing = true;
+  const t = $("toast");
+  const show = (msg, sub) => { t.innerHTML = msg + `<small>${sub}</small>`; t.classList.add("show"); clearTimeout(toast.timer); };
+  show("Genopretter lyden…", "Skifter til TV-højttaler");
+  let n = 3;
+  const tick = setInterval(() => {
+    n--;
+    if (n > 0) return show("Genopretter lyden…", "Skifter tilbage om " + n + " sek.");
+    clearInterval(tick);
+    show("Genopretter lyden…", "Skifter tilbage til lydanlæg");
+    setTimeout(() => { fixing = false; toast("Lyden er genoprettet ✓", "Lyden kommer nu fra lydanlægget", 2500); }, 1200);
+  }, 1000);
+}
+
+/* ---------- Detailed weather view ---------- */
+// cold = blue, around 8° = yellow-green, warm = orange/red
+function tempColor(t) {
+  const stops = [[-10, [100, 160, 255]], [0, [110, 198, 255]], [8, [190, 225, 120]], [15, [255, 213, 74]], [25, [255, 138, 80]]];
+  if (t <= stops[0][0]) return `rgb(${stops[0][1]})`;
+  for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) {
+    const [t0, c0] = stops[i - 1], [t1, c1] = stops[i], f = (t - t0) / (t1 - t0);
+    return `rgb(${c0.map((v, j) => Math.round(v + (c1[j] - v) * f))})`;
+  }
+  return `rgb(${stops[stops.length - 1][1]})`;
+}
+const DIRS = ["N", "NØ", "Ø", "SØ", "S", "SV", "V", "NV"];
+const hhmm = iso => iso.slice(11, 16).replace(":", ".");
+function openWeather() {
+  if (!wxData || wxData.error) return toast("Vejret kunne ikke hentes", wxData && wxData.error);
+  const { loc, w } = wxData, c = w.current, d = w.daily, h = w.hourly;
+  const desc = (WMO[c.weather_code] || ["—"])[0];
+  const dir = DIRS[Math.round(c.wind_direction_10m / 45) % 8];
+  const arrow = `<svg class="arrow" viewBox="0 0 24 24" style="transform:rotate(${c.wind_direction_10m + 180}deg)"><path d="M12 2l6 18-6-4-6 4z"/></svg>`;
+  const card = (k, v) => `<div class="wd-card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+
+  // 7 days with range bars scaled to the week's coldest/warmest
+  const wMin = Math.min(...d.temperature_2m_min), wMax = Math.max(...d.temperature_2m_max), span = Math.max(1, wMax - wMin);
+  const days = d.time.map((t, i) => {
+    const name = i === 0 ? "I dag" : new Date(t + "T12:00").toLocaleDateString("da-DK", { weekday:"long" });
+    const lo = d.temperature_2m_min[i], hi = d.temperature_2m_max[i];
+    const l = (lo - wMin) / span * 100, r = (hi - wMin) / span * 100;
+    const pp = d.precipitation_probability_max[i];
+    return `<div class="wd-day"><div class="dn">${name[0].toUpperCase() + name.slice(1)}</div>${wxIcon(d.weather_code[i])}<div class="pp">${pp >= 20 ? pp + "%" : ""}</div>
+      <div class="lo">${Math.round(lo)}°</div><div class="bar"><i style="left:${l}%;right:${100 - r}%;background:linear-gradient(90deg,${tempColor(lo)},${tempColor(hi)})"></i></div><div>${Math.round(hi)}°</div></div>`;
+  }).join("");
+
+  $("wxDetail").innerHTML = `
+    <div class="wd-now">
+      <div class="wd-town">${loc.name} · nu</div>
+      <div class="wd-main">${wxIcon(c.weather_code, !c.is_day)}<div class="wd-temp">${Math.round(c.temperature_2m)}°</div>
+        <div class="wd-desc">${desc}<small>Føles som ${Math.round(c.apparent_temperature)}°</small>
+        <small>I dag ${Math.round(d.temperature_2m_max[0])}° / ${Math.round(d.temperature_2m_min[0])}°</small></div></div>
+    </div>
+    <div class="wd-cards">
+      ${card("Vind", `${arrow}${Math.round(c.wind_speed_10m)} <small>m/s fra ${dir}</small>`)}
+      ${card("Vindstød", `${Math.round(c.wind_gusts_10m)} <small>m/s</small>`)}
+      ${card("Luftfugtighed", `${c.relative_humidity_2m} <small>%</small>`)}
+      ${card("Nedbør i dag", `${d.precipitation_sum[0].toFixed(1).replace(".", ",")} <small>mm</small>`)}
+      ${card("Solopgang", hhmm(d.sunrise[0]))}
+      ${card("Solnedgang", hhmm(d.sunset[0]))}
+    </div>
+    <div class="wd-week"><h3>7 dage</h3>${days}</div>
+    <div class="wd-chart"><h3>De næste 24 timer</h3>${hourChart(h, c.time)}</div>
+    <div class="wd-close">OK eller Tilbage lukker</div>
+    <div class="wd-attrib">Vejrdata: Open-Meteo.com · DWD</div>`;
+  wxReturn = current; mode = "wx"; setFocusNone();
+  $("wxDetail").classList.add("open");
+}
+let wxReturn = null;
+function closeWeather() {
+  $("wxDetail").classList.remove("open"); mode = "home";
+  setFocusNone(); focus(wxReturn && wxReturn.isConnected ? wxReturn : $("view").querySelector(".fx"));
+}
+// 24-hour chart: temperature curve with soft fill, icons + labels every 3 h, rain-chance bars along the bottom
+function hourChart(h, nowIso) {
+  let start = h.time.findIndex(t => t >= nowIso.slice(0, 13));
+  if (start < 0) start = 0;
+  const N = 25, idx = [...Array(N).keys()].map(i => start + i).filter(i => i < h.time.length);
+  const W = 1728, H = 380, top = 80, bottom = 270, barTop = 300, barH = 60;
+  const temps = idx.map(i => h.temperature_2m[i]);
+  const lo = Math.min(...temps) - 1, hi = Math.max(...temps) + 1;
+  const X = k => 30 + k * (W - 60) / (idx.length - 1);
+  const Y = t => bottom - (t - lo) / (hi - lo) * (bottom - top);
+  const pts = temps.map((t, k) => [X(k), Y(t)]);
+  // smooth curve (Catmull-Rom -> Bezier)
+  let path = `M${pts[0][0]},${pts[0][1]}`;
+  for (let k = 0; k < pts.length - 1; k++) {
+    const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+    path += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  }
+  const area = path + ` L${pts[pts.length - 1][0]},${bottom + 10} L${pts[0][0]},${bottom + 10} Z`;
+  let marks = "";
+  idx.forEach((i, k) => {
+    const x = X(k), pp = h.precipitation_probability[i] || 0;
+    const bh = pp / 100 * barH;
+    marks += `<rect x="${x - 14}" y="${barTop + barH - bh}" width="28" height="${bh}" rx="5" fill="#6EC6FF" opacity="${0.25 + pp / 150}"/>`;
+    if (k % 3 === 0) {
+      const label = k === 0 ? "Nu" : h.time[i].slice(11, 13);
+      marks += `<g transform="translate(${x - 22},${4}) scale(.69)">${wxIcon(h.weather_code[i], !h.is_day[i]).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>`;
+      marks += `<circle cx="${x}" cy="${pts[k][1]}" r="7" fill="#fff"/>`;
+      marks += `<text x="${x}" y="${pts[k][1] - 20}" fill="#fff" font-size="30" text-anchor="middle" font-weight="600">${Math.round(temps[k])}°</text>`;
+      marks += `<text x="${x}" y="${H + 10}" fill="rgba(255,255,255,.7)" font-size="24" text-anchor="middle">${label}</text>`;
+      if (pp >= 20) marks += `<text x="${x}" y="${barTop + barH - bh - 8}" fill="#6EC6FF" font-size="20" text-anchor="middle">${pp}%</text>`;
+    }
+  });
+  return `<svg viewBox="0 0 ${W} ${H + 20}" width="${W}" height="${H + 20}">
+    <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB74D" stop-opacity=".45"/><stop offset="1" stop-color="#FFB74D" stop-opacity="0"/></linearGradient></defs>
+    <path d="${area}" fill="url(#tg)"/><path d="${path}" fill="none" stroke="#FFB74D" stroke-width="5" stroke-linecap="round"/>
+    ${marks}
+    <text x="0" y="${barTop - 8}" fill="rgba(255,255,255,.5)" font-size="20">Regnrisiko</text></svg>`;
+}
+
+/* ---------- Calm mode: focus on time/weather + no input -> fade the rest out ---------- */
+let lastInput = Date.now();
+function wake() {
+  lastInput = Date.now();
+  $("stage").classList.remove("ambient");
+}
+let calmTest = false; // while testing, mouse movement doesn't wake (only keys/clicks)
+document.addEventListener("keydown", () => { calmTest = false; wake(); }, true);
+document.addEventListener("mousemove", () => { if (!calmTest) wake(); }, true);
+document.addEventListener("mousedown", e => { if (calmTest && !e.target.closest("#btnCalm")) { calmTest = false; wake(); } }, true);
+$("btnCalm").onclick = () => {
+  if (cfg.layout !== "A") setLayout("A");
+  if (mode !== "home") back();
+  setFocusNone(); focus($("view").querySelector(".fx"));
+  calmTest = true; $("stage").classList.remove("ambient");
+  let n = 2; const b = $("btnCalm");
+  b.textContent = "Fading in " + n + "…";
+  const t = setInterval(() => {
+    if (!calmTest) { clearInterval(t); b.textContent = "Test calm mode"; return; }
+    if (--n > 0) { b.textContent = "Fading in " + n + "…"; return; }
+    clearInterval(t); $("stage").classList.add("ambient");
+    b.textContent = "Calm mode on · press any key or click to wake";
+    const r = setInterval(() => { if (!calmTest) { clearInterval(r); b.textContent = "Test calm mode"; } }, 200);
+  }, 1000);
+};
+setInterval(() => {
+  const idle = +cfg.idle;
+  if (calmTest) return;
+  if (!idle || mode !== "home" || !current || !current.classList.contains("fx")) return;
+  if (!calmTest && Date.now() - lastInput > idle * 1000) $("stage").classList.add("ambient");
+}, 300);
+
+/* ---------- Clock ---------- */
+function tick() {
+  const d = new Date(), h = d.getHours();
+  const time = d.toLocaleTimeString("da-DK", { hour:"2-digit", minute:"2-digit" });
+  const date = d.toLocaleDateString("da-DK", { weekday:"long", day:"numeric", month:"long" });
+  const greet = h < 5 ? "God nat" : h < 10 ? "God morgen" : h < 12 ? "God formiddag" : h < 18 ? "God eftermiddag" : "God aften";
+  document.querySelectorAll("[data-clock]").forEach(e => e.textContent = time);
+  document.querySelectorAll("[data-date]").forEach(e => e.textContent = date);
+  document.querySelectorAll("[data-greet]").forEach(e => e.textContent = greet);
+}
+setInterval(tick, 10000);
+
+/* ---------- Backgrounds from Reddit (like Projectivy's wallpaper source) ---------- */
+let pool = [], poolIdx = 0, bgTimer = null, front = "bgA";
+const FALLBACK = [ // used when Reddit can't be reached
+  "linear-gradient(135deg,#0f2027,#203a43,#2c5364)", "linear-gradient(135deg,#232526,#414345)",
+  "linear-gradient(135deg,#1d2b64,#3a6073)", "linear-gradient(135deg,#3e5151,#decba4)",
+];
+function decode(s) { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; }
+function status(msg) { $("status").textContent = msg; }
+
+async function fetchSub(sub) {
+  const [kind, t] = cfg.sort.split("-");
+  const url = `https://www.reddit.com/r/${encodeURIComponent(sub)}/${kind}.json?limit=50&raw_json=1` + (t ? `&t=${t}` : "");
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`r/${sub}: HTTP ${res.status}`);
+  const json = await res.json();
+  return json.data.children.map(c => c.data).filter(p => {
+    if (p.over_18 || p.is_video || !p.preview) return false;
+    const src = p.preview.images[0].source;
+    return src.width >= 1600 && src.width / src.height >= 1.3; // TV-friendly: big and landscape
+  }).map(p => {
+    const src = p.preview.images[0].source;
+    const full = /\.(jpe?g|png)$/i.test(p.url) ? p.url : decode(src.url); // original file, else Reddit's preview
+    return { url:full, title:p.title.replace(/\s*\[[^\]]*\]\s*/g, " ").trim(), author:p.author, sub:p.subreddit };
+  });
+}
+async function loadPool() {
+  const subs = cfg.sub.split(",").map(s => s.trim().replace(/^r\//, "")).filter(Boolean);
+  if (location.protocol.startsWith("http")) {
+    // Served by devserver.py: use its wallpaper API (Bing and/or Reddit's official API)
+    const src = cfg.wpSource || "google";
+    status("Loading wallpapers (" + src + ")…");
+    const r = await (await fetch(`/api/wallpapers?source=${src}&subs=${encodeURIComponent(subs.join(","))}&sort=${cfg.sort}`)).json();
+    pool = r.images.map(i => ({ url:i.url, fallback:i.fallback, title:i.title, author:null, sub:null, credit:i.credit }));
+    poolIdx = 0;
+    return status(pool.length ? `${pool.length} images.` + (r.errors.length ? " " + r.errors.join("; ") : "")
+                              : "No images: " + (r.errors.join("; ") || "none found") + ". Using built-in backgrounds.");
+  }
+  status("Loading from " + subs.map(s => "r/" + s).join(", ") + "…");
+  const results = await Promise.allSettled(subs.map(fetchSub));
+  pool = results.filter(r => r.status === "fulfilled").flatMap(r => r.value);
+  const errs = results.filter(r => r.status === "rejected").map(r => r.reason.message);
+  pool.sort(() => Math.random() - .5); poolIdx = 0;
+  status(pool.length ? `${pool.length} images found.` + (errs.length ? " Errors: " + errs.join("; ") : "")
+                     : "Could not load from Reddit (" + (errs.join("; ") || "no suitable images") + "). Using built-in backgrounds.");
+}
+function showLayer(bg, credit) {
+  const back = front === "bgA" ? "bgB" : "bgA", el = $(back);
+  el.style.backgroundImage = bg; el.classList.add("show"); $(front).classList.remove("show"); front = back;
+  $("credit").textContent = credit || "";
+}
+function nextBackground() {
+  if (!pool.length) return showLayer(FALLBACK[poolIdx++ % FALLBACK.length], "");
+  const item = pool[poolIdx++ % pool.length], img = new Image();
+  img.onload = () => showLayer(`url("${item.url}")`, item.credit !== undefined ? [item.title, item.credit].filter(Boolean).join(" · ") : `${item.title} · u/${item.author} · r/${item.sub}`);
+  img.onerror = () => {
+    if (item.fallback && img.src !== item.fallback) { item.url = item.fallback; img.src = item.fallback; return; }
+    pool.splice(pool.indexOf(item), 1); nextBackground(); // dead link: drop it
+  };
+  img.src = item.url;
+}
+// Daily mode: the same photo all day, a new one after midnight. Chosen from the date, so it survives restarts.
+function dayNumber() { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 60000) / 86400000); }
+function dailyBackground() {
+  if (!pool.length) return nextBackground();
+  const sorted = [...pool].sort((a, b) => a.url < b.url ? -1 : 1); // stable order, independent of server shuffle
+  poolIdx = dayNumber() % sorted.length;
+  const keep = pool; pool = sorted; nextBackground(); pool = keep;
+}
+async function startBackgrounds() {
+  try { await loadPool(); } catch (e) { pool = []; status("Error: " + e.message); }
+  clearInterval(bgTimer);
+  if (cfg.interval === "daily") {
+    dailyBackground();
+    let today = dayNumber();
+    bgTimer = setInterval(() => { if (dayNumber() !== today) { today = dayNumber(); loadPool().then(dailyBackground); } }, 60000);
+    return;
+  }
+  nextBackground();
+  if (+cfg.interval > 0) bgTimer = setInterval(nextBackground, cfg.interval * 1000);
+}
+// Re-read the photo collection once a day (after midnight), so Google's new photos join the rotation
+// even if the launcher runs for days. The server itself also re-fetches from Google daily.
+(() => {
+  let day = dayNumber();
+  setInterval(() => { if (dayNumber() !== day) { day = dayNumber(); loadPool().catch(() => {}); } }, 60000);
+})();
+
+/* ---------- Mockup settings panel ---------- */
+function applyDim() { document.documentElement.style.setProperty("--dim", cfg.dim); $("dimVal").textContent = Math.round(cfg.dim * 100) + "%"; }
+function fillForm() {
+  if (cfg.wpSource === "bing") cfg.wpSource = "google"; // new default: Google's own photos
+  $("wpSource").value = cfg.wpSource || "google"; $("idle").value = String(cfg.idle ?? DEFAULTS.idle); $("city").value = cfg.city || DEFAULTS.city; $("sub").value = cfg.sub; $("sort").value = cfg.sort; $("interval").value = String(cfg.interval); $("dim").value = cfg.dim; applyDim();
+  $("hdmiChecks").innerHTML = "";
+  HDMI.forEach(h => {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" ${cfg.hdmi[h.id] ? "checked" : ""}> ${h.port}${h.label !== h.port ? " · " + h.label : ""} connected`;
+    l.querySelector("input").onchange = e => { cfg.hdmi[h.id] = e.target.checked; save(); render(); };
+    $("hdmiChecks").append(l);
+  });
+}
+function toggleSettings(open) {
+  $("settings").classList.toggle("open", open);
+  mode = open ? "settings" : ($("qp").classList.contains("open") ? "qp" : $("allApps").classList.contains("open") ? "all" : "home");
+  if (open) { fillForm(); $("sub").focus(); } else document.activeElement.blur();
+}
+$("idle").addEventListener("change", e => { cfg.idle = +e.target.value; save(); });
+$("dim").addEventListener("input", e => { cfg.dim = +e.target.value; applyDim(); save(); });
+$("btnApply").onclick = () => { cfg.wpSource = $("wpSource").value; const city = $("city").value.trim() || DEFAULTS.city; if (city !== cfg.city) { cfg.city = city; save(); loadWeather(); } cfg.sub = $("sub").value || DEFAULTS.sub; cfg.sort = $("sort").value; cfg.interval = $("interval").value === "daily" ? "daily" : +$("interval").value; save(); startBackgrounds(); };
+$("btnNext").onclick = nextBackground;
+$("btnClose").onclick = () => toggleSettings(false);
+
+/* ---------- Scale the 1920x1080 stage to the window ---------- */
+function fit() { const s = Math.min(innerWidth / 1920, (innerHeight - 28) / 1080); $("stage").style.transform = `translate(-50%,calc(-50% - 14px)) scale(${s})`; }
+addEventListener("resize", fit); fit();
+
+/* ---------- Start ---------- */
+fillForm(); render(); startBackgrounds(); loadWeather();
+if (/qp/i.test(location.hash)) openQP();
+if (/wx/.test(location.hash)) setTimeout(() => { focus($("view").querySelector(".fx")); openWeather(); }, 2500);
+const am = location.hash.match(/apps=(\w+)/); if (am) setApps(am[1]);
+const fm = location.hash.match(/focus=(\w+)/); if (fm) focus(document.querySelector(`#view [data-key="${fm[1]}"]`));
+</script>
+</body>
+</html>

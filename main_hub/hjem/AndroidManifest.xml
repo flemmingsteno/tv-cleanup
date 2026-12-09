@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.tv.hjem">
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA"/>
+  <queries>
+    <package android:name="com.sony.dtv.audiooutput"/>
+    <package android:name="com.google.android.tvlauncher"/>
+    <package android:name="com.sony.dtv.tvx"/>
+    <package android:name="com.sony.dtv.configsettings"/>
+    <intent><action android:name="com.sony.dtv.audiooutput.IAudioOutputService"/></intent>
+    <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent>
+  </queries>
+  <!-- cleartext: only for the POWERNODE's local BluOS API (http://<lan-ip>:11000); all internet calls are https -->
+  <!-- DUMP: read "keys held" from the input status for hold-to-repeat volume (granted via adb pm grant) -->
+  <uses-permission android:name="android.permission.DUMP"/>
+  <application android:label="@string/app_name" android:icon="@drawable/ic_launcher" android:banner="@drawable/banner"
+      android:theme="@style/Home" android:allowBackup="false" android:usesCleartextTraffic="true">
+
+    <!-- The TV's home button lands here. It opens our menu, or the old Sony/Google home in "Gammel menu" mode. -->
+    <activity android:name=".Router" android:exported="true" android:theme="@style/Router"
+        android:launchMode="singleTask" android:excludeFromRecents="true" android:noHistory="true">
+      <intent-filter android:priority="1">
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.HOME"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </activity>
+
+    <activity android:name=".HomeActivity" android:exported="true" android:launchMode="singleTask"
+        android:excludeFromRecents="true" android:stateNotNeeded="true" android:clearTaskOnLaunch="true"
+        android:screenOrientation="landscape"
+        android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|density"/>
+
+    <!-- Shown as an app tile in the OLD menu, so the parents can switch back to the new one. -->
+    <activity android:name=".NewMenuActivity" android:exported="true" android:label="@string/new_menu"
+        android:banner="@drawable/banner_new" android:theme="@style/Router" android:excludeFromRecents="true" android:noHistory="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <!-- Remote's settings button: our settings panel over whatever is playing -->
+    <activity android:name=".PanelActivity" android:exported="false" android:theme="@style/Panel"
+        android:launchMode="singleTask" android:taskAffinity="local.tv.hjem.panel" android:excludeFromRecents="true"
+        android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|density"/>
+
+    <service android:name=".KeyService" android:exported="true" android:label="@string/a11y_label"
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/keys"/>
+    </service>
+    <!-- Screensaver (replaces Google's Backdrop): settings put secure screensaver_components local.tv.hjem/local.tv.hjem.HjemDream -->
+    <service android:name=".HjemDream" android:exported="true" android:label="@string/app_name"
+        android:permission="android.permission.BIND_DREAM_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.dreams.DreamService"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+      </intent-filter>
+    </service>
+  </application>
+</manifest>
