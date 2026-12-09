@@ -123,7 +123,7 @@ public class HomeActivity extends Activity {
             }
         } catch (Exception ignored) { }
         photos = Wallpapers.cached(this);
-        Collections.shuffle(photos);
+        photos = Wallpapers.mix(photos, Prefs.sp(this).getString("bgUrl", ""));
         syncPhotoIdx();
         weather = Weather.cached(this);
         renderWeather();
@@ -132,6 +132,8 @@ public class HomeActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (panelOnly()) return;
+        try { ((TvInputManager) getSystemService(Context.TV_INPUT_SERVICE)).registerCallback(inputWatch, ui); }
+        catch (Exception ignored) { }
         // Back from the screensaver/an app: full menu, and the 30 s calm countdown starts now (the key that woke
         // the screensaver never reaches us)
         endCalm(false);
@@ -194,6 +196,8 @@ public class HomeActivity extends Activity {
 
     @Override protected void onPause() {
         super.onPause();
+        try { ((TvInputManager) getSystemService(Context.TV_INPUT_SERVICE)).unregisterCallback(inputWatch); }
+        catch (Exception ignored) { }
         ui.removeCallbacksAndMessages(null);
         // NOT endCalm here: the screensaver fades in over the paused menu, which must stay faded (user saw a flash)
     }
@@ -579,9 +583,9 @@ public class HomeActivity extends Activity {
         photoBtns = new LinearLayout(this);
         photoBtns.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         photoBtns.setClipChildren(false);
+        addRound(photoBtns, R.drawable.ic_photos, "Billedkategorier", v -> openPhotoCats());
         addRound(photoBtns, R.drawable.ic_prev, "Forrige billede", v -> prevPhoto());
         addRound(photoBtns, R.drawable.ic_next, "Næste billede", v -> { nextPhoto(); restartPhotoTimer(); });
-        addRound(photoBtns, R.drawable.ic_photos, "Billedkategorier", v -> openPhotoCats());
         home.addView(photoBtns, corner(Gravity.BOTTOM | Gravity.START, 40, 40));
         photoBtns.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             v.setPivotX(0);
@@ -892,6 +896,22 @@ public class HomeActivity extends Activity {
     }
 
     // ------------------------------------------------------------------ inputs (HDMI etc.)
+    /** Keep "Tilslutninger" live: a PS5 going to rest mode is reported a few seconds after we may already be
+     *  on screen (e.g. right after the no-signal return), so re-draw on every input change (debounced). */
+    final Runnable inputsRedraw = () -> {
+        boolean had = inputs.findFocus() != null;
+        renderInputs();
+        if (had && inputs.getChildCount() > 0) inputs.getChildAt(0).requestFocus();
+        else if (had && grid != null) grid.requestFocus();
+    };
+    final TvInputManager.TvInputCallback inputWatch = new TvInputManager.TvInputCallback() {
+        void changed() { ui.removeCallbacks(inputsRedraw); ui.postDelayed(inputsRedraw, 500); }
+        @Override public void onInputStateChanged(String id, int state) { changed(); }
+        @Override public void onInputAdded(String id) { changed(); }
+        @Override public void onInputRemoved(String id) { changed(); }
+        @Override public void onInputUpdated(String id) { changed(); }
+    };
+
     void renderInputs() {
         inputs.removeAllViews();
         try {
@@ -938,7 +958,7 @@ public class HomeActivity extends Activity {
         s.setPadding(0, px(6), 0, 0);
         t.addView(n);
         if (!sub.isEmpty()) t.addView(s);
-        t.setOnClickListener(v -> launch(intents));
+        t.setOnClickListener(v -> { KeyService.inputChosenAt = SystemClock.uptimeMillis(); launch(intents); });
         t.setOnFocusChangeListener((v, has) -> {
             v.setBackground(round(has ? FOCUS_BG : bgc, 12 * k));
             n.setTextColor(has ? TEXT_FOCUSED : Color.WHITE);
@@ -955,10 +975,10 @@ public class HomeActivity extends Activity {
     void refreshPhotos() {
         bg.execute(() -> {
             List<Wallpapers.Photo> fresh = Wallpapers.refresh(this);
-            Collections.shuffle(fresh);
+            List<Wallpapers.Photo> mixed = Wallpapers.mix(fresh, Prefs.sp(this).getString("bgUrl", ""));
             ui.post(() -> {
                 boolean first = photos.isEmpty();
-                photos = fresh;
+                photos = mixed;
                 photoIdx = -1;
                 syncPhotoIdx();
                 if (first && !new java.io.File(getFilesDir(), "bg.jpg").exists()) nextPhoto();
@@ -986,11 +1006,11 @@ public class HomeActivity extends Activity {
         sub.setPadding(px(8), 0, 0, px(10));
         box.addView(sub);
         Runnable apply = () -> {
-            photoBtns.getChildAt(2).requestFocus();
+            photoBtns.getChildAt(0).requestFocus(); // categories button
             if (sel.equals(before)) return;
             Wallpapers.setSelected(this, sel);
             photos = Wallpapers.cached(this);
-            Collections.shuffle(photos);
+            photos = Wallpapers.mix(photos, Prefs.sp(this).getString("bgUrl", ""));
             photoIdx = -1;
             syncPhotoIdx();
             if (photoIdx < 0) { nextPhoto(); restartPhotoTimer(); } // the photo on screen is from a category now off
@@ -1031,8 +1051,8 @@ public class HomeActivity extends Activity {
                 } else sel.add(id);
                 label.run();
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(760), px(68));
-            lp.topMargin = px(8);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(760), px(60));
+            lp.topMargin = px(6);
             box.addView(row, lp);
             if (first == null) first = row;
         }
@@ -1046,8 +1066,8 @@ public class HomeActivity extends Activity {
             ((TextView) v).setTextColor(has ? TEXT_FOCUSED : TEXT);
         });
         done.setOnClickListener(v -> { closeOverlay(); apply.run(); });
-        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(px(760), px(68));
-        dlp.topMargin = px(16);
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(px(760), px(60));
+        dlp.topMargin = px(12);
         box.addView(done, dlp);
         dim.addView(box, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         showOverlay(dim, first, apply);
@@ -1668,7 +1688,7 @@ public class HomeActivity extends Activity {
                     boolean on = !AudioRoute.wifiVolume(this);
                     AudioRoute.setWifiVolume(this, on);
                     if (wifiTile[0] != null) ((TextView) wifiTile[0].getChildAt(1)).setText("Wi-Fi-lydstyrke: " + (on ? "til" : "fra"));
-                    showToast(on ? "Wi-Fi-lydstyrke: til (bruges uden HDMI)" : "Wi-Fi-lydstyrke: fra", 3000); }},
+                    showToast(on ? "Wi-Fi-lydstyrke: til (hurtig, hvert tryk tæller)" : "Wi-Fi-lydstyrke: fra (lydstyrken går over HDMI)", 3500); }},
                 {R.drawable.ic_moon, "Pauseskærm", (Runnable) () -> { closeOverlay();
                     launch(cmp("com.android.systemui", "com.android.systemui.Somnambulator")); }},
                 {R.drawable.ic_input, "Indgange", (Runnable) () -> { closeOverlay();
@@ -1768,16 +1788,30 @@ public class HomeActivity extends Activity {
     void startCalm() {
         calm = true;
         calmSince = SystemClock.uptimeMillis();
-        android.view.animation.LinearInterpolator lin = new android.view.animation.LinearInterpolator();
-        for (View v : calmViews()) v.animate().alpha(0).setStartDelay(0).setDuration(CALM_FADE).setInterpolator(lin).start();
-        for (View v : new View[]{right, credit}) // clock/weather and photo text: to the screensaver's 50 %
-            v.animate().alpha(HjemDream.INFO_ALPHA).setStartDelay(0).setDuration(CALM_FADE).setInterpolator(lin).start();
+        for (View v : calmViews()) v.animate().cancel();
+        for (View v : new View[]{right, credit}) v.animate().cancel();
         right.setBackground(null);
+        ui.removeCallbacks(calmStep);
+        ui.post(calmStep);
     }
+
+    /** The 5-minute fade moves less than one alpha level per second, so step it twice a second instead of
+     *  animating at the TV's full frame rate (saves CPU/GPU while nobody is touching the remote). */
+    static final long CALM_STEP_MS = 500;
+    final Runnable calmStep = new Runnable() {
+        @Override public void run() {
+            if (!calm) return;
+            float f = Math.min(1f, (SystemClock.uptimeMillis() - calmSince) / (float) CALM_FADE);
+            for (View v : calmViews()) v.setAlpha(1 - f);
+            for (View v : new View[]{right, credit}) v.setAlpha(1 - f * (1 - HjemDream.INFO_ALPHA));
+            if (f < 1) ui.postDelayed(this, CALM_STEP_MS);
+        }
+    };
 
     void endCalm(boolean animate) {
         if (!calm) return;
         calm = false;
+        ui.removeCallbacks(calmStep);
         for (View v : calmViews()) v.animate().alpha(1).setStartDelay(0).setDuration(animate ? 350 : 0).start();
         for (View v : new View[]{right, credit}) v.animate().alpha(1).setStartDelay(0).setDuration(animate ? 350 : 0).start();
         if (right.hasFocus()) right.setBackground(round(0x59000000, 20 * k));

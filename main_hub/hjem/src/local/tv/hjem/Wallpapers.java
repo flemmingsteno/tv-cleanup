@@ -21,10 +21,13 @@ final class Wallpapers {
     /** Google's collections that suit a TV background: {id, Danish name}. All are fetched; the user picks which to show. */
     static final String[][] CATEGORIES = {
             {"landscape", "Landskaber"}, {"underwater", "Marinebilleder"}, {"satellite_for_NTP", "Jorden"},
-            {"abstract_for_NTP", "Liv"}, {"city_for_NTP", "Bybilleder"}, {"art_for_NTP", "Kunst"},
-            {"material-texture_for_NTP", "Strukturer"}, {"geometric_shapes_NTP", "Geometriske figurer"}};
+            {"earthview", "Google Earth View"}, {"abstract_for_NTP", "Liv"}, {"city_for_NTP", "Bybilleder"},
+            {"art_for_NTP", "Kunst"}, {"material-texture_for_NTP", "Strukturer"},
+            {"geometric_shapes_NTP", "Geometriske figurer"}, {"bing", "Dagens billede"}};
     static final String DEFAULT_CATS = "landscape,underwater,satellite_for_NTP,abstract_for_NTP";
-    static final String BING = "bing"; // fallback photos: shown whatever is picked
+    static final String BING = "bing", EARTH = "earthview";
+    static final int BING_KEEP = 365;   // Bing only offers the last ~8 days: keep collecting, up to a year
+    static final int MIX_CAP = 150;     // per category per round, so Earth View's ~2600 don't drown the rest
     static final long MAX_AGE = 24 * 3600_000L;
 
     static final class Photo {
@@ -40,7 +43,7 @@ final class Wallpapers {
         long checked, since;
     }
 
-    private static File cacheFile(Context c) { return new File(c.getFilesDir(), "wallpapers8.json"); }
+    private static File cacheFile(Context c) { return new File(c.getFilesDir(), "wallpapers9.json"); }
 
     // ---- which categories to show (Prefs "photoCats") ----
     static java.util.Set<String> selected(Context c) {
@@ -70,7 +73,7 @@ final class Wallpapers {
     private static List<Photo> pick(Context c, List<Photo> all) {
         java.util.Set<String> sel = selected(c);
         List<Photo> out = new ArrayList<>();
-        for (Photo p : all) if (sel.contains(p.cat) || BING.equals(p.cat)) out.add(p);
+        for (Photo p : all) if (sel.contains(p.cat)) out.add(p);
         if (out.isEmpty()) out.addAll(all); // never leave the TV without photos
         return out;
     }
@@ -110,7 +113,7 @@ final class Wallpapers {
             List<Photo> got = null;
             for (int attempt = 1; attempt <= 3 && got == null; attempt++) { // the TV is slow right after waking: retry
                 try {
-                    got = google(id);
+                    got = EARTH.equals(id) ? earthView(c) : BING.equals(id) ? bingCollect(before.get(id)) : google(id);
                     android.util.Log.i("HjemWall", id + ": " + got.size() + " photos");
                 } catch (Exception e) {
                     android.util.Log.w("HjemWall", id + " attempt " + attempt + ": " + e);
@@ -130,9 +133,6 @@ final class Wallpapers {
                 photos.addAll(tagged);
             } else if (prev != null) photos.addAll(prev);
             try { changed.put(id, when); } catch (Exception ignored) { }
-        }
-        if (!gotAny && photos.isEmpty()) {
-            try { for (Photo p : bing()) photos.add(new Photo(p.url, p.credit, BING)); } catch (Exception ignored) { }
         }
         if (photos.isEmpty()) return cached(c);
         try {
@@ -224,6 +224,51 @@ final class Wallpapers {
         }
         for (String t : texts) if (readable(t)) return t;
         return "";
+    }
+
+    /** Google Earth View: Google ended the site, so the list (id|place) ships in res/raw; photos are on gstatic, 1800x1200. */
+    static List<Photo> earthView(Context c) throws Exception {
+        List<Photo> out = new ArrayList<>();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(
+                c.getResources().openRawResource(R.raw.earthview), StandardCharsets.UTF_8))) {
+            for (String line; (line = r.readLine()) != null; ) {
+                int bar = line.indexOf('|');
+                if (bar <= 0) continue;
+                out.add(new Photo("https://www.gstatic.com/prettyearth/assets/full/" + line.substring(0, bar) + ".jpg",
+                        line.substring(bar + 1) + "\nGoogle Earth"));
+            }
+        }
+        return out;
+    }
+
+    /** Bing's photo of the day, collected: the newest ~8 plus what we kept before (newest first, up to BING_KEEP). */
+    static List<Photo> bingCollect(List<Photo> prev) throws Exception {
+        List<Photo> out = new ArrayList<>(bing());
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (Photo p : out) seen.add(p.url);
+        if (prev != null) for (Photo p : prev) if (out.size() < BING_KEEP && seen.add(p.url)) out.add(p);
+        return out;
+    }
+
+    /** Play order: each category shuffled and capped at MIX_CAP, then dealt out in turn, so every picked
+     *  category shows up about equally often. The photo on screen (keepUrl) always stays in the list. */
+    static List<Photo> mix(List<Photo> photos, String keepUrl) {
+        java.util.Map<String, List<Photo>> by = new java.util.LinkedHashMap<>();
+        for (Photo p : photos) by.computeIfAbsent(p.cat, k -> new ArrayList<>()).add(p);
+        List<List<Photo>> groups = new ArrayList<>();
+        for (List<Photo> g : by.values()) {
+            Collections.shuffle(g);
+            List<Photo> capped = new ArrayList<>(g.subList(0, Math.min(MIX_CAP, g.size())));
+            for (Photo p : g) if (p.url.equals(keepUrl) && !capped.contains(p)) capped.set(0, p);
+            groups.add(capped);
+        }
+        Collections.shuffle(groups);
+        List<Photo> out = new ArrayList<>();
+        for (int i = 0, added = 1; added > 0; i++) {
+            added = 0;
+            for (List<Photo> g : groups) if (i < g.size()) { out.add(g.get(i)); added++; }
+        }
+        return out;
     }
 
     static List<Photo> bing() throws Exception {

@@ -42,7 +42,6 @@ public class HjemDream extends DreamService {
     static final float SHADE = HomeActivity.CALM_SHADE;
     static final float INFO_ALPHA = .7f;              // 30% see-through (user; was 50%)
     static final long PHOTO_EVERY = 2 * 60_000L;      // new photo every 2 min (user)
-    static final long DRIFT_STEP_MS = 8_000L;         // info block moves 1 px per step: never noticeable (user)
     static final Locale DA = new Locale("da", "DK");
 
     final Handler ui = new Handler(Looper.getMainLooper());
@@ -121,16 +120,16 @@ public class HjemDream extends DreamService {
             }
         } catch (Exception ignored) { }
         photos = Wallpapers.cached(this);
-        Collections.shuffle(photos);
+        photos = Wallpapers.mix(photos, Prefs.sp(this).getString("bgUrl", ""));
         renderWeather();
         tick.run();
         // place the info block somewhere, then fade it in and keep it drifting
         info.post(() -> {
             info.setTranslationX(Math.round(randX()));
             info.setTranslationY(Math.round(randY()));
-            info.animate().alpha(INFO_ALPHA).setDuration(3000).start();
+            fadeTo(info, INFO_ALPHA, 0, 3000);
             // starts as dark as the menu (no jump), then the photo goes to full brightness: no dimming (user)
-            shade.animate().alpha(0).setStartDelay(500).setDuration(1500).start();
+            fadeTo(shade, 0, 500, 1500);
             drift();
         });
         ui.postDelayed(photoTimer, PHOTO_EVERY);
@@ -149,8 +148,8 @@ public class HjemDream extends DreamService {
     }
 
     // ---- anti burn-in: the info block never stands still
-    // Creeps 1 whole pixel at a time toward a random spot, one step every DRIFT_STEP_MS: far too slow to see
-    // (a full move takes minutes) and whole pixels avoid the shimmer of text at fractional positions.
+    // Creeps 1 whole pixel per minute (on the clock's tick) toward a random spot: far too slow to see,
+    // and whole pixels avoid the shimmer of text at fractional positions.
     float driftX, driftY;
     final Runnable driftStep = new Runnable() {
         @Override public void run() {
@@ -161,14 +160,12 @@ public class HjemDream extends DreamService {
                 info.setTranslationX(Math.round(x + dx / d));
                 info.setTranslationY(Math.round(y + dy / d));
             }
-            ui.postDelayed(this, DRIFT_STEP_MS);
         }
     };
 
     void drift() {
         driftX = info.getTranslationX();
         driftY = info.getTranslationY();
-        ui.postDelayed(driftStep, DRIFT_STEP_MS);
     }
     // wanders slowly around the bottom right corner (up to 50 px left, 36 px up, never off screen) so no pixel
     // shows the same thing for long
@@ -178,6 +175,7 @@ public class HjemDream extends DreamService {
     final Runnable tick = new Runnable() {
         @Override public void run() {
             clock.setText(new SimpleDateFormat("HH.mm", DA).format(new Date()));
+            driftStep.run(); // anti burn-in step in the same frame as the clock: the screen redraws once a minute, no more
             ui.postDelayed(this, 60_000 - System.currentTimeMillis() % 60_000 + 50);
         }
     };
@@ -203,24 +201,21 @@ public class HjemDream extends DreamService {
         });
     }
 
-    /** Cross-fade to a photo and start its slow pan/zoom (the photo is never perfectly still either). */
+    /** Cross-fade to a photo. The photo then stands still (like Google's Backdrop): no frames drawn until the next one. */
     void show(Bitmap b, String credit, boolean fade) {
         if (b == null) return;
         ImageView in = aOnTop ? bgB : bgA, out = aOnTop ? bgA : bgB;
         in.setImageBitmap(b);
         in.bringToFront();
-        in.setScaleX(1.02f);
-        in.setScaleY(1.02f);
+        in.setScaleX(1f);
+        in.setScaleY(1f);
         in.setTranslationX(0);
         in.setTranslationY(0);
-        float dx = (rnd.nextBoolean() ? 1 : -1) * px(30), dy = (rnd.nextBoolean() ? 1 : -1) * px(16);
-        in.animate().scaleX(1.08f).scaleY(1.08f).translationX(dx).translationY(dy).setDuration(PHOTO_EVERY + 5000)
-                .setInterpolator(new LinearInterpolator()).start();
         shade.bringToFront(); // keep shade + info above the photos
         info.bringToFront();
         if (fade) {
             in.setAlpha(0f);
-            ViewFade.cross(in, out);
+            crossFade(in, out);
         } else {
             in.setAlpha(1f);
             out.setAlpha(0f);
@@ -277,13 +272,43 @@ public class HjemDream extends DreamService {
     int px(float v) { return Math.round(v * k); }
 
     /** 2 s cross-fade between the two photo layers. */
-    static final class ViewFade {
-        static void cross(ImageView in, ImageView out) {
-            in.animate().alpha(1).setDuration(2000).withEndAction(() -> {
-                out.animate().cancel();
+    /** Alpha fade stepped at FADE_FPS (see crossFade), linear, after `delay` ms. */
+    void fadeTo(View v, float to, long delay, long dur) {
+        ui.postDelayed(new Runnable() {
+            final float from = v.getAlpha();
+            long t0 = -1;
+            @Override public void run() {
+                if (t0 < 0) t0 = android.os.SystemClock.uptimeMillis();
+                float f = Math.min(1f, (android.os.SystemClock.uptimeMillis() - t0) / (float) dur);
+                v.setAlpha(from + (to - from) * f);
+                if (f < 1) ui.postDelayed(this, 1000 / FADE_FPS);
+            }
+        }, delay);
+    }
+
+    /** Photo cross-fade, stepped at FADE_FPS instead of the TV's full rate: 2 s at 30 fps looks just as smooth
+     *  for a slow fade between two still photos, at half the frames (user). */
+    static final int FADE_FPS = 30;
+    static final long FADE_MS = 2000;
+    Runnable fade;
+    void crossFade(ImageView in, ImageView out) {
+        Runnable old = fade;
+        fade = null;
+        if (old != null) { ui.removeCallbacks(old); old.run(); } // a fade still running: it sees it's superseded and ends at once
+        long t0 = android.os.SystemClock.uptimeMillis();
+        fade = new Runnable() {
+            boolean done;
+            @Override public void run() {
+                if (done) return;
+                float f = Math.min(1f, (android.os.SystemClock.uptimeMillis() - t0) / (float) FADE_MS);
+                if (fade != this) f = 1; // superseded by a newer fade: jump to the end
+                in.setAlpha(f);
+                if (f < 1) { ui.postDelayed(this, 1000 / FADE_FPS); return; }
+                done = true;
                 out.setImageDrawable(null);
                 out.setAlpha(0f);
-            }).start();
-        }
+            }
+        };
+        ui.post(fade);
     }
 }

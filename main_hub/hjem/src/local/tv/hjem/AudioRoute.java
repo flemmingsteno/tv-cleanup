@@ -38,7 +38,47 @@ final class AudioRoute {
     interface Listener { void step(String text, boolean done); }
 
     static boolean wifiVolume(Context c) { return Prefs.sp(c).getBoolean("wifiVolume", true); }
-    static void setWifiVolume(Context c, boolean on) { Prefs.sp(c).edit().putBoolean("wifiVolume", on).apply(); }
+    static void setWifiVolume(Context c, boolean on) {
+        Prefs.sp(c).edit().putBoolean("wifiVolume", on).apply();
+        setCecVolume(c, !on); // with HDMI: on = the TV stops sending volume over HDMI-CEC, we send it over Wi-Fi
+        if (on) one.execute(() -> syncTvToAmp(c));
+    }
+
+    // ---- HDMI-CEC volume (Settings.Global, hidden on Android 10): the TV keeps ARC sound but stops forwarding volume
+    // keys over CEC when this is 0; its own volume number still moves instantly (tested 2026-12-09), and we copy that
+    // number to the POWERNODE over Wi-Fi. Needs WRITE_SECURE_SETTINGS (build.sh grants it).
+    static final String CEC_VOLUME = "hdmi_control_volume_control_enabled";
+    static boolean cecVolume(Context c) {
+        return android.provider.Settings.Global.getInt(c.getContentResolver(), CEC_VOLUME, 1) == 1;
+    }
+    static void setCecVolume(Context c, boolean on) {
+        if (cecVolume(c) == on) return;
+        try {
+            android.provider.Settings.Global.putInt(c.getContentResolver(), CEC_VOLUME, on ? 1 : 0);
+            Log.i(TAG, "HDMI-CEC volume " + (on ? "on" : "off"));
+        } catch (Exception e) { Log.w(TAG, "CEC volume: " + e); }
+    }
+    /** HDMI ARC carries the sound but we do the volume (Wi-Fi). */
+    static boolean wifiArc(Context c) { return arcUp(c) && !cecVolume(c); }
+
+    /** TV's number := the POWERNODE's, so the next press steps from what you hear (no jump). Only when it plays the TV. */
+    static void syncTvToAmp(Context c) {
+        try {
+            BluOS b = BluOS.find(c);
+            if (b == null) return;
+            List<BluOS.Input> ins = b.inputs();
+            Mode m = detect(c, ins);
+            BluOS.Input in = tvInput(m, ins);
+            if (!mirrors(c, m) || in == null || !in.name.equals(b.nowPlaying())) return;
+            int v = b.volume();
+            AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+            int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+            prevTv = v;
+            wanted = lastSent = v;
+            am.setStreamVolume(AudioManager.STREAM_MUSIC, Math.round(v * max / 100f), 0);
+            Log.i(TAG, "TV volume synced to POWERNODE: " + v);
+        } catch (Exception e) { Log.w(TAG, "sync: " + e); }
+    }
 
     // ---------------------------------------------------------------- detection
     static boolean tvHas(Context c, int... types) {
@@ -74,8 +114,11 @@ final class AudioRoute {
         }
     }
 
-    /** Volume over Wi-Fi only when HDMI isn't doing it. */
-    static boolean mirrors(Context c, Mode m) { return (m == Mode.OPTICAL || m == Mode.JACK) && !arcUp(c); }
+    /** Volume over Wi-Fi only when HDMI isn't doing it (no ARC, or ARC with the TV's CEC volume switched off). */
+    static boolean mirrors(Context c, Mode m) {
+        if (m == Mode.HDMI) return !cecVolume(c);
+        return (m == Mode.OPTICAL || m == Mode.JACK) && !arcUp(c);
+    }
 
     static int tvVolume(Context c) {
         AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
@@ -127,7 +170,13 @@ final class AudioRoute {
     static long lastWarn;
     static Mode lastMode;
 
-    static void start(Context service) {
+    static boolean started;
+
+    /** Once per process: Android re-connects the accessibility service now and then (e.g. around sleep), and each
+     *  extra start used to add another source watcher; a stale one reset Spotify to 2 after a volume press (bug). */
+    static synchronized void start(Context service) {
+        if (started) return;
+        started = true;
         svc = service.getApplicationContext();
         hold = new VolumeHold(svc); // hold Vol +/- to keep going
         prevTv = tvVolume(svc); // starting point, so the very first press already has a direction
@@ -136,13 +185,16 @@ final class AudioRoute {
         svc.registerReceiver(new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
                 if (i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1) != AudioManager.STREAM_MUSIC) return;
-                if ("android.media.STREAM_MUTE_CHANGED_ACTION".equals(i.getAction()))
+                if ("android.media.STREAM_MUTE_CHANGED_ACTION".equals(i.getAction())) {
                     wantedMute = i.getBooleanExtra("android.media.EXTRA_STREAM_VOLUME_MUTED", false);
-                else {
+                    if (wifiArc(c) && wifiVolume(c)) VolumeBar.show(tvVolume(c), wantedMute);
+                } else {
                     int v = tvVolume(c);
                     if (prevTv >= 0) { steps.addAndGet(v - prevTv); if (hold != null) hold.onVolumeChanged(v - prevTv); }
                     prevTv = v;
                     wanted = v;
+                    // Sony shows no bar for HDMI without CEC volume: ours, straight away (the sound follows over Wi-Fi)
+                    if (wifiArc(c) && wifiVolume(c)) VolumeBar.show(v, false);
                 }
                 kick();
             }
@@ -161,11 +213,16 @@ final class AudioRoute {
 
     /** Volume a phone starts at when it takes over the speakers (Bluetooth / Spotify Connect) (user). */
     static final int PHONE_START_VOLUME = 2;
+    /** After starting a phone at 2: for PHONE_GUARD_MS, a single rise bigger than PHONE_MAX_JUMP is the phone's stale
+     *  level coming back; it becomes one PHONE_STEP instead (Spotify on a phone steps by 4). */
+    static final long PHONE_GUARD_MS = 60_000;
+    static final int PHONE_MAX_JUMP = 5, PHONE_STEP = 4;
 
     /** Follows the POWERNODE's status (long poll): when Bluetooth or Spotify takes over, start it at volume 2. */
     static void watchSource() {
         Thread t = new Thread(() -> {
             String prev = null, etag = null;
+            long phoneAt = 0; int lastVol = -1;
             while (true) {
                 try {
                     BluOS b = BluOS.find(svc);
@@ -173,10 +230,31 @@ final class AudioRoute {
                     String st = b.statusChange(etag, 60);
                     etag = BluOS.etag(st);
                     String src = BluOS.source(st);
-                    if (prev != null && !src.equals(prev) && (src.equals("bluetooth") || src.equals("spotify"))) {
-                        b.setVolume(PHONE_START_VOLUME);
-                        Log.i(TAG, prev + " -> " + src + ": volume " + PHONE_START_VOLUME);
+                    if (wifiVolume(svc) && arcUp(svc) && cecVolume(svc)) { // answering again after a fallback
+                        setCecVolume(svc, false);
+                        syncTvToAmp(svc);
                     }
+                    if (prev != null && !prev.equals("tv") && src.equals("tv") && wifiArc(svc)) syncTvToAmp(svc);
+                    boolean phone = src.equals("bluetooth") || src.equals("spotify");
+                    int vol = -1;
+                    try { vol = Integer.parseInt(BluOS.tag(st, "volume").trim()); } catch (Exception ignored) { }
+                    if (prev != null && !src.equals(prev) && phone) {
+                        b.setVolume(PHONE_START_VOLUME);
+                        phoneAt = android.os.SystemClock.uptimeMillis();
+                        lastVol = PHONE_START_VOLUME;
+                        Log.i(TAG, prev + " -> " + src + ": volume " + PHONE_START_VOLUME);
+                    } else if (phone && vol >= 0 && lastVol >= 0
+                            && android.os.SystemClock.uptimeMillis() - phoneAt < PHONE_GUARD_MS
+                            && vol - lastVol > PHONE_MAX_JUMP) {
+                        // The phone (Spotify app / Bluetooth) still remembers its old level and sends "old + one step":
+                        // 2 -> 10 at once. Pull it back to one step above where it was (user saw the jump, 2026-12-09).
+                        int fixed = lastVol + PHONE_STEP;
+                        b.setVolume(fixed);
+                        Log.i(TAG, "phone jumped " + lastVol + " -> " + vol + ": back to " + fixed);
+                        vol = fixed;
+                    }
+                    if (vol >= 0) lastVol = vol;
+                    if (!phone) phoneAt = 0;
                     prev = src;
                 } catch (InterruptedException e) {
                     return;
@@ -194,12 +272,12 @@ final class AudioRoute {
     /** Send the newest volume; presses that arrive meanwhile collapse into one (the last value wins). */
     static void kick() {
         if (busy || svc == null || !wifiVolume(svc)) return;
-        if (arcUp(svc)) return; // HDMI ARC up: TV + POWERNODE handle volume over HDMI, no Wi-Fi needed
+        if (arcUp(svc) && cecVolume(svc)) return; // HDMI-CEC does the volume: no Wi-Fi needed
         busy = true;
         one.execute(() -> {
             try {
                 BluOS b = BluOS.find(svc);
-                if (b == null) { warn("Forstærkeren svarer ikke over Wi-Fi"); return; }
+                if (b == null) { wifiFailed(); return; }
                 List<BluOS.Input> ins = b.inputs();
                 Mode m = detect(svc, ins);
                 BluOS.Input in = tvInput(m, ins);
@@ -212,7 +290,11 @@ final class AudioRoute {
                     // Bluetooth/Spotify/radio (or no TV cable at all): move it as many steps as were pressed (user).
                     // The music keeps playing; it goes back to the TV when the TV is turned on or via "Genopret lyd".
                     int d = steps.getAndSet(0);
-                    if (d != 0) { sent = Math.max(0, Math.min(100, b.volume() + d)); b.setVolume(sent); }
+                    if (d != 0) {
+                        sent = Math.max(0, Math.min(100, b.volume() + d));
+                        b.setVolume(sent);
+                        if (wifiArc(svc)) VolumeBar.show(sent, false); // the phone's real level, not the TV's number
+                    }
                     lastSent = wanted;
                 }
                 Boolean mute = wantedMute;
@@ -220,7 +302,7 @@ final class AudioRoute {
                 Log.d(TAG, "volume " + sent + " (" + m + ")");
             } catch (Exception e) {
                 Log.w(TAG, "volume: " + e);
-                warn("Forstærkeren svarer ikke over Wi-Fi");
+                wifiFailed();
             } finally {
                 busy = false;
                 if ((wanted >= 0 && wanted != lastSent) || steps.get() != 0) ui.post(AudioRoute::kick); // pressed meanwhile
@@ -228,9 +310,18 @@ final class AudioRoute {
         });
     }
 
-    /** Switch the POWERNODE to the TV input (if it isn't) and give it the TV's volume. Only without HDMI ARC. */
+    /** POWERNODE unreachable over Wi-Fi. With HDMI: hand the volume back to HDMI-CEC so the remote keeps working;
+     *  the source watcher switches Wi-Fi volume on again once the POWERNODE answers (fallback, user). */
+    static void wifiFailed() {
+        if (arcUp(svc) && !cecVolume(svc)) {
+            setCecVolume(svc, true);
+            warn("Forstærkeren svarer ikke over Wi-Fi – lydstyrken går over HDMI indtil videre");
+        } else warn("Forstærkeren svarer ikke over Wi-Fi");
+    }
+
+    /** Switch the POWERNODE to the TV input (if it isn't) and give it the TV's volume. Not when HDMI-CEC does it. */
     static void toTv() {
-        if (svc == null || !wifiVolume(svc) || arcUp(svc)) return;
+        if (svc == null || !wifiVolume(svc) || (arcUp(svc) && cecVolume(svc))) return;
         one.execute(() -> {
             try {
                 BluOS b = BluOS.find(svc);

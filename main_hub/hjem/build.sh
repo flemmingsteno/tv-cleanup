@@ -26,6 +26,7 @@ if [ "$1" = install ]; then
   WAS_DREAMING=$(adb -s ${TV:-192.168.50.82:5555} shell dumpsys power | grep -c 'mWakefulness=Dreaming' || true)
   adb -s ${TV:-192.168.50.82:5555} install -r Hjem.apk
   adb -s ${TV:-192.168.50.82:5555} shell pm grant local.tv.hjem android.permission.DUMP || true  # hold-to-repeat volume
+  adb -s ${TV:-192.168.50.82:5555} shell pm grant local.tv.hjem android.permission.WRITE_SECURE_SETTINGS || true  # Wi-Fi volume with HDMI
   # an update unbinds the settings-button service: switch it off and on again
   adb -s ${TV:-192.168.50.82:5555} shell settings put secure enabled_accessibility_services '""'
   sleep 1

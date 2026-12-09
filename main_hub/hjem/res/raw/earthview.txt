@@ -1,0 +1,2609 @@
+14090|Tata Province, Morocco
+1618|South Australia, Australia
+14727|Azraq Sub District, Jordan
+1037|Iceland
+13730|Hail Province, Saudi Arabia
+2064|Antarctica
+12378|Eugene, United States
+6566|Baar Dheere, Somalia
+6074|United States
+5027|Detroit, United States
+6348|Mauritania
+12883|Tuamotus Islands, French Polynesia
+13048|Male, Maldives
+1674|Ouargla, Algeria
+7001|Saudi Arabia
+2034|Breezanddijk The, Netherlands
+2371|Antarctica
+6230|The Tuamotu and Gambier Islands, French Polynesia
+1039|Verbano Cusio Ossola, Italy
+1720|Faiyum, Egypt
+6109|Maui County, United States
+13854|Sadhna, India
+14164|Calipatria, United States
+1991|Chilecito, Argentina
+5556|Cuevas del Becerro, Spain
+12937|Uribia, Colombia
+6294|Aswan Governorate, Egypt
+5238|Pajara, Spain
+14577|Al Aflaj, Saudi Arabia
+2303|Gairdner, Australia
+1721|Faiyum, Egypt
+11932|Erongo Region, Namibia
+11999|Tes, Mongolia
+13716|Tanout, Niger
+14002|Calca, Peru
+14057|Kufra District, Libya
+1064|Hainan, China
+14521|Chukotka Autonomous Okrug, Russia
+5766|Sanlucar la Mayor, Spain
+12107|Nunavut, Canada
+13940|Fallujah, Iraq
+6063|East Coast, Bahamas
+5773|El Centro, United States
+13360|Cumbal, Colombia
+13301|State of Minas Gerais, Brazil
+13595|Barcelona, Spain
+14345|Greenland
+2350|Kanab, United States
+14632|Taizz Governorate, Yemen
+12293|Tanzania
+2141|Iran
+12613|Betioky Atsimo, Madagascar
+13629|Baja California, Mexico
+14752|Saas Almagell, Switzerland
+5231|Pajara, Spain
+2159|Zabol, Iran
+12657|Mellit, Sudan
+1836|Nagqu, China
+1199|Juan Fernandez Islands, Chile
+13531|Al Wahat District, Libya
+1719|Deori, India
+6210|Cook Islands
+12303|Mukono, Uganda
+7016|United States
+2364|Juneau, United States
+13926|Birmingham, United States
+12478|Burma Road, Australia
+6295|Egypt
+1558|Moab, United States
+2014|Ogden, United States
+12523|Muan, South Korea
+5445|Mogan, Spain
+14511|Alxa, China
+14047|British Indian Ocean Territory
+13913|River Nile, Sudan
+1069|Golog, China
+12257|Afder, Ethiopia
+13155|Grand Marais, United States
+5508|Dronten, Netherlands
+1369|Los Angeles, United States
+12923|Djibouti
+13767|Northern Borders Province, Saudi Arabia
+2148|Nunavut, Canada
+14726|Azraq Sub District, Jordan
+6070|Gelendost, Turkey
+2109|Sa Thay District, Vietnam
+2343|Marseille, France
+1579|Osaka, Japan
+1010|Antarctica
+2170|Ceel Dheer, Somalia
+13860|Kayenta, United States
+12831|Philadelphia, United States
+6275|Qesm al Wahat Ad Dakhlah, Egypt
+14254|Baffin Region, Canada
+14561|Wooramel, Australia
+12133|Woolnorth, Australia
+12967|Bayingol, China
+12878|Honolulu, United States
+1572|Abu Dhabi, United Arab Emirates
+6269|Waddan, Libya
+5424|Kazaly District, Kazakhstan
+2260|Northern Territory, Australia
+1118|Elsdorf, Germany
+14195|New Valley Governorate, Egypt
+12432|Nagqu, China
+2063|Roziyon, Tajikistan
+13948|Inggarda, Australia
+11589|Daniel Campos, Bolivia
+5822|Luganville, Vanuatu
+1416|Paris, France
+13692|Kollo, Niger
+5596|Russia
+1973|India
+13403|Manoel Vitorino, Brazil
+12403|Ngari, China
+14790|Steinkirchen, Germany
+13151|Silver Bay, United States
+1517|Las Vegas, United States
+1962|Tabas, Iran
+13816|Gujarat, India
+1860|Bolivar Peninsula, United States
+6066|Qingdao Shi, China
+13306|Jose Miguel de Velasco, Bolivia
+2316|Ngari, China
+13617|Maghaghah, Egypt
+6266|Al Jufrah, Libya
+14787|Seevetal, Germany
+2244|The, Bahamas
+11941|Jayrud, Syria
+1348|Colombier Saugnieu, France
+6207|Rose Atoll National Wildlife Refuge, United States
+12953|Mangystau Province, Kazakhstan
+1902|Woodland Park, United States
+14312|Mulege Municipality, Mexico
+2013|Tooele County, United States
+12425|Xigaze, China
+12797|Singapore, Singapore
+6346|Mauritania
+5629|Dalian Shi, China
+1530|Faro District, Portugal
+1889|Norfolk, United States
+6435|Thailand
+2248|Telfer, Australia
+13907|Pitcairn Islands
+1184|Kizilsu, China
+14184|Cape Range National Park, Australia
+14127|Susques, Argentina
+1521|Cedar Valley, United States
+1003|Australia
+2243|Cuba
+12854|Tooele County, United States
+5999|Hetian, China
+2135|Los Angeles, United States
+1714|Giza, Egypt
+5666|Sierra County, United States
+13221|Warooka, Australia
+1125|Chanaral Province, Chile
+1668|Mooresville, United States
+13984|Karas Region, Namibia
+2266|South, Iceland
+5165|Haibei Zangzuzizhizhou, China
+13233|Hambidge, Australia
+11939|Israel
+1363|Ocean City, United States
+14703|Metropolitan City of Genoa, Italy
+12658|Mellit, Sudan
+6177|Kwajalein Atoll, Marshall Islands
+6139|Kailua Kona, United States
+6271|Waddan, Libya
+14317|Mulege Municipality, Mexico
+1922|Panama, Panama
+1007|Ngari, China
+13516|Derna District, Libya
+1300|Offenbach, Germany
+14150|Louga, Senegal
+13954|Xigaze, China
+1107|Fderik, Mauritania
+1239|Noumea, New Caledonia
+1167|Ota, Japan
+6379|Tichit, Mauritania
+13933|Hardap Region, Namibia
+6135|Kailua Kona, United States
+13439|Pato Bragado, Brazil
+1014|Shannan, China
+13634|San Luis Rio Colorado, Mexico
+1097|Ilo Province, Peru
+11698|Belize
+2001|Marble Canyon, United States
+7021|United States
+2032|Zapotiltic, Mexico
+13539|Illizi Province, Algeria
+12857|Jepara Regency, Indonesia
+11566|Nor Lipez, Bolivia
+5487|Polanczyk, Poland
+1280|Paris, France
+13827|Sikka, India
+5542|Setenil de Las Bodegas, Spain
+1908|Queensland, Australia
+13250|Jety Oguz, Kyrgyzstan
+1606|Jouques, France
+14234|Bideipur, India
+12419|Nagqu, China
+5536|Setenil de Las Bodegas, Spain
+13956|Antarctica
+14168|Faro de Cullera, Spain
+5513|Nice, France
+6170|Marshall Islands
+12101|Jufra District, Libya
+1285|Miami Beach, United States
+2026|Santa Carlos, Argentina
+1945|Linne The, Netherlands
+14774|Ulm, Germany
+13656|Landers, United States
+1629|Mount Ney, Australia
+12939|Uribia, Colombia
+1104|Bechar, Algeria
+14132|Strait of Gibraltar
+13754|Al Jowf, Saudi Arabia
+1816|Valencia, Spain
+5829|Cook Islands
+5365|Mission River, Australia
+2229|Banning, United States
+1750|Lambert, United States
+5072|Camaguey, Cuba
+14428|Huaian Shi, China
+7023|Italy
+14483|Rikaze Shi, China
+1056|Tooele County, United States
+14729|Northern Borders Province, Saudi Arabia
+13441|Paraguay
+7007|Mauritius
+5478|Subi Reef, China
+6045|Tupkaragan District, Kazakhstan
+13252|Tong, Kyrgyzstan
+1168|Atlanta, United States
+14257|Streaky Bay, Australia
+5302|Rhauderfehn, Germany
+6378|Atar, Mauritania
+14175|Electra, United States
+14232|Baffin Region, Canada
+11585|Newark, United States
+14099|Gourma Rharous, Mali
+14399|Krasnodar Krai, Russia
+13331|Baffin Region, Canada
+2112|Yoron, Japan
+1689|Exuma The, Bahamas
+1620|Muynak District, Uzbekistan
+6119|Lahaina, United States
+14456|Svalbard, Svalbard and Jan Mayen
+2204|Sonora, Mexico
+2154|Kerman, Iran
+12810|South Andaman, India
+2138|Al Wahat, Libya
+5456|Antofagasta de la Sierra Department, Argentina
+13996|Ajo, United States
+6304|Mauritania
+5338|Saint George, Antigua and Barbuda
+2280|Dibecik, Turkey
+5038|Traverse City, United States
+14060|Gersau, Switzerland
+6371|Fderik, Mauritania
+14538|Riyadh Province, Saudi Arabia
+1302|Leidschendam The, Netherlands
+6007|Toliara Ii, Madagascar
+1385|Sydney, Australia
+2171|Ceel Dheer, Somalia
+1190|Al Kufrah, Libya
+13269|Balkan, Turkmenistan
+14661|Qesm al Wahat Ad Dakhlah, Egypt
+1293|London, United Kingdom
+1699|Ouargla, Algeria
+5720|Dirkou, Niger
+2423|Kumarina, Australia
+2323|Daniel Campos, Bolivia
+2186|Levis, Canada
+14489|Xigaze, China
+13947|Shire of Carnarvon, Australia
+13433|Kekaha, United States
+2264|Rombo, Tanzania
+5183|Rosalia, United States
+6589|Badhan, Somalia
+1998|Marble Canyon, United States
+6279|Qesm Siwah, Egypt
+13493|Littlefield, United States
+6231|Tuamotus Islands, French Polynesia
+14497|County Wexford, Ireland
+1475|Herefordshire, United Kingdom
+14417|Yunlin County, Taiwan
+14340|Ash Sharqiyah North Governorate, Oman
+13466|Namakwa, South Africa
+5481|Christmas Island
+6387|Akjoujt, Mauritania
+1927|Paris, France
+1839|Ngari, China
+1534|Ayamonte, Spain
+12922|Djibouti
+2296|Anadyrsky District, Russia
+1172|Maasvlakte Rotterdam The, Netherlands
+5663|Carauari, Brazil
+2118|Ecuador
+6349|Mauritania
+6105|Lanai City, United States
+2046|Los Vidrios, Mexico
+6339|Dakhlet Nouadhibou, Mauritania
+14059|Alpthal, Switzerland
+14065|Villalba, Venezuela
+1681|Fujinomiya, Japan
+5079|Supai, United States
+13135|Santa Cruz de Tenerife, Spain
+6264|Al Jufrah, Libya
+5797|Poum, New Caledonia
+1737|Fresno County, United States
+14328|Guerrero, Mexico
+14434|Guyuan Shi, China
+5361|Ras Alsheikh Hamid, Saudi Arabia
+1707|Garze, China
+12989|Aquiraz, Brazil
+14348|Boranup, Australia
+2062|The Sill, Australia
+6281|Qesm Siwah, Egypt
+1609|Beas, Spain
+14006|Iskushuban, Somalia
+14026|Kerkennah, Tunisia
+7008|Madagascar
+5460|Puno, Peru
+5612|Diego Garcia, British Indian Ocean Territory
+6386|Ouad Naga, Mauritania
+13286|Bolivia
+12705|Kepulauan Aru Regency, Indonesia
+13330|Sechura, Peru
+1094|General Sanchez Cerro Province, Peru
+13717|Tanout, Niger
+1374|Johannesburg, South Africa
+2132|Arequipa, Peru
+13404|Jequie, Brazil
+1435|Arequipa, Peru
+6254|Libya
+13205|Telfer, Australia
+13025|Fiumicino, Italy
+6257|Al Hizam al Akhdar, Libya
+1544|Isla Cristina, Spain
+1542|Kapuas, Indonesia
+1160|Antarctica
+1823|South, Iceland
+6325|Mauritania
+2072|Shabwah, Yemen
+5674|Minato Ku, Japan
+12809|Antarctica
+2223|Cornwall, United Kingdom
+5040|Traverse City, United States
+2030|London, United Kingdom
+2437|Strelley, Australia
+13817|Gujarat, India
+14484|Lhasa, China
+1156|Lac, Chad
+1780|Taylor County, United States
+6060|Alaior, Spain
+12395|Ngari, China
+1731|Bani Sweif Governorate, Egypt
+1477|Herefordshire, United Kingdom
+14073|Fderik, Mauritania
+14744|Hail Province, Saudi Arabia
+6011|Manja, Madagascar
+14218|Qaasuitsup Municipality, Greenland
+12988|Fortaleza, Brazil
+13340|Guayas, Ecuador
+12655|Cedeno, Venezuela
+1498|Agios Nikolaos, Greece
+1370|Cullera, Spain
+13832|Pakistan
+2258|Delta Junction, United States
+1980|Chitral, Pakistan
+14370|Kabupaten Sumbawa, Indonesia
+13869|Boertala Mengguzizhizhou, China
+5071|Cuba
+13765|Northern Borders Province, Saudi Arabia
+12279|Bomet County, Kenya
+14732|Saudi Arabia
+12634|Vatomandry, Madagascar
+14518|Nome, United States
+6324|Dakhlet Nouadhibou, Mauritania
+1491|Mexico City, Mexico
+1466|An Nuqat al Khams, Libya
+1091|Arequipa, Peru
+14075|Tiris Zemmour, Mauritania
+13661|New York, United States
+5890|El Bichar, Venezuela
+14266|Toliara Province, Madagascar
+6016|Marovoay, Madagascar
+6056|Crimea
+6326|Mauritania
+2222|Hadramaut, Yemen
+14014|Carrarang, Australia
+1553|Confluencia Department, Argentina
+2131|Runnells, United States
+6383|Boutilimit, Mauritania
+14068|Dakhlet Nouadhibou, Mauritania
+14630|Altay, China
+6058|Mysove Misove, Crimea
+6213|Cook Islands
+14718|Abu Kamal, Syria
+6069|Orhangazi, Turkey
+1695|North Bend, United States
+14066|Nouadhibou, Mauritania
+12995|Mossoro, Brazil
+14383|Bekasi, Indonesia
+1066|Haibei, China
+1598|Dubai, United Arab Emirates
+6600|West Gojam, Ethiopia
+13295|Mariscal Ramon Castilla Province, Peru
+12026|Ulziit, Mongolia
+14373|Indonesia
+13902|American Falls, United States
+5560|Province de Sidi Kacem, Morocco
+13826|Sarmat, India
+12660|Wadi Halfa, Sudan
+5121|Lelystad, Netherlands
+1643|North Slope, United States
+2237|Ragged Island The, Bahamas
+6512|Kerman, Iran
+6355|Mauritania
+1727|Loraine, United States
+12492|Arthur River, Australia
+6186|Mili Atoll, Marshall Islands
+1324|Kiribati
+13329|Sechura, Peru
+5569|Estepa, Spain
+14015|Nanga, Australia
+2314|Umm al Quwain, United Arab Emirates
+13566|Murghab, Afghanistan
+11582|Saratov Oblast, Russia
+1712|Giza, Egypt
+1901|Boston, United States
+14542|Najran, Saudi Arabia
+12936|Colombia
+13361|Volcano, United States
+6101|Maunaloa, United States
+6065|Cuba
+1948|Kimbolton, Australia
+5855|Farina, Australia
+1801|Sark, Guernsey
+5577|Gallina, United States
+1742|Belo Horizonte, Brazil
+5474|Puerto Lopez, Colombia
+11573|Daniel Campos, Bolivia
+1969|Naples, United States
+12850|Tooele County, United States
+1951|General Sarmiento, Argentina
+1053|Grantsville, United States
+1967|Erdene, Mongolia
+1022|Hainan, China
+1068|Hainan, China
+6284|Qesm Siwah, Egypt
+6151|Marshall Islands
+12723|Dirk Hartog Island, Australia
+5836|Taolanaro, Madagascar
+5770|El Puerto de Santa Maria, Spain
+13885|Washta, United States
+5641|Weifang Shi, China
+14161|Fujisawa, Japan
+6099|Lahaina, United States
+6500|Niafunke, Mali
+1229|Confluencia Department, Argentina
+14111|Bayingol, China
+1017|Beyneu District, Kazakhstan
+5795|Poum, New Caledonia
+6358|Akjoujt, Mauritania
+1825|Bakersfield, United States
+2413|Moomba, Australia
+13769|Najaf, Iraq
+12882|Tuamotus Islands, French Polynesia
+5984|Forish District, Uzbekistan
+5188|Kane County, United States
+6155|Marshall Islands
+2070|Dhofar Governorate, Oman
+13162|Waskish, United States
+5004|Solana Matorral, Spain
+6241|Tuamotus Islands, French Polynesia
+14193|Vancouver, Canada
+1672|Ouargla, Algeria
+1761|Nyingchi, China
+6459|Daniel Campos, Bolivia
+1191|Al Jawf, Libya
+5382|Hadera, Israel
+14720|Palmyra, Syria
+14592|Co Djo, Vietnam
+12801|Agatti, India
+13749|Hail Province, Saudi Arabia
+5329|Fremont, United States
+6178|Marshall Islands
+6575|Bulo Burte, Somalia
+12561|Antarctica
+5786|Alashan Meng, China
+1403|The Minquiers
+14611|Eastern Province, Saudi Arabia
+13328|Bayovar, Peru
+13779|India
+12570|Antarctica
+14242|Baffin Region, Canada
+13640|Rakaia, New Zealand
+14362|Kota Denpasar, Indonesia
+6470|Natales, Chile
+12844|Thailand
+5023|St. Clair County, United States
+1087|Arica and Parinacota Region, Chile
+2315|Lakeshore, United States
+13475|Aleutians West, United States
+5022|St. Clair County, United States
+13705|Tessaoua, Niger
+13166|Acores, Portugal
+14130|Tarifa, Spain
+6388|Akjoujt, Mauritania
+1771|Webster County, United States
+2334|Daniel Campos, Bolivia
+1206|Befandriana Nord, Madagascar
+14463|Alxa, China
+1949|Kimbolton, Australia
+1233|Minton, Canada
+6259|Al Jabal al Akhdar, Libya
+6234|Tuamotus Islands, French Polynesia
+5761|Chinle, United States
+1338|Galapagos, Ecuador
+12352|Arlit, Niger
+13789|Hanumanahalli, India
+14631|Taizz Governorate, Yemen
+1518|Las Vegas, United States
+6122|Kihei, United States
+1463|Anchorage, United States
+14451|Dingxi Shi, China
+6146|Enewetak Atoll, Marshall Islands
+5604|Karmakshy District, Kazakhstan
+1692|Paris, France
+5882|Utersum, Germany
+1732|Faiyum, Egypt
+1004|Tamarugal, Chile
+1756|Keenesburg, United States
+1660|Sintra, Portugal
+1531|Faro District, Portugal
+1955|Fderik, Mauritania
+13414|Belmonte, Brazil
+13430|Santa Maria de Jetiba, Brazil
+14653|Eustaquio Mendez, Bolivia
+1282|Woodbridge, United States
+13879|Argentina
+12516|Gwangyang Si, South Korea
+14600|Alxa, China
+14734|Hail Province, Saudi Arabia
+5864|Andamooka, Australia
+1155|Murzuq, Libya
+5039|Traverse City, United States
+2035|Rhede, Germany
+1824|Skali, Faroe Islands
+13037|Antarctica
+2446|Le Grau du Roi, France
+14005|Southern Region, Iceland
+13059|Na H Eileanan An Iar, United Kingdom
+12437|Francois Peron National Park, Australia
+1995|Chanaral Province, Chile
+12390|Ngari, China
+13742|Hail Province, Saudi Arabia
+11601|Baja California, Mexico
+2256|Guanacaste, Costa Rica
+2082|Inyo County, United States
+12601|Tiznit Province, Morocco
+5957|Loccota, Australia
+6359|Atar, Mauritania
+2408|South Australia, Australia
+1970|Naples, United States
+13519|Kirissah, Libya
+2206|Sonora, Mexico
+5078|North Rim, United States
+1561|Karaginsky District, Russia
+5660|Binzhou Shi, China
+14572|West Lyons River, Australia
+1127|Antofagasta Province, Chile
+1253|Oljato Monument Valley, United States
+5396|Mayo, Ireland
+6108|Maui County, United States
+13786|Karnataka, India
+2397|Salmon Gums, Australia
+1968|Naples, United States
+1036|Kujalleq, Greenland
+13028|Denver, United States
+14525|Kezhemsky District, Russia
+13280|Santa Carlos, Argentina
+14736|Hail Province, Saudi Arabia
+1399|Paramount, United States
+6102|Maunaloa, United States
+5046|Carp Lake, United States
+5628|Dalian Shi, China
+2344|Antofagasta Province, Chile
+5589|Thoai Son, Vietnam
+14196|New Valley Governorate, Egypt
+14400|Krasnodar Krai, Russia
+2240|Northeast, Iceland
+5724|Acklins The, Bahamas
+1966|Barcelos, Brazil
+6189|Jaluit Atoll, Marshall Islands
+1067|Haibei, China
+1289|Brasilia, Brazil
+6121|Kihei, United States
+14641|Riyadh Province, Saudi Arabia
+14394|Kabupaten Indramayu, Indonesia
+2010|Rose Bay, Australia
+5635|Thuwal, Saudi Arabia
+14192|Benede Oranje, South Africa
+14305|Antarctica
+1804|Settat Province, Morocco
+5172|Lanzhou Shi, China
+1702|Versailles, France
+6488|Antarctica
+13389|Lahaina, United States
+14019|Tunisia
+2074|Roissy En France, France
+2447|Aigues Mortes, France
+14442|Division No. 10, Canada
+13291|Arequipa, Peru
+13917|Cape Town, South Africa
+1806|Scottsdale, United States
+1663|Khorramshahr, Iran
+14163|Brawley, United States
+14529|Bratsky District, Russia
+7002|Egypt
+1981|Lakki Marwat District, Pakistan
+14686|Western Australia, Australia
+6351|Mauritania
+12659|Mellit, Sudan
+2056|Iceland
+2084|Torrey, United States
+1023|Ngari, China
+2399|Ularring, Australia
+11664|Tamarugal, Chile
+6184|Mili Atoll, Marshall Islands
+14455|Dingxi, China
+5480|Greece
+1891|New York, United States
+1961|El Arco, Mexico
+13898|Lexington, United States
+14519|Nome, United States
+1909|Sylvania Waters, Australia
+14662|Qesm al Wahat Ad Dakhlah, Egypt
+13031|Irving, United States
+14258|Al Wusta Governorate, Oman
+14112|Fingal Bay, Australia
+5234|Pajara, Spain
+5901|Pomeroy, United States
+13942|Den Haag, Netherlands
+13873|Bortala, China
+2327|Ladislao Cabrera, Bolivia
+6292|Qesm al Wahat Ad Dakhlah, Egypt
+14297|South Padre Island, United States
+1260|Page, United States
+14666|Kufra District, Libya
+14344|Baja California, Mexico
+6360|Atar, Mauritania
+14282|White Castle, United States
+13358|Chimaltenango Department, Guatemala
+1808|Maricopa, United States
+12609|Morocco
+12462|Nanga, Australia
+13545|Al Ahsa, Saudi Arabia
+5043|Charlevoix, United States
+2251|Antofagasta Province, Chile
+2044|Petermann, Australia
+13049|Male, Maldives
+5005|Morro Jable, Spain
+5978|Tiki Island, United States
+6498|Mopti, Mali
+6025|La Chorrera, Panama
+5828|Cook Islands
+13985|Karas Region, Namibia
+14236|Antarctica
+1868|Port Elizabeth, South Africa
+13241|Birdsville, Australia
+1375|Casa Grande, United States
+1163|Genoa, Italy
+5502|Lelystad, Netherlands
+13004|Queens County, United States
+6342|Mauritania
+6293|Qesm al Wahat al Khargah, Egypt
+13936|Baghdad, Iraq
+5810|Vanuatu
+6112|Kihei, United States
+1701|Tucson, United States
+1957|Djeniene Bourezg, Algeria
+1652|Ashoro, Japan
+6208|Salelologa, Samoa
+11691|Bolivia
+13743|Hail Province, Saudi Arabia
+1512|Monaco, Monaco
+13599|Castilleja del Campo, Spain
+1443|Riyadh, Saudi Arabia
+1763|Kajaki, Afghanistan
+14498|Ngari, China
+14212|Ferrel, Portugal
+13149|Silver Bay, United States
+5422|Los Angeles, United States
+13810|Talsana, India
+14178|Baylor County, United States
+1994|Antofagasta de la Sierra Department, Argentina
+1270|Colby, United States
+12198|Karas Region, Namibia
+6120|Lahaina, United States
+1904|Washington, United States
+1560|Ogden, United States
+2197|Baja California Sur, Mexico
+14107|Ngari, China
+13622|Egypt
+6588|Badhan, Somalia
+1128|Antofagasta Province, Chile
+14746|Qesm al Wahat al Khargah, Egypt
+12050|Petermann, Australia
+5692|Dubai, United Arab Emirates
+14737|Hail Province, Saudi Arabia
+2025|Hetian, China
+14140|Youssoufia, Morocco
+1115|Carhuaz, Peru
+14479|Shannan, China
+14397|Kabupaten Garut, Indonesia
+5019|Niagara Falls, Canada
+14264|Gwadar, Pakistan
+13258|Aksy, Kyrgyzstan
+1152|West Falkland Falkland Islands (islas Malvinas)
+13275|Khanty Mansi Autonomous Okrug, Russia
+12594|Northwest Africa
+1843|West Sahara
+5325|East Azerbaijan, Iran
+14721|Homs, Syria
+13582|Antarctica
+5981|Shardara, Kazakhstan
+1923|Grimaud, France
+1095|Mariscal Nieto Province, Peru
+1648|Chukotsky District, Russia
+1990|Nunavut, Canada
+13615|Beni Suef Governorate, Egypt
+1273|Windermere, United States
+6365|Fderik, Mauritania
+12025|Alxa, China
+14465|Alashan Meng, China
+2230|Hardap, Namibia
+1987|Volodarsky District Astrakhan Oblast, Russia
+6382|Ouad Naga, Mauritania
+1676|Eastern Province, Saudi Arabia
+6578|Bulo Burte, Somalia
+1840|Paris, France
+14027|Kerkennah, Tunisia
+12987|Tunisia
+1484|Ciudad Nezahualcoyotl, Mexico
+13921|West Coast Peninsula, South Africa
+13023|Boston, United States
+1684|Goure, Niger
+2318|South, Iceland
+14197|New Valley Governorate, Egypt
+1540|Tavira, Portugal
+1325|Manama, Bahrain
+13540|Illizi Province, Algeria
+1964|Tabas, Iran
+14061|Vitznau, Switzerland
+1863|Suihua, China
+13440|Paraguay
+11946|Ghat District, Libya
+13591|Barcelona, Spain
+1309|The Hague The, Netherlands
+14719|As Safirah, Syria
+1354|Sanliurfa Merkez, Turkey
+1505|Paris, France
+2140|Abadan, Iran
+6545|Ash Sharqiyah North Governorate, Oman
+1772|North Vancouver, Canada
+1135|Antofagasta Province, Chile
+5063|Nunavut, Canada
+1342|Nyingchi, China
+1139|El Loa, Chile
+13919|Cape Town, South Africa
+1353|Herefordshire, United Kingdom
+1832|Rikaze, China
+12678|Mahajanga Rural, Madagascar
+14554|Ma'rib Governorate, Yemen
+12640|Sava, Madagascar
+1977|Hardap, Namibia
+14499|Nagqu, China
+14596|Al Ahsa, Saudi Arabia
+1758|Qamdo, China
+13965|Tana River County, Kenya
+6117|Lahaina, United States
+6315|Dakhlet Nouadhibou, Mauritania
+13598|Pilas, Spain
+13200|Fderik, Mauritania
+2213|Maasvlakte Rotterdam The, Netherlands
+1525|Westbroek The, Netherlands
+1653|Ashoro, Japan
+1993|Tinogasta Department, Argentina
+6272|Waddan, Libya
+1024|Libya
+6057|Crimea
+5080|Supai, United States
+2287|Isles of Scilly, United Kingdom
+2411|Marree, Australia
+14086|Northwest Africa
+1608|Beas, Spain
+13886|Washta, United States
+12237|Abu Dhabi, United Arab Emirates
+12724|Dirk Hartog Island, Australia
+5992|Colombiers, France
+1123|Drebkau, Germany
+12691|East Sumba Regency, Indonesia
+12684|Mahajanga Rural, Madagascar
+5333|Oakland, United States
+6300|Mauritania
+1845|West Sahara
+2069|Dhofar Governorate, Oman
+13489|Niagara Falls, Canada
+1269|Paris, France
+2060|Djeniene Bourezg, Algeria
+6140|Johnston Island, Kiribati
+6053|Boertala Mengguzizhizhou, China
+2367|Dakhlet Nouadhibou, Mauritania
+1669|Beijing, China
+13400|Paia, United States
+1545|Isla Cristina, Spain
+1855|Youngstown, United States
+1057|Calvia, Spain
+5614|Sanlucar la Mayor, Spain
+13853|Rajasthan, India
+14171|South Australia, Australia
+5564|Province de Sidi Kacem, Morocco
+1407|Ile D'yeu, France
+13553|Al Wusta Governorate, Oman
+14487|Rikaze Shi, China
+1630|Paris, France
+1268|Paris, France
+6217|Iles Tubuai, French Polynesia
+2227|Raasdorf, Austria
+13823|Gujarat, India
+2156|Kerman, Iran
+1450|Paris, France
+13647|Dateland, United States
+6097|Kaunakakai, United States
+13871|Bortala, China
+1920|Long Island, United States
+1070|Yushu, China
+2383|Windorah, Australia
+2389|Tablelands, Australia
+5884|Anguilla
+12903|Tuamotus Islands, French Polynesia
+1221|Parinacota Province, Chile
+14480|Shannan, China
+1767|Chicago, United States
+13157|Arrecife, Spain
+1049|Box Elder County, United States
+1267|Raffineria, Italy
+1834|Nagqu, China
+1934|Koekelberg, Belgium
+14725|Duma District, Syria
+1527|Corpen Aike Department, Argentina
+13861|Kayenta, United States
+14071|Atar, Mauritania
+5228|Conceicao dos Martires, Portugal
+12207|Tabuk Province, Saudi Arabia
+6005|Madagascar
+13961|Abu Dhabi, United Arab Emirates
+7020|Singapore
+6345|Mauritania
+13618|Red Sea Governorate, Egypt
+14765|Jiamusi, China
+2139|Abadan, Iran
+1703|Versailles, France
+2436|Pippingarra, Australia
+1400|Mont Saint Michel, France
+13167|Red Lake Falls, United States
+13654|Southern Region, Iceland
+6457|Buchans, Canada
+2202|San Clemente, Mexico
+1176|Al Ahsa, Saudi Arabia
+1496|Crete, Greece
+5073|Cuba
+1119|Grevenbroich, Germany
+12932|Adilcevaz, Turkey
+1377|Eloy, United States
+1591|Dubai, United Arab Emirates
+2405|Olympic Dam, Australia
+6017|Mahajanga Rural, Madagascar
+13409|Belmonte, Brazil
+6161|Marshall Islands
+13456|Kakadu, Australia
+14010|Douentza, Mali
+2252|El Loa, Chile
+13543|Al Ahsa, Saudi Arabia
+13746|Hail Province, Saudi Arabia
+1140|Kysyl Syr, Russia
+14722|Baalbek, Lebanon
+12524|The, Bahamas
+2175|Marseille, France
+1035|Niederzier, Germany
+1186|Guerzim, Algeria
+5065|Nunavut, Canada
+2149|Nunavut, Canada
+1226|Camarles, Spain
+1054|Grantsville, United States
+1448|Bernville, United States
+2098|Yauli Province, Peru
+1231|General Roca, Argentina
+1768|Oak Park, United States
+14313|Mulege Municipality, Mexico
+13812|Surendranagar, India
+13673|Ataqah, Egypt
+2388|Creswell, Australia
+2290|Kiribati
+12661|Wadi Halfa, Sudan
+2160|Dishu, Afghanistan
+1323|Kiribati
+14569|Talandji, Australia
+2182|Devon, United Kingdom
+1952|Jiuquan, China
+2414|Moomba, Australia
+1413|Isles of Scilly, United Kingdom
+6134|Hlualoa, United States
+14200|Pulen, Argentina
+12348|Watsons Bay, Australia
+13645|Haixi, China
+14580|Al Ahsa, Saudi Arabia
+6347|Mauritania
+6013|Belon'i Tsiribihina, Madagascar
+1429|Honolulu County, United States
+2199|Baja California, Mexico
+13024|Algecias Cadiz, Spain
+2416|Bourke, Australia
+1821|South, Iceland
+1207|Grand Canyon Village, United States
+14559|Western Australia, Australia
+5705|Frankfurt Am Main, Germany
+12420|Nagqu, China
+2401|Leigh Creek, Australia
+1559|Moab, United States
+13914|Ad Damer, Sudan
+14664|Kufra District, Libya
+14782|Hamburg, Germany
+6160|Marshall Islands
+13646|Haixi, China
+2239|Grassy Butte, United States
+5198|Arguamul, Spain
+2412|Marree, Australia
+13707|Takieta, Niger
+1615|Twist, Germany
+6032|Sur Carangas, Bolivia
+2228|Qingdao, China
+1974|Garden City, United States
+2319|Isle of Anglesey, United Kingdom
+13962|Abu Dhabi, United Arab Emirates
+13247|Ak Su, Kyrgyzstan
+5951|Syrdariya District, Kazakhstan
+5762|Leupp, United States
+13929|Vinchina Department, Argentina
+1052|Davis County, United States
+2224|Seeb, Oman
+1734|Faiyum, Egypt
+14187|Shire of Exmouth, Australia
+14080|Fderik, Mauritania
+12890|French Polynesia
+5452|Los Andes, Argentina
+6002|Taolanaro, Madagascar
+1490|Mexico City, Mexico
+13245|Southern Asia Southern Asia
+13117|New York, United States
+1833|Rikaze, China
+1050|Corinne, United States
+1317|Orlando, United States
+13288|Tarata Province, Peru
+14012|Mauritania
+1788|Helgoland, Germany
+5862|Farina, Australia
+14283|Plaquemines Parish, United States
+5412|Brasilia, Brazil
+2042|Amman, Jordan
+1408|La Rochelle, France
+2198|Baja California Sur, Mexico
+2055|Kunene, Namibia
+14289|Gulf Breeze, United States
+6364|Fderik, Mauritania
+12008|Ulgii, Mongolia
+2029|Tordillo Partido, Argentina
+13982|Maynas Province, Peru
+1437|Arequipa, Peru
+2194|Guerrero Negro, Mexico
+6048|Dashoguz Province, Turkmenistan
+1092|Arequipa, Peru
+13158|Las Palmas de Gran Canaria, Spain
+5689|Pyin Hpyu Gyi Republic of The Union of, Myanmar
+1018|Al Kufrah, Libya
+13401|Kahului, United States
+1861|Paris, France
+12232|Dahlak, Eritrea
+14024|Medenine North, Tunisia
+14548|Najran, Saudi Arabia
+14468|Alashan Meng, China
+1456|Leusden The, Netherlands
+13670|Kowloon Hong Kong
+14245|Antarctica
+14578|Al Ahsa, Saudi Arabia
+13999|Normandie, France
+6341|Akjoujt, Mauritania
+14628|Hadhramaut Governorate, Yemen
+2276|Galapagos, Ecuador
+14390|Shangrao, China
+1436|Arequipa, Peru
+1494|Deh Sabz, Afghanistan
+1242|New Caledonia
+2294|Uribia, Colombia
+13008|San Francisco, United States
+11639|Sur Lipez, Bolivia
+6473|Lago Argentino Department, Argentina
+12571|Northwest Territories, Canada
+1286|Monaco, Monaco
+13470|Aleutians West, United States
+1782|Calipatria, United States
+1639|Khorramshahr, Iran
+13932|Omaheke Region, Namibia
+13865|Roma, Italy
+6350|Mauritania
+14665|Kufra District, Libya
+2103|Kasai Democratic Republic of The Congo
+13782|Shimoga, India
+6114|Kihei, United States
+13892|Reading, United States
+13642|Southbridge, New Zealand
+1568|Al Jowf, Saudi Arabia
+7004|Greece
+2188|Brean, United Kingdom
+6590|Badhan, Somalia
+1110|Oshikoto, Namibia
+13983|Namakwa, South Africa
+6003|Taolanaro, Madagascar
+6124|Kihei, United States
+13293|Quilca, Peru
+2402|Andamooka, Australia
+1546|Ayamonte, Spain
+1034|Camptonville, United States
+1614|Faro District, Portugal
+1940|Hong Kong Hong Kong
+5924|Thealby, United Kingdom
+6303|Mauritania
+14211|Hawke's Bay, New Zealand
+14315|Mulege Municipality, Mexico
+13215|South Australia, Australia
+12455|Nanga, Australia
+5630|Cincinnati, United States
+2047|Banghazi, Libya
+14472|No.2 Karmi, India
+1394|Ad Dahirah, Qatar
+6103|Maunaloa, United States
+2120|Yoron, Japan
+1173|Maasvlakte Rotterdam The, Netherlands
+14783|Hamburg, Germany
+13520|Marj District, Libya
+2002|Marble Canyon, United States
+14087|Northwest Africa
+1506|El Loa, Chile
+13905|Ajdabiya, Libya
+1364|Port Au Prince, Haiti
+13246|Jety Oguz, Kyrgyzstan
+1989|Greenland
+13748|Hail Province, Saudi Arabia
+1485|Ciudad Nezahualcoyotl, Mexico
+1215|Baiyin, China
+14781|Grosshansdorf, Germany
+2168|Iskushuban, Somalia
+2326|Daniel Campos, Bolivia
+13839|Abu Dhabi, United Arab Emirates
+14392|Kabupaten Indramayu, Indonesia
+1849|Port Sudan, Sudan
+2341|Camaret Sur Mer, France
+13997|Ajo, United States
+2145|Cagliari, Italy
+6317|Nouadhibou, Mauritania
+14597|Al Ahsa, Saudi Arabia
+1222|Parinacota Province, Chile
+14332|Eighty Mile Beach, Australia
+2054|Aosta Valley, Italy
+13973|Sylt Ost, Germany
+14190|Exmouth Gulf, Australia
+1440|Westlake Village, United States
+13821|Gujarat, India
+1406|L'epine Vendee, France
+6527|Birjand, Iran
+5167|Hainan Zangzuzizhizhou, China
+14492|Tarwin Lower, Australia
+13735|Hail, Saudi Arabia
+1488|Mexico City, Mexico
+14322|Palo Fierro, Mexico
+14318|Mulege Municipality, Mexico
+1174|Maasvlakte Rotterdam The, Netherlands
+2000|Marble Canyon, United States
+5181|Saint John, United States
+2161|Daman, Afghanistan
+14623|Riyadh Province, Saudi Arabia
+12048|Hotan, China
+1326|Europoort Rotterdam The, Netherlands
+1872|Ancona, Italy
+14503|Nagqu, China
+1086|Moiynkum District, Kazakhstan
+13426|Afonso Claudio, Brazil
+14055|El Ejido, Spain
+13652|Gila Bend, United States
+12608|Oum el Assel, Algeria
+11766|Northeastern Region, Iceland
+13972|List, Germany
+14084|Northwest Africa
+5163|Haibei Zangzuzizhizhou, China
+1853|Shetland Islands, United Kingdom
+1359|St. Petersburg, United States
+13326|Piura, Peru
+13282|Antofagasta de la Sierra, Argentina
+6096|Kaunakakai, United States
+1759|Elliniko, Greece
+1040|Saas Almagell, Switzerland
+6607|Hetian, China
+14094|Fderik, Mauritania
+1131|Copiapo Province, Chile
+6519|Khanik, Iraq
+6153|Marshall Islands
+2057|Erongo, Namibia
+12675|District D'analalava, Madagascar
+14046|San Bernardino County, United States
+13868|Antarctica
+14022|Djerba Ajim, Tunisia
+14105|Greater London, United Kingdom
+14587|Talandji, Australia
+1595|Corpen Aike Department, Argentina
+5933|Capitan Prat, Chile
+1984|Omaheke, Namibia
+14201|Pulen, Argentina
+13880|Chamical, Argentina
+2409|Andamooka, Australia
+5168|Hainan Zangzuzizhizhou, China
+1960|El Arco, Mexico
+2218|Hong Kong Hong Kong
+13845|Abu Dhabi, United Arab Emirates
+2249|Chanaral Province, Chile
+14188|Exmouth Gulf, Australia
+2368|Dakhlet Nouadhibou, Mauritania
+1776|Ysyk Kol Province, Kyrgyzstan
+13691|Say, Niger
+1805|Scottsdale, United States
+6290|Qesm Siwah, Egypt
+14478|Shannan Diqu, China
+14741|Hail Province, Saudi Arabia
+6216|Iles Tubuai, French Polynesia
+13897|Paterson, United States
+1501|Segovia, Spain
+11567|Nor Lipez, Bolivia
+14443|Zunyi Shi, China
+12907|Snowville, United States
+13702|Tchadoua, Niger
+14246|Nanga, Australia
+6283|Qesm Siwah, Egypt
+12019|Tabriz, Iran
+1893|Lipie Lubaczow County, Poland
+13781|Shimoga, India
+5594|Russia
+14391|Shangrao, China
+2041|Amman, Jordan
+13644|Cuguen, France
+11650|Hale, Australia
+5243|Xhariep, South Africa
+11931|Erongo Region, Namibia
+1735|Electra, United States
+6078|Waimanalo, United States
+11575|Antonio Quijarro, Bolivia
+14339|Ash Sharqiyah North Governorate, Oman
+14560|Wooramel, Australia
+12277|Yellowstone National Park, United States
+6176|Kwajalein Atoll, Marshall Islands
+13601|Almonte, Spain
+5977|Zhanakorgan District, Kazakhstan
+1611|Washington, United States
+11783|Karaichuthuvari, India
+1793|Uluru, Australia
+11862|Russia
+1464|Frankfurt, Germany
+2434|Western Australia, Australia
+1255|Kane County, United States
+12682|Red Sea, Sudan
+2190|Baja California Sur, Mexico
+1240|New Caledonia
+12325|Mpulungu, Zambia
+2308|Loncopue Department, Argentina
+13394|Kihei, United States
+5479|Cape Coral, United States
+5334|Grootschermer, Netherlands
+1251|Kayenta, United States
+14134|Marina Smir, Morocco
+1258|Marble Canyon, United States
+1212|Republic of The Union of, Myanmar
+12834|Cap D'ail, France
+2345|Iceland
+11899|Qaasuitsup Municipality, Greenland
+1809|Pinal County, United States
+12730|Toliara Ii, Madagascar
+2088|Osterheide, Germany
+13201|Western Australia, Australia
+13386|Lahaina, United States
+2003|Marble Canyon, United States
+1417|Chicago, United States
+1919|Honolulu, United States
+14056|Vicar, Spain
+1337|Chaurikharka, Nepal
+2442|Baku, Azerbaijan
+13222|White Hut, Australia
+1096|Islay Province, Peru
+6381|Aoujeft, Mauritania
+11775|Southern Region, Iceland
+14467|Alashan Meng, China
+1071|Ngari, China
+2167|Iskushuban, Somalia
+2192|Baja California Sur, Mexico
+6235|Tuamotus Islands, French Polynesia
+13619|Giza Governorate, Egypt
+1434|Atlanta, United States
+14449|Dingxi Shi, China
+13012|Saint John, Canada
+1495|Crete, Greece
+12848|Tooele, United States
+14089|Northwest Africa
+13202|Ngaanyatjarra Giles, Australia
+14359|Kabupaten Badung, Indonesia
+14784|Lubeck, Germany
+13891|Odebolt, United States
+2216|Singapore
+5126|Mopti, Mali
+13203|Ngaanyatjarra Giles, Australia
+13667|Singapore Strait
+12838|Doha, Qatar
+5007|La Orotava, Spain
+2268|Palena Province, Chile
+5182|Saint John, United States
+6143|Enewetak Atoll, Marshall Islands
+2340|Afar Zone 2, Ethiopia
+6180|Arno Atoll, Marshall Islands
+13678|Xarardheere, Somalia
+14708|Mmashoro, Botswana
+5553|Antarctica
+13251|Tong, Kyrgyzstan
+1474|Bari, Italy
+14495|Nagqu, China
+1217|Somerton, United States
+14021|Djerba Ajim, Tunisia
+5870|Rostock, Germany
+2375|Menindee, Australia
+11934|Badhan, Somalia
+6375|Nouadhibou, Mauritania
+2043|Petermann, Australia
+14792|Gulf of, Mexico
+6004|Ampanihy, Madagascar
+14616|Tsogt Ovoo, Mongolia
+12629|Ikalamavony, Madagascar
+14229|Francois Peron National Park, Australia
+2444|Le Grau du Roi, France
+13547|Al Ahsa, Saudi Arabia
+2277|Bulunsky District, Russia
+13289|Candarave Province, Peru
+13196|Northwest Africa
+6491|Timbuktu, Mali
+14248|Coorong, Australia
+6587|Calawla, Somalia
+12635|Alkaleri, Nigeria
+1612|Zwiggelte The, Netherlands
+14180|Seymour, United States
+2438|Dampier Peninsula, Australia
+2096|Drieborg The, Netherlands
+2121|Plouescat, France
+5178|Othello, United States
+2346|Karas, Namibia
+6311|Nouadhibou, Mauritania
+1256|Kane County, United States
+6046|Mangystau Region, Kazakhstan
+2075|Chicago, United States
+14507|Ngari, China
+2281|Tall Rifat, Syria
+1510|Seattle, United States
+12039|Aksu, China
+11624|Nor Lipez, Bolivia
+2083|Yellowstone National Park, United States
+12807|South Andaman, India
+12097|Murzuq District, Libya
+13911|Toliara Province, Madagascar
+12441|Denham, Australia
+2330|Daniel Campos, Bolivia
+6316|Nouadhibou, Mauritania
+5048|Germfask, United States
+2102|Tanganyika Democratic Republic of The Congo
+1777|Dubai, United Arab Emirates
+1180|Alrujban, Libya
+1607|Beas, Spain
+2036|Carbon County, United States
+14037|Happy Jack, United States
+12839|Qatar
+14291|Okaloosa County, United States
+1508|Tacoma, United States
+11653|Nor Lipez, Bolivia
+2333|Nor Lipez, Bolivia
+1826|Ilam, Iran
+14549|Al Jawf Governorate, Yemen
+1147|Doha, Qatar
+6201|Kiribati
+13676|Ismailia, Egypt
+13209|South Australia, Australia
+1438|Mumbai, India
+6229|Tuamotus Islands, French Polynesia
+13664|Queens County, United States
+13663|Kings County, United States
+13237|Australia
+7018|United States
+14294|Matamoros Municipality, Mexico
+1121|Aldenhoven, Germany
+13517|Derna, Libya
+12261|Buula Xaawo, Somalia
+14034|Teba, Spain
+5164|Haibei Zangzuzizhizhou, China
+14123|Susques, Argentina
+13935|Edinburgh, United Kingdom
+13285|Cercado, Bolivia
+1105|Seyfe, Turkey
+2422|Kumarina, Australia
+14378|Kota Jakarta Utara, Indonesia
+6019|Mahajanga Rural, Madagascar
+14074|Tiris Zemmour, Mauritania
+13755|Al Jowf, Saudi Arabia
+12540|Lijiang, China
+13366|Darien Province, Panama
+12260|Tamanrasset Province, Algeria
+12351|Woolwich, Australia
+1935|Rombo, Tanzania
+14144|Dakhlet Nouadhibou, Mauritania
+13910|Anosy, Madagascar
+5426|Renchinlkhumbe, Mongolia
+5538|Setenil de Las Bodegas, Spain
+5008|Niagara Falls, Canada
+14097|Goundam, Mali
+1683|Antarctica
+13643|Tarif, United Arab Emirates
+6366|Fderik, Mauritania
+1854|Matam, Senegal
+14768|Ennedi Ouest, Chad
+14249|Cambridge Gulf, Australia
+6181|Mili Atoll, Marshall Islands
+13895|Ritzville, United States
+14109|Ngari, China
+13991|Lahaina, United States
+12904|Tuamotus Islands, French Polynesia
+1254|Dennehotso, United States
+13636|Sonora, Mexico
+1447|Keweenaw County, United States
+1673|Ouargla, Algeria
+1797|Castilla Province, Peru
+1921|Al Kufrah, Libya
+2058|Coral Harbour, Canada
+13976|Nye County, United States
+14004|Orapa, Botswana
+1341|Rikaze, China
+12391|Ngari, China
+1265|Austin, United States
+14471|Arunachal Pradesh, India
+14523|Bulunsky District, Russia
+2066|Al Ahsa, Saudi Arabia
+1589|Redwood City, United States
+13481|Aleutsky District, Russia
+12127|Switzerland
+12267|Bima, Indonesia
+1786|Thermal, United States
+13818|Gujarat, India
+1476|Llangrove, United Kingdom
+1274|Queens County, United States
+14335|Shanghai Shi, China
+6149|Enewetak Atoll, Marshall Islands
+13192|Mijek Hill
+6302|Mauritania
+2398|Norseman, Australia
+5982|Forish District, Uzbekistan
+12876|Waimea, United States
+13526|Jabal al Akhdar District, Libya
+13990|Rosamond, United States
+2078|Blackfoot, United States
+2311|Baghdad, Iraq
+13660|New York, United States
+1451|Paris, France
+14599|Riyadh Province, Saudi Arabia
+12663|Boriziny, Madagascar
+12860|Sumenep Regency, Indonesia
+1594|Corpen Aike Department, Argentina
+1812|Kastrup, Denmark
+12519|Weston, United States
+2065|Al Ahsa, Saudi Arabia
+1141|Haixi, China
+1396|San Bernardino, United States
+14186|North West Cape, Australia
+1938|Skedsmo, Norway
+6175|Kwajalein Atoll, Marshall Islands
+12400|Ngari, China
+2021|Abu Dhabi, United Arab Emirates
+12332|Bayingol, China
+1298|Riverside County, United States
+1243|Moindou, New Caledonia
+5562|Province de Sidi Kacem, Morocco
+14259|Svalbard, Svalbard and Jan Mayen
+5938|Rio Chico, Argentina
+12846|Kabupaten Nias Utara, Indonesia
+14309|Baines, Australia
+13884|Harkers Island, United States
+5217|Guelmim, Morocco
+12024|Alxa, China
+14082|Bir Mogrein, Mauritania
+12321|Borkou, Chad
+13204|Ngaanyatjarra Giles, Australia
+14576|Riyadh Province, Saudi Arabia
+1887|Naucalpan, Mexico
+1548|Gairdner, Australia
+14598|Riyadh Province, Saudi Arabia
+1509|Seattle, United States
+14438|Vastra Gotaland County, Sweden
+12843|Thailand
+5960|Syrdariya District, Kazakhstan
+1101|Murzuq, Libya
+2435|Port Hedland, Australia
+1446|Kaprun, Austria
+6068|Iznik, Turkey
+12056|Lake Carnegie, Australia
+6014|Soalala, Madagascar
+1943|Berlin, Germany
+1468|Al Jabal al Gharbi, Libya
+1143|Al Gharbia, United Arab Emirates
+5242|Xhariep, South Africa
+5330|Newark, United States
+6204|Tuvalu
+1116|Karary, Sudan
+1402|Granville, France
+13603|Almonte, Spain
+1634|Kotzebue, United States
+5077|North Rim, United States
+1444|Orapa, Botswana
+13924|Bayingol, China
+12933|Panama
+12336|Bayingol, China
+6080|Ewa Beach, United States
+2151|Zhigansky District, Russia
+14007|Iskushuban, Somalia
+14636|Al Ahsa, Saudi Arabia
+14228|Greenland
+13398|Paia, United States
+1539|Aznalcollar, Spain
+12813|Estepona, Spain
+13590|Los Angeles, United States
+13537|Bilma, Niger
+2382|Tanbar, Australia
+1457|Amersfoort The, Netherlands
+1151|Chile
+5015|Tucson, United States
+14092|Oum el Assel, Algeria
+13578|Antarctica
+2037|Carbon County, United States
+5454|Los Andes, Argentina
+13424|Sooretama, Brazil
+1975|Sublette, United States
+1888|Istanbul, Turkey
+13263|Uzbekistan
+12497|Jerdacuttup, Australia
+6232|Tuamotus Islands, French Polynesia
+14141|Essaouira, Morocco
+2124|Atahuallpa, Bolivia
+1783|La Quinta, United States
+13941|Iraq
+14122|Sud Chichas, Bolivia
+2295|Anadyrsky District, Russia
+14301|Sirte District, Libya
+1350|Monaco, Monaco
+6377|Atar, Mauritania
+1697|Giza, Egypt
+2207|Sonora, Mexico
+1983|Ennedi, Chad
+13231|Kapinnie, Australia
+1541|Kapuas, Indonesia
+5744|Flagstaff, United States
+14735|Hail Province, Saudi Arabia
+1472|Bari, Italy
+2246|Kyzylorda Province, Kazakhstan
+5255|Kern County, United States
+13350|Manta, Ecuador
+6528|Birjand, Iran
+1890|Longboat Key, United States
+13050|Kota Tangerang, Indonesia
+1356|Nizip, Turkey
+12444|Francois Peron National Park, Australia
+14688|Cochrane District, Canada
+14149|Merinaghene, Senegal
+5423|Los Angeles, United States
+5597|Iran
+2231|Be'er Sheva, Israel
+2203|Sonora, Mexico
+14043|San Bernardino County, United States
+2090|Weisswasser, Germany
+13468|Aleutians West, United States
+1982|Federally Administered Tribal Areas, Pakistan
+1245|Winterhaven, United States
+14018|Djerba Midoun, Tunisia
+6062|East Coast, Bahamas
+5425|Kazaly District, Kazakhstan
+13180|25 de Mayo, Argentina
+5012|Tucson, United States
+5060|Nunavut, Canada
+6495|Nema, Mauritania
+13184|Tierra del Fuego, Chile
+13831|Las Bela, Pakistan
+13896|Ritzville, United States
+5620|Barcelona, Spain
+14772|Inawashiro Machi, Japan
+14589|Eastern Province, Saudi Arabia
+13706|Bougage, Niger
+1177|Illizi, Algeria
+14058|Kufra District, Libya
+2169|Iskushuban, Somalia
+5461|Saintes Maries de la Mer, France
+1021|Porcupine, United States
+2357|Chitina, United States
+12773|Alifu Dhaalu Atoll, Maldives
+1166|Dubai, United Arab Emirates
+14215|Whyalla Barson, Australia
+1978|Hardap, Namibia
+2126|Humahuaca, Argentina
+1807|Scottsdale, United States
+5531|Essex, United Kingdom
+14156|Namakwa, South Africa
+14310|Mulege Municipality, Mexico
+1762|Alimos, Greece
+2275|Galway, Ireland
+1754|Keenesburg, United States
+13374|Miranda, Venezuela
+7019|United States
+2061|Cumbria, United Kingdom
+14290|Florida, United States
+2430|Ningaloo, Australia
+5056|Division No. 18, Canada
+2392|Tanami, Australia
+12363|Queens County, United States
+13687|Say, Niger
+1138|San Pedro de Atacama, Chile
+2177|Gaborone, Botswana
+1519|Johnstown, United States
+12584|Paita Province, Peru
+14613|Hail Province, Saudi Arabia
+14477|Shannan, China
+12603|Province de Tiznit, Morocco
+13015|Elizabeth, United States
+6244|French Polynesia
+1716|Giza, Egypt
+5064|Baffin Region, Canada
+13859|Oljato Monument Valley, United States
+1666|Wellington, New Zealand
+2018|Beale Afb, United States
+5464|Arles, France
+2421|Plumridge Lakes, Australia
+12306|Uganda
+2253|El Loa, Chile
+12424|Ngari, China
+2067|Dhofar Governorate, Oman
+13960|Abu Dhabi, United Arab Emirates
+14366|Kabupaten Lombok Timur, Indonesia
+2049|Al Marj, Libya
+14033|Teba, Spain
+1414|Isles of Scilly, United Kingdom
+6209|Tuasivi, Samoa
+6510|Hormozgan, Iran
+14517|Nome, United States
+14088|Northwest Africa
+14601|Riyadh Province, Saudi Arabia
+6054|Urzhar District, Kazakhstan
+6543|Oman
+1846|Bottrop, Germany
+2439|Antarctica
+1859|Nazca Province, Peru
+1907|Lake Lure, United States
+1132|Iglesia Department, Argentina
+6465|Sur Lipez, Bolivia
+14454|Dingxi Shi, China
+1657|Al Jowf, Saudi Arabia
+14169|Kiribati
+2273|Northwest, Iceland
+1159|Antarctica
+6018|Mahajanga Rural, Madagascar
+14603|Riyadh Province, Saudi Arabia
+5595|Tp. Ha Long, Vietnam
+1032|Tuamotus Islands, French Polynesia
+13980|Camaguey, Cuba
+14341|Muscat, Oman
+1925|Isla de Pascua, Chile
+2116|Niagara Falls, Canada
+5062|Nunavut, Canada
+1368|Hamburg, Germany
+1063|Haibei, China
+12728|Madagascar
+1972|Chargheri, India
+1038|Zermatt, Switzerland
+6222|French Polynesia
+14506|Ngari, China
+1538|Aznalcollar, Spain
+14324|La Paz, Mexico
+13319|Ascope, Peru
+1543|Kapuas, Indonesia
+5755|Hainoune, Algeria
+2081|San Bernardino County, United States
+1947|Cleveland, United States
+5051|Negaunee, United States
+1332|Niagara Falls, United States
+5975|Pensacola Beach, United States
+5053|Negaunee, United States
+12873|Raja Ampat Regency, Indonesia
+6211|Cook Islands
+13763|Northern Borders Province, Saudi Arabia
+1351|Line Islands, Kiribati
+13648|Dateland, United States
+13887|Washta, United States
+1019|Qesm al Wahat Ad Dakhlah, Egypt
+5403|Santa Fe, United States
+5192|Oljato Monument Valley, United States
+1774|Mexico
+1345|Yemisli, Turkey
+6049|Uzbekistan
+1161|Genoa, Italy
+2297|Vegaoyan, Norway
+14072|Atar, Mauritania
+14466|Alxa, China
+1102|Illizi, Algeria
+5575|Rio Arriba County, United States
+13986|Karas Region, Namibia
+2288|Mayo, Ireland
+14724|Shahba, Syria
+14575|Riyadh Province, Saudi Arabia
+5199|Vallehermoso, Spain
+2241|Guraidhoo, Maldives
+1065|Hainan, China
+2265|Tyonek, United States
+12623|Ambovombe Androy, Madagascar
+1257|Kane County, United States
+13183|Llanquihue Province, Chile
+13788|Chiranahalli, India
+14189|Exmouth Gulf, Australia
+13808|Sittwe Myanmar (burma)
+2009|Darnah, Libya
+14552|Al Jawf Governorate, Yemen
+12812|South Andaman, India
+1641|Khorramshahr, Iran
+13238|Wami Kata, Australia
+11571|Colchani, Bolivia
+6344|Dakhlet Nouadhibou, Mauritania
+14174|Electra, United States
+13931|Omaheke Region, Namibia
+5037|Glen Arbor, United States
+5076|Grand Canyon Village, United States
+12292|Zell Am See, Austria
+1099|Mariscal Nieto Province, Peru
+5616|Diego Garcia, British Indian Ocean Territory
+7005|New Zealand
+12986|Tunisia
+1529|Tooele County, United States
+14067|Nouadhibou, Mauritania
+1420|New York, United States
+5533|El Gastor, Spain
+6318|Nouadhibou, Mauritania
+1550|Yelizovsky District, Russia
+2331|Antonio Quijarro, Bolivia
+6424|Viru, Peru
+7017|United States
+1343|Atar, Mauritania
+1183|Bayingol, China
+12633|Vohibinany, Madagascar
+1688|North Andros The, Bahamas
+12023|Alxa, China
+6144|Enewetak Atoll, Marshall Islands
+2406|Glendambo, Australia
+12802|India
+5964|Rheban, Australia
+12951|Beyneu District, Kazakhstan
+13239|Wintabatinyana, Australia
+5952|Syrdariya District, Kazakhstan
+14738|Hail Province, Saudi Arabia
+1722|Faiyum, Egypt
+13198|Northwest Africa
+12501|Lovelock, United States
+1842|Hanover, Germany
+1870|Antarctica
+12680|Mahajanga Rural, Madagascar
+1796|Seronga, Botswana
+13552|Dhofar Governorate, Oman
+13939|Fallujah, Iraq
+6167|Marshall Islands
+12434|Wiluna, Australia
+1103|Tamanrasset, Algeria
+13218|Point Boston, Australia
+1636|Khorramshahr, Iran
+1230|General Roca, Argentina
+1134|General Roca, Argentina
+13485|Zell Am See, Austria
+1336|Northern Territory, Australia
+13693|Kollo, Niger
+5081|Supai, United States
+1259|Williams, United States
+5253|Rosamond, United States
+13009|San Francisco, United States
+14747|Provincia Dell'aquila, Italy
+13977|Silver Peak, United States
+1423|Line Islands, Kiribati
+5874|Sankt Peter Ording, Germany
+2386|Burketown, Australia
+11697|Belize District, Belize
+13581|Antarctica
+13889|Cushing, United States
+12451|Western Australia, Australia
+12316|Adjumani, Uganda
+1557|Villarino Partido, Argentina
+1287|Key Biscayne, United States
+1613|Faro District, Portugal
+14104|Greater London, United Kingdom
+2095|Erfurt, Germany
+5646|Hamburg, Germany
+6276|Qesm al Wahat Ad Dakhlah, Egypt
+2393|Tanami, Australia
+5958|West Sussex, United Kingdom
+1078|Haixi, China
+1308|Heikendorf, Germany
+5237|Pajara, Spain
+1196|Amposta, Spain
+1290|Miami, United States
+13978|Silver Peak, United States
+14031|Syrdariya District, Kazakhstan
+13852|Guna, India
+1718|Faiyum, Egypt
+6051|Aral District, Kazakhstan
+5618|Lai Vung, Vietnam
+1154|West Falkland Falkland Islands (islas Malvinas)
+1312|Al Karak, Jordan
+7003|United States
+12852|Tooele County, United States
+2195|Guerrero Negro, Mexico
+1158|Shoshoni, United States
+13971|Ngari, China
+1297|Herefordshire, United Kingdom
+12600|Agroure Idou Saleh, Morocco
+1349|Moab, United States
+13299|Vinkeveen, Netherlands
+13580|Antarctica
+1686|North Andros The, Bahamas
+12636|Nosy Boraha, Madagascar
+6255|Ajdabiya, Libya
+12156|Aksu, China
+14711|Central District, Botswana
+12502|Pershing County, United States
+1084|Haixi, China
+13207|Central Desert Shire, Australia
+2431|Onslow, Australia
+14143|Morocco
+12588|Laayoune, Morocco
+13528|Al Wahat District, Libya
+12845|Thailand
+14647|Antonio Quijarro, Bolivia
+13483|Cuernavaca, Mexico
+12435|Wiluna, Australia
+5859|Farina, Australia
+1992|Tinogasta Department, Argentina
+2342|La Breole, France
+6298|Qesm As Saloum, Egypt
+1835|Nagqu, China
+1738|Fresno, United States
+13249|Tong, Kyrgyzstan
+6282|Qesm Siwah, Egypt
+14126|Susques, Argentina
+5790|Dorie, New Zealand
+2407|Andamooka, Australia
+14582|Oviedo, Dominican Republic
+1739|Acampo, United States
+14032|Kazakhstan
+2263|Ubersee, Germany
+14017|Vastra Gotalands Lan, Sweden
+12559|Antarctica
+1358|Dubai, United Arab Emirates
+2361|Riyadh, Saudi Arabia
+13327|Sechura, Peru
+1903|Bletchingley, United Kingdom
+14198|Qesm al Wahat Ad Dakhlah, Egypt
+12679|Halayeb, Sudan
+2093|Erfurt, Germany
+1956|Sfissifa, Algeria
+14240|East Arnhem, Australia
+1822|South, Iceland
+1784|Palm Desert, United States
+2097|Ica, Peru
+7012|Kenya
+1195|Staropoltavsky District, Russia
+12565|Antarctica
+1986|Privolzhsky District Astrakhan Oblast, Russia
+13016|Newark, United States
+14179|Seymour, United States
+1730|Bani Sweif Governorate, Egypt
+14036|Namakwa, South Africa
+6228|The Tuamotu and Gambier Islands, French Polynesia
+7009|Ireland
+6218|Iles Tubuai, French Polynesia
+12643|Vohimarina, Madagascar
+5686|Dunfield, United Kingdom
+2418|Hungerford, Australia
+14376|Kabupaten Manggarai Barat, Indonesia
+6150|Enewetak Atoll, Marshall Islands
+5796|Poum, New Caledonia
+6384|Boutilimit, Mauritania
+11782|The, Bahamas
+6301|Mauritania
+14091|Tinduf, Algeria
+1710|Pozoantiguo, Spain
+14677|Fitzgerald River National Park, Australia
+13549|Dhofar Governorate, Oman
+1033|Chicago, United States
+2304|Anelo Department, Argentina
+5310|Laneuveville Devant Nancy, France
+13217|South Australia, Australia
+2332|Antonio Quijarro, Bolivia
+13332|Sechura, Peru
+13841|Abu Dhabi, United Arab Emirates
+1169|Shanghai, China
+6265|Al Jufrah, Libya
+13383|Lahaina, United States
+5206|Playa Blanca, Spain
+13708|Magaria, Niger
+6402|Nor Lipez, Bolivia
+14077|Tiris Zemour, Mauritania
+13747|Hail Province, Saudi Arabia
+5945|Daniel Campos, Bolivia
+14588|Al Ahsa, Saudi Arabia
+14513|Kerman, Iran
+12914|Snowville, United States
+5583|Gobabeb, Namibia
+14182|Peedamulla, Australia
+14406|Antarctica
+1352|Beijing, China
+1012|Antarctica
+14602|Alxa, China
+13504|Clark County, United States
+13633|El Wak, Kenya
+1976|Ouargla, Algeria
+5586|Palmdale, United States
+5511|West Berkshire, United Kingdom
+13224|Seal Bay, Australia
+6001|Cullera, Spain
+14639|Bayingol, China
+1698|Ouargla, Algeria
+14669|Al Ahsa, Saudi Arabia
+1077|Haixi, China
+2381|Tanbar, Australia
+2162|Gode, Ethiopia
+14124|Susques, Argentina
+12800|Singapore, Singapore
+5111|Alto Parana, Paraguay
+11580|Antarctica
+2292|Honolulu County, United States
+12411|Ngari, China
+5296|Vratarusa, Croatia
+11610|Sonora, Mexico
+14085|Undefined Northwest Africa
+1470|Musselburgh, United Kingdom
+2052|Saint Raphael, France
+5207|Aktogay District, Kazakhstan
+14742|Hail Province, Saudi Arabia
+14505|Nagqu, China
+5954|Cape Barren Island, Australia
+5676|Kawasaki Shi, Japan
+6095|Kaunakakai, United States
+14244|South Pesisir Regency, Indonesia
+1661|Cagnes Sur Mer, France
+5457|Antofagasta de la Sierra Department, Argentina
+13923|South Africa
+14751|Torino, Italy
+14668|Ennedi Ouest, Chad
+12653|Autonomo Atures, Venezuela
+6263|Al Jufrah, Libya
+2395|Widgiemooltha, Australia
+13281|Antofagasta de la Sierra Department, Argentina
+13187|Magallanes Department, Argentina
+1690|Eastern Province, Saudi Arabia
+1844|West Sahara
+5741|Alert, Canada
+1478|Little Rock, United States
+5016|Tucson, United States
+1197|Deltebre, Spain
+2166|Iskushuban, Somalia
+13261|Pop District, Uzbekistan
+2016|Al Qa'im, Iraq
+1378|Boca Raton, United States
+14354|Bondowoso Regency, Indonesia
+14114|Haibei, China
+2205|Cuauhtemoc, Mexico
+1838|Nagqu, China
+1584|Ogden, United States
+5057|Division No. 18, Canada
+6206|South Pacific
+13284|Antofagasta de la Sierra Department, Argentina
+2022|Amherst, United States
+2180|Olongapo, Philippines
+6321|Mauritania
+7011|India
+2113|Yoron, Japan
+13811|Gujarat, India
+14173|Holliday, United States
+13844|Abu Dhabi, United Arab Emirates
+13316|Ascope, Peru
+6215|Tubuai Islands, French Polynesia
+1388|Uluru, Australia
+1617|Yardea, Australia
+5047|Germfask, United States
+12714|Papua New Guinea
+2015|Mcmurdo, Antarctica
+14384|Bekasi, Indonesia
+12593|Northwest Africa
+1523|Westbroek The, Netherlands
+11663|Tamarugal, Chile
+6374|Western Sahara
+2211|Mount Pleasant, United States
+1810|Sun Lakes, United States
+14402|Shenzhen Shi, China
+1085|Gorno Badakhshan Autonomous Province, Tajikistan
+14083|Oum el Assel, Algeria
+2050|Al Butnan, Libya
+1924|Salang, Afghanistan
+5634|Thuwal, Saudi Arabia
+1006|Ngari, China
+2071|Yemen
+12346|Bondi Beach, Australia
+5355|Israel
+13975|Sylt Ost, Germany
+1114|Ngari, China
+1965|Tabas, Iran
+12799|Agatti, India
+12849|Kabupaten Pesisir Selatan, Indonesia
+11688|Umburanas, Brazil
+13572|Ahal, Turkmenistan
+13822|Gujarat, India
+14145|Mauritania
+13152|Silver Bay, United States
+1937|Kaprun, Austria
+5173|Lanzhou Shi, China
+5653|Tangshan Shi, China
+2410|Andamooka, Australia
+5617|Rybachje, Kazakhstan
+12577|North Slope, United States
+6110|Maui County, United States
+14166|Karmakshy District, Kazakhstan
+1585|Ogden, United States
+14700|Hamburg, Germany
+6496|Nema, Mauritania
+13195|Northwest Africa
+2278|Dakhlet Nouadhibou, Mauritania
+5035|Hickory Corners, United States
+1430|Maunaloa, United States
+14128|Los Andes, Argentina
+12510|Lubok Antu, Malaysia
+14642|Jiuquan, China
+12734|Betioky Atsimo, Madagascar
+1515|Syracuse, Italy
+6262|Al Wahat, Libya
+14541|Najran, Saudi Arabia
+12313|Nwoya, Uganda
+14791|Mission River, Australia
+5215|Thornich, Germany
+6205|Vaiaku, Tuvalu
+14508|Nagqu, China
+2038|Namatjira, Australia
+2324|Daniel Campos, Bolivia
+12347|North Bondi, Australia
+1292|Florence, United States
+6287|Qesm Siwah, Egypt
+1926|Paris, France
+1725|Faiyum, Egypt
+1979|San Fernando (islas), Argentina
+14702|Genova, Italy
+5767|Huevar del Aljarafe, Spain
+12686|Port Sudan, Sudan
+7013|United States
+1074|Aralsk, Kazakhstan
+1075|Haibei, China
+5636|Weifang Shi, China
+5527|Traphill, United States
+12977|West Kazakhstan Province, Kazakhstan
+12826|Svalbard, Svalbard and Jan Mayen
+14573|Kennedy Range, Australia
+14334|Shanghai Shi, China
+1724|Al Jahra, Kuwait
+13974|List, Germany
+6291|Qesm Siwah, Egypt
+14303|Ferndale, United States
+5245|Barkly West, South Africa
+14158|Al Gharbia, United Arab Emirates
+6136|Kailua Kona, United States
+6443|Purisima, Colombia
+13339|Guayas, Ecuador
+13649|Dateland, United States
+5995|Jasper, United States
+14398|Garut Regency, Indonesia
+5104|Kahului, United States
+6504|Magta Lahjar, Mauritania
+14319|Mulege Municipality, Mexico
+6079|Honolulu, United States
+5528|Hays, United States
+13544|Al Ahsa, Saudi Arabia
+1157|Lido Di Jesolo, Italy
+12488|Boranup, Australia
+6460|Nor Lipez, Bolivia
+1713|Homestead, United States
+12753|Mauritius
+5778|Kenai, United States
+1787|Riverside County, United States
+6389|Akjoujt, Mauritania
+14612|Saudi Arabia
+14786|Todendorf, Germany
+1421|Frankfurt, Germany
+2284|Hanapepe, United States
+1626|Lebanon, United States
+1041|Nunavut, Canada
+13467|Aleutians West, United States
+12693|East Sumba Regency, Indonesia
+13577|Antarctica
+14396|Kabupaten Cilacap, Indonesia
+11654|Nor Lipez, Bolivia
+14331|Eighty Mile Beach, Australia
+12616|Oum el Assel, Algeria
+13614|Faiyum Governorate, Egypt
+13639|Riverside County, United States
+6052|Aral District, Kazakhstan
+6022|Vohimarina, Madagascar
+1915|Male, Maldives
+6044|Kabupaten Aceh Utara, Indonesia
+1398|Warsaw, Poland
+13981|Cuba
+14194|Bourke, Australia
+2137|Antarctica
+1026|Ennedi, Chad
+1646|Diomede Ilands
+5189|Kane County, United States
+1799|Wangerland, Germany
+1873|Chicago, United States
+2272|Northern Mariana Islands
+6319|Nouadhibou, Mauritania
+14608|Saudi Arabia
+13206|Telfer, Australia
+13228|Kohinoor, Australia
+12602|Tiznit Province, Morocco
+14581|Al Ahsa, Saudi Arabia
+1894|Casma Province, Peru
+6187|Jaluit Atoll, Marshall Islands
+5389|Ennedi, Chad
+1409|Angoulins, France
+6233|Tuamotus Islands, French Polynesia
+13492|Littlefield, United States
+13771|Ramadi, Iraq
+1936|Metairie, United States
+5619|Sanlucar la Mayor, Spain
+12599|Tan Tan, Morocco
+6082|Waialua, United States
+1565|North Slope, United States
+12895|Iles Tubuai, French Polynesia
+2191|Santo Domingo, Mexico
+11626|Nor Lipez, Bolivia
+13842|Abu Dhabi, United Arab Emirates
+1971|Naples, United States
+13592|Barcelona, Spain
+1046|Tooele County, United States
+1371|Cullera, Spain
+1563|Yelizovsky District, Russia
+5989|Forish District, Uzbekistan
+7006|Spain
+2378|Gairdner, Australia
+5066|Baffin Region, Canada
+5818|Luganville, Vanuatu
+5179|Saint John, United States
+6285|Qesm Siwah, Egypt
+5624|Dandong Shi, China
+1766|Ali Sabieh, Djibouti
+13536|Bilma, Niger
+1027|South Eleuthera The, Bahamas
+12290|Fussen, Germany
+6565|El Wak, Somalia
+2403|Olympic Dam, Australia
+2380|Eromanga, Australia
+1582|Washta, United States
+1109|Oshikoto, Namibia
+2024|Hetian, China
+12835|Sharjah, United Arab Emirates
+5244|Xhariep, South Africa
+13474|Aleutians West, United States
+14663|Qesm al Wahat Ad Dakhlah, Egypt
+1946|Malbork, Poland
+13335|Guayas, Ecuador
+1858|Kent County, United States
+13026|Santa Cruz, Portugal
+5028|Detroit, United States
+14108|Ngari, China
+5041|Alden, United States
+1329|Tonalea, United States
+12597|Tan Tan, Morocco
+12626|Anosy, Madagascar
+2259|Ennedi, Chad
+14564|Gap Ridge, Australia
+2390|Tanami, Australia
+12479|Mount Horner, Australia
+5529|Narva, Estonia
+14482|Xigaze, China
+1640|Khorramshahr, Iran
+14093|Oum el Assel, Algeria
+1238|Noumea, New Caledonia
+1905|Easton, United States
+1837|Nagqu, China
+6579|Bulo Burte, Somalia
+2391|Tanami, Australia
+2028|Erongo, Namibia
+5792|South Bay, New Zealand
+2329|Antonio Quijarro, Bolivia
+1811|Dennehotso, United States
+5955|Loccota, Australia
+13744|Hail Province, Saudi Arabia
+1316|Kadan, Czech Republic
+14165|Blythe, United States
+13950|Ridgecrest, United States
+1178|Aryan, Libya
+1301|Herefordshire, United Kingdom
+2291|Honolulu County, United States
+1192|Khour Va Biabanak County, Iran
+2076|Chicago, United States
+2100|Krong Siem Reap, Cambodia
+14386|Kabupaten Karawang, Indonesia
+13457|Kakadu, Australia
+11935|Bulo Burte, Somalia
+12355|Firenze, Italy
+2012|Murzuq, Libya
+1578|Sereflikochisar, Turkey
+1911|St.george's, Bermuda
+5551|Grimaud, France
+13388|Puerto Carreno, Colombia
+5003|Yaiza, Spain
+5103|Kailua, United States
+1885|Plainfield, United States
+5563|Aswan Governorate, Egypt
+6050|Kazakhstan
+5763|Tambon Song Khlong, Thailand
+12458|Nanga, Australia
+12032|Aksu, China
+1883|Clayton County, United States
+2031|Shibuya, Japan
+13515|Derna District, Libya
+1770|Bedourie, Australia
+13967|Hunza Nagar
+13814|Kondh, India
+12968|Venezuela
+13099|Argyll and Bute, United Kingdom
+14652|Antonio Quijarro, Bolivia
+1785|La Quinta, United States
+12947|Beyneu District, Kazakhstan
+1556|Loncopue Department, Argentina
+12833|Monaco, Monaco
+13773|Palmyra, Syria
+14181|Seymour, United States
+13745|Jubbah, Saudi Arabia
+14739|Hail Province, Saudi Arabia
+2305|Anelo Department, Argentina
+2179|Oregon, United States
+6503|Moudjeria, Mauritania
+6380|Aoujeft, Mauritania
+6313|Western Sahara
+13338|Guayaquil, Ecuador
+13653|Gila Bend, United States
+1685|The, Bahamas
+6041|Malaysia
+12955|San Francisco, Venezuela
+6367|Fderik, Mauritania
+1500|Madrid, Spain
+14452|Bakkie, Suriname
+2212|Botlek Rotterdam The, Netherlands
+13013|Newark, United States
+13758|Northern Borders Province, Saudi Arabia
+2299|Heroy Nordland, Norway
+13623|Tes, Mongolia
+1852|Glynneath, United Kingdom
+1397|Warsaw, Poland
+5045|Beaver Island, United States
+1637|Khorramshahr, Iran
+1687|The, Bahamas
+12861|Indonesia
+1047|Tooele County, United States
+6340|Akjoujt, Mauritania
+6107|Lanai City, United States
+6100|Maunaloa, United States
+5787|Al Jawf, Libya
+1516|Las Vegas, United States
+6138|Kailua Kona, United States
+5591|Kaztal District, Kazakhstan
+6081|Waialua, United States
+1828|Rikaze, China
+6410|Sullana, Peru
+5898|Kashi(kaxgar), China
+1746|Mitsinjo, Madagascar
+12671|Red Sea Governorate, Egypt
+1939|Alert, Canada
+12496|Jerdacuttup, Australia
+13419|Kaunakakai, United States
+6368|Fderik, Mauritania
+5290|Junortoun, Australia
+2176|Saint Mary, Antigua and Barbuda
+12706|Kepulauan Aru Regency, Indonesia
+5375|Bodman Ludwigshafen, Germany
+1820|South, Iceland
+1537|Castro Marim Municipality, Portugal
+2045|Los Vidrios, Mexico
+6372|Zug, Western Sahara
+13420|Prado, Brazil
+5319|Bilma, Niger
+2007|Beegden The, Netherlands
+5587|Hardap, Namibia
+1864|Haerbin, China
+1741|Belo Horizonte, Brazil
+12855|Tooele County, United States
+14295|Matamoros, Mexico
+1277|Moab, United States
+12656|Ciudad Guayana, Venezuela
+6043|Kabupaten Aceh Utara, Indonesia
+6376|Akjoujt, Mauritania
+14170|Wintabatinyana, Australia
+2023|Dover, United States
+11720|Campeche, Mexico
+1081|Haixi, China
+13236|Douglas Point, Australia
+2419|Maralinga, Australia
+2142|Mah'shahr, Iran
+6008|Madagascar
+1778|Taylor County, United States
+2372|Robinvale Irrigation District Section C, Australia
+14011|Ennedi Ouest, Chad
+1711|Atlanta, United States
+13193|Northwest Africa
+11597|Mexicali, Mexico
+14714|Kipushi Democratic Republic of The Congo
+1610|Cucuron, France
+5052|Negaunee, United States
+5082|Mohave County, United States
+1211|Ouest, Haiti
+6356|Mauritania
+13583|Inuvik Region, Canada
+1792|Rio de Janeiro, Brazil
+6561|El Wak, Somalia
+5485|Roscanvel, France
+13728|Hail Province, Saudi Arabia
+6073|Saudi Arabia
+13147|Superior, United States
+1662|Nice, France
+14098|Tessalit, Mali
+2293|United States
+1729|Bani Sweif Governorate, Egypt
+13161|Acores, Portugal
+5565|Teba, Spain
+1567|Al Jowf, Saudi Arabia
+2181|Newhaven, United Kingdom
+13560|Zabol, Iran
+13770|Najaf, Iraq
+7010|The, Bahamas
+5959|Cape Barren Island, Australia
+1740|Menlo Park, United States
+14250|South Georgia and The South Sandwich Islands
+1487|Ecatepec, Mexico
+12317|Kasese, Uganda
+14079|Tiris Zemour, Mauritania
+1628|Wittenoom Hills, Australia
+1841|Lititz, United States
+13454|East Arnhem, Australia
+14048|Mauritania
+5097|Peille, France
+12078|Boron, United States
+12994|Mossoro, Brazil
+2385|Burketown, Australia
+14225|Mappi Regency, Indonesia
+14096|Chinguetti, Mauritania
+12487|Worsley, Australia
+6361|Atar, Mauritania
+12814|Andaman and Nicobar Islands, India
+13513|Benghazi District, Libya
+1170|Los Angeles County, United States
+1999|Marble Canyon, United States
+2220|Algeciras, Spain
+14446|Guyuan Shi, China
+1912|Winifrede, United States
+5651|Antarctica
+1775|Balkhash District, Kazakhstan
+14214|False Bay, Australia
+14247|Nunavut, Canada
+14490|Mcarthur, Australia
+14555|Ma'rib Governorate, Yemen
+1800|Huisduinen The, Netherlands
+6015|Soalala, Madagascar
+1664|Peru, United States
+12393|Ali Diqu, China
+12858|Kabupaten Jepara, Indonesia
+2448|Faiyum, Egypt
+5147|Imperial, United States
+13321|Moche, Peru
+14685|Gibson Desert North, Australia
+5530|Narva, Estonia
+12382|Hotan, China
+5438|Galdar, Spain
+6202|Kiribati
+5044|Harbor Springs, United States
+1779|Dubai, United Arab Emirates
+1248|Al Fasher, Sudan
+13418|Kaunakakai, United States
+12463|Carrarang, Australia
+1623|Muynak District, Uzbekistan
+12533|Liangshan Yizuzizhizhou, China
+12717|Dustaku, Iran
+5314|Fouras, France
+13546|Al Ahsa, Saudi Arabia
+14788|Seevetal, Germany
+13150|La Oliva, Spain
+12650|Ambilobe, Madagascar
+6059|Alamosa County, United States
+1381|Marana, United States
+1133|Vicuna, Chile
+14705|Huaraz, Peru
+13870|Boertala Mengguzizhizhou, China
+5675|Ta Ku, Japan
+14646|Antonio Quijarro, Bolivia
+14052|Almeria, Spain
+2321|Palma de Mallorca, Spain
+12979|Barreirinhas, Brazil
+6137|Kailua Kona, United States
+2157|Kerman, Iran
+13750|Al Madinah Province, Saudi Arabia
+12621|Kiri Kasama, Nigeria
+1427|Honolulu County, United States
+2017|Nice, France
+6258|Libya
+1383|Podgorica, Montenegro
+2027|Santa Carlos, Argentina
+13594|Barcelona, Spain
+13731|Hail, Saudi Arabia
+1419|Chicago, United States
+1471|Musselburgh, United Kingdom
+14680|Abadan, Iran
+12950|Beyneu District, Kazakhstan
+13397|Itaguacu da Bahia, Brazil
+1574|Sereflikochisar, Turkey
+2325|Atahuallpa, Bolivia
+14643|Hadhramaut Governorate, Yemen
+14102|Ansongo, Mali
+7022|Belize
+1224|Zaventem, Belgium
+6441|Dabajuro, Venezuela
+1148|Lusail, Qatar
+1897|Moscow, Russia
+13033|Chicago, United States
+6436|Thailand
+1526|Corpen Aike Department, Argentina
+1241|Boulouparis, New Caledonia
+11658|Santa Teresa, Australia
+5588|Rupert, United States
+2150|Aleutians West, United States
+13017|Elizabeth, United States
+13001|Touros, Brazil
+13534|Arlit, Niger
+5723|Illa de Arousa, Spain
+2360|Norfolk, United States
+13602|Almonte, Spain
+12692|Soalala, Madagascar
+2347|Chanaral Province, Chile
+12213|Tabuk Province, Saudi Arabia
+2374|Oxley, Australia
+1831|Rikaze, China
+6352|Dakhlet Nouadhibou, Mauritania
+6006|Madagascar
+11603|Mexicali, Mexico
+2443|Arles, France
+14543|Najran, Saudi Arabia
+14226|Baffin Region, Canada
+1588|Trebujena, Spain
+13054|Wellington, New Zealand
+14546|Najran, Saudi Arabia
+5216|Emmingen Liptingen, Germany
+13872|Bortala, China
+6248|Kiribati
+12525|Buan, South Korea
+12892|Tuamotus Islands, French Polynesia
+13277|Baffin Region, Canada
+12047|Simpson, Australia
+1432|Atlanta, United States
+1080|Haixi, China
+5451|Los Andes, Argentina
+13704|Maradi, Niger
+1857|Grand Rapids, United States
+5979|Hitchcock, United States
+1655|Gustavus, United States
+1675|Ouargla, Algeria
+1048|Box Elder County, United States
+13995|Maricopa County, United States
+2247|Candarave Province, Peru
+12648|Antsiranana Rural, Madagascar
+14733|Saudi Arabia
+14617|Al Qassim, Saudi Arabia
+2377|Anabranch North, Australia
+14053|Nijar, Spain
+1569|Abu Dhabi, United Arab Emirates
+12585|Yukon Koyukuk, United States
+6267|Waddan, Libya
+1551|Kotzebue, United States
+2337|Guaymas, Mexico
+5668|Kota Batam, Indonesia
+13244|South China Sea
+6525|Birjand, Iran
+2312|Musa Qala, Afghanistan
+14723|Kesrouane, Lebanon
+1089|Mariscal Nieto Province, Peru
+5941|Antartica Chilena, Chile
+5654|Zeewolde, Netherlands
+1760|Nyingchi, China
+14615|Nomgon, Mongolia
+13631|Garbahaaray, Somalia
+1884|Mexico City, Mexico
+1583|Utrera, Spain
+2183|Kansas City, United States
+12401|Ngari, China
+13799|Secunderabad, India
+13069|Fderik, Mauritania
+13809|Sikkim, India
+2433|Peedamulla, Australia
+1694|Washington, United States
+6072|As Safirah, Syria
+1514|Calabasas, United States
+14436|Guyuan Shi, China
+12891|Tuamotus Islands, French Polynesia
+2317|Iceland
+12669|Aswan Governorate, Egypt
+13934|Hardap Region, Namibia
+1910|Ichikawa, Japan
+5254|Rosamond, United States
+12646|Vohimarina, Madagascar
+1008|Ngari, China
+1082|Haixi, China
+12006|Altai Republic, Russia
+6125|Kula, United States
+14299|Texas City, United States
+14162|Brawley, United States
+5729|Carbla, Australia
+13945|Yandoo Creek, Australia
+14504|Nagqu, China
+13270|Balkan, Turkmenistan
+1790|Pusterwald, Austria
+1198|Amposta, Spain
+14667|Kufra District, Libya
+6296|Aswan Governorate, Egypt
+14531|Irkutsk Oblast, Russia
+14491|Xigaze, China
+12983|Lee Vining, United States
+2322|Keweenaw County, United States
+12672|Analalava, Madagascar
+13819|Kutch, India
+12397|Ali Diqu, China
+1055|Tooele County, United States
+1645|Diomede Ilands
+14740|Hail Province, Saudi Arabia
+2059|Northeast, Iceland
+14509|Gurvantes, Mongolia
+1942|Heard Island and Mcdonald Islands
+1098|Villa Botiflaca, Peru
+13523|Benghazi District, Libya
+1355|Asagikaravaiz, Turkey
+1954|Al Hasakah District, Syria
+5607|Qoqek, China
+13916|Ad Damer, Sudan
+2307|Diomede Ilands
+6362|Fderik, Mauritania
+13402|Jequie, Brazil
+1122|Drebkau, Germany
+5749|Zermatt, Switzerland
+2068|Dhofar Governorate, Oman
+6182|Mili Atoll, Marshall Islands
+5626|Dalian Shi, China
+1492|San Antonio, United States
+13906|Irvine, United States
+13056|Southern Region, Iceland
+14260|Merauke Regency, Indonesia
+14524|Bulunsky District, Russia
+12554|Antarctica
+1817|Iceland
+1165|Loving, United States
+14429|Shangqiu Shi, China
+2270|Mouidou, New Caledonia
+14360|Kabupaten Badung, Indonesia
+14148|Baffin Region, Canada
+2432|Peedamulla, Australia
+6524|Yeserdi, Turkey
+2051|Nordlingen, Germany
+2209|Vicam, Mexico
+7015|Italy
+1237|Noumea, New Caledonia
+1449|Paris, France
+14095|Fderik, Mauritania
+13638|Brawley, United States
+5105|Kailua Kona, United States
+2091|El Wak, Somalia
+14125|Susques, Argentina
+6055|Durgun, Mongolia
+13830|Gaddani, Pakistan
+6256|Ajdabiya, Libya
+13508|Benghazi District, Libya
+2039|Mereenie, Australia
+13630|Baar Dheere, Somalia
+13487|Niagara Falls, United States
+1225|Deltebre, Spain
+13890|Holstein, United States
+2165|Darkein Genyo, Somalia
+13208|Nonning, Australia
+2048|Banghazi, Libya
+5944|Nor Lipez, Bolivia
+1181|Chaunsky District, Russia
+1875|Alert, Canada
+1600|Al Rahba, United Arab Emirates
+13145|La Oliva, Spain
+5555|Antarctica
+14256|Nanga, Australia
+6183|Mili Atoll, Marshall Islands
+12606|Betroka, Madagascar
+2033|Zapotiltic, Mexico
+1913|Paray Vieille Poste, France
+13472|Aleutians West, United States
+2274|Madrid, Spain
+1511|Adrar, Algeria
+5304|Bockhorst, Germany
+1393|Ad Dahirah, Qatar
+14081|Fderik, Mauritania
+13925|Bayingol, China
+13650|Dateland, United States
+5462|Sao Goncalo, Portugal
+14374|Tan Thanh, Vietnam
+12402|Ngari, China
+14255|Karas Region, Namibia
+6116|Paia, United States
+6409|Contralmirante Villar Province, Peru
+2011|Exuma The, Bahamas
+1247|Al Fasher, Sudan
+6531|Mary, Turkmenistan
+12926|Turkana County, Kenya
+1373|Pinal County, United States
+14634|Zharma District, Kazakhstan
+12859|Kabupaten Sumenep, Indonesia
+14044|San Bernardino County, United States
+5584|Gobabeb, Namibia
+6141|Marshall Islands
+11651|El Loa, Chile
+1209|Shuryshkarsky District, Russia
+6280|Qesm Siwah, Egypt
+13311|Yungay Province, Peru
+14793|Merida, Mexico
+14129|Tarifa, Spain
+12761|Tamala, Australia
+2152|Korgalzhyn District, Kazakhstan
+6152|Marshall Islands
+1728|Sweetwater, United States
+2379|Cameron Corner, Australia
+13824|Jamnagar, India
+1959|La Biznaga, Mexico
+2269|Bad Hindelang, Germany
+1418|Cook County, United States
+13600|Villalba del Alcor, Spain
+14730|Tabuk Province, Saudi Arabia
+6363|Fderik, Mauritania
+5484|Polanczyk, Poland
+1164|Reeves County, United States
+2125|Humahuaca, Argentina
+12012|Altay, China
+13119|Isles of Scilly, United Kingdom
+1829|Rikaze, China
+1644|North Slope, United States
+13352|Manabi Province, Ecuador
+12031|Aksu, China
+1502|Segovia, Spain
+2426|Western Australia, Australia
+12816|India
+14142|Essaouira, Morocco
+5611|Qoqek, China
+2187|Riedstadt, Germany
+6320|Mauritania
+5809|Sanma Province, Vanuatu
+11623|Mulege Municipality, Mexico
+2147|Los Angeles, United States
+12610|Benenitra, Madagascar
+1216|Red Sea, Sudan
+2313|Mcarthur, Australia
+2040|Semnan, Iran
+13212|District Council of Elliston, Australia
+1093|Arequipa, Peru
+14035|Teba, Spain
+5609|Qoqek, China
+13532|Ajdabiya, Libya
+1528|Dugway, United States
+13462|Namibia
+13242|Shelburne, Australia
+5688|Basrah, Iraq
+1704|Reno, United States
+12744|Ingonish Beach, Canada
+6260|Massah, Libya
+12131|Strahan, Australia

@@ -220,3 +220,21 @@ restrict background for Stremio/Spotify, disable tuner/broadcast services (no an
   Two threads = smooth (single-thread version stepped on the poll grid and felt laggy). Works in every mode; with HDMI the
   steps still go over CEC. Gated by the Wi-Fi-lydstyrke tile.
 - Hold also: Bluetooth/Spotify start at volume 2; without HDMI the TV remote moves the POWERNODE by steps over Wi-Fi.
+- 2026-12-09 later:
+  - Photo categories: button left of prev/next, 10 categories (8 Google + Earth View bundled list in res/raw + Bing collected up to 365).
+    Fair mix (each category capped 150, dealt in turn). Per-category "changed" dates tracked in wallpapers9.json.
+  - FPS: calm fade stepped at 2 fps; screensaver photo is STILL (no pan), crossfades/fades stepped at 30 fps, drift 1 px/min on the
+    clock tick. Measured: still screensaver 0-1 frames/min (Google Backdrop ~0.1 fps).
+  - PS5 off -> back to menu: rest mode keeps HDMI "connected", so KeyService (canRetrieveWindowContent) checks Sony's TV app once a
+    second for "Intet signal"/no_signal_wallpaper view; picture seen 5 s, then no signal 5 s -> HOME + toast. Tested OK 10:59.
+    TV input state follows the PS5's CEC power report, which lags 1-2 min; menu redraws inputs live (TvInputCallback).
+  - TV already broadcasts CEC <Standby> 0F:36 on sleep; PS5 needs System > HDMI > Device Link + Link Power-Off.
+  - build.sh restores the screensaver if an update killed it (otherwise the TV went to sleep).
+
+## Wi-Fi volume over HDMI ARC + own volume bar (Dec 9)
+- Quick panel tile "Wi-Fi-lydstyrke": on = TV's CEC volume off (`hdmi_control_volume_control_enabled=0`), ARC sound stays,
+  Hjem mirrors the TV's ARC volume number to the POWERNODE over Wi-Fi (instant, every press counts). Falls back to CEC
+  volume if the POWERNODE stops answering; switches back automatically when it answers again. restore.sh sets it back to 1.
+- Sony draws no volume bar without CEC volume, so Hjem draws a copy (VolumeBar.java, accessibility overlay):
+  speaker + number + "Lydsystem" bottom left, thin track, dark mist from the bottom edge fading up and to the right (no black strip),
+  near-instant fade in, glides down on exit, hides 2.5 s after the last change.

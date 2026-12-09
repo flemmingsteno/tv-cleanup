@@ -12,3 +12,4 @@ adb -s $TV shell settings put global window_animation_scale 1.0
 adb -s $TV shell settings put global transition_animation_scale 1.0
 adb -s ${TV:-192.168.50.82:5555} shell settings put secure screensaver_components com.google.android.backdrop/.Backdrop
 adb -s ${TV:-192.168.50.82:5555} shell settings put system dim_screen 1
+adb -s $TV shell settings put global hdmi_control_volume_control_enabled 1   # Hjem Wi-Fi volume switches TV CEC volume off
