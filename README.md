@@ -17,6 +17,6 @@ cd main_hub/hjem
 ./build.sh install    # build + install on the TV over adb
 ```
 
-Default TV is `192.168.50.82:5555`, change with `TV=ip:port ./build.sh install`. `quickpanel/` works the same way.
+Set the TV with `TV=ip:port ./build.sh install`. `quickpanel/` works the same way.
 
 The `.keystore` files are not in git (backed up in `~/keystore-backup`). Updates have to be signed with the same key, so don't lose them.
