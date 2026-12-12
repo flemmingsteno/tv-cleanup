@@ -19,7 +19,7 @@ public class Router extends Activity {
         finish();
     }
 
-    static void go(Activity a) {
+    static void go(android.content.Context a) {
         Intent i;
         if (Prefs.newMode(a)) {
             i = new Intent(a, HomeActivity.class);
@@ -33,6 +33,6 @@ public class Router extends Activity {
             Prefs.setNewMode(a, true);
             a.startActivity(new Intent(a, HomeActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         }
-        a.overridePendingTransition(0, 0);
+        if (a instanceof Activity) ((Activity) a).overridePendingTransition(0, 0);
     }
 }

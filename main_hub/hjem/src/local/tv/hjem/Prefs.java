@@ -14,7 +14,9 @@ final class Prefs {
             "com.google.android.youtube.tv", "com.viaplay.android", "com.skyshowtime.skyshowtime.google",
             "com.disney.disneyplus", "com.amazon.amazonvideo.livingroom", "com.spotify.tv.android"};
 
-    static SharedPreferences sp(Context c) { return c.getSharedPreferences("hjem", Context.MODE_PRIVATE); }
+    /** Two processes read these (see Bridge): MULTI_PROCESS re-reads the file when the other one changed it. */
+    @SuppressWarnings("deprecation")
+    static SharedPreferences sp(Context c) { return c.getSharedPreferences("hjem", Context.MODE_MULTI_PROCESS); }
 
     /** "new" = our menu, "old" = the TV's original home screen. */
     static boolean newMode(Context c) { return !"old".equals(sp(c).getString("mode", "new")); }

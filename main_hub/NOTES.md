@@ -232,9 +232,186 @@ restrict background for Stremio/Spotify, disable tuner/broadcast services (no an
   - build.sh restores the screensaver if an update killed it (otherwise the TV went to sleep).
 
 ## Wi-Fi volume over HDMI ARC + own volume bar (Dec 9)
-- Quick panel tile "Wi-Fi-lydstyrke": on = TV's CEC volume off (`hdmi_control_volume_control_enabled=0`), ARC sound stays,
+- Quick panel tile "Wi-Fi lydkontrol": on = TV's CEC volume off (`hdmi_control_volume_control_enabled=0`), ARC sound stays,
   Hjem mirrors the TV's ARC volume number to the POWERNODE over Wi-Fi (instant, every press counts). Falls back to CEC
   volume if the POWERNODE stops answering; switches back automatically when it answers again. restore.sh sets it back to 1.
 - Sony draws no volume bar without CEC volume, so Hjem draws a copy (VolumeBar.java, accessibility overlay):
   speaker + number + "Lydsystem" bottom left, thin track, dark mist from the bottom edge fading up and to the right (no black strip),
   near-instant fade in, glides down on exit, hides 2.5 s after the last change.
+
+## Weather panel (Dec 9)
+- 24 h curve + glow: orange at +1° and above, icy blue (0xFF5AB8FF) at -1° and below, blended across zero;
+  the cold part of the glow is drawn stronger (blue shows less on the dark background).
+- 7-day bars: each is a timeline of its day (midnight to midnight), coloured hour by hour,
+  scaled to the week (coldest hour = blue, warmest = orange). Replaced the old low..high range bar, which read like a timeline.
+- "Regnrisiko" label moved one line up (left edge) so a 100% rain label fits under it.
+- Quick panel: Hjælpefunktioner tile removed; "Alle indstillinger" is now a small cogwheel top right in the panel header
+  that shows its label when focused. Bluetooth tile opens "Fjernbetjeninger og tilbehør": SLICE_SETTINGS + slice_uri content://com.google.android.tv.btservices.settings.sliceprovider/general (pairing screen as fallback).
+- Tested Dec 9: Wi-Fi volume quick presses, holding, phone sources (bar shows the phone's real level only), and the
+  fallback: POWERNODE unreachable -> warning + HDMI-CEC volume on (our bar hides); answering again -> back to Wi-Fi
+  volume by itself within ~1 min.
+- TV turning on (remote or PS5): if the POWERNODE is actually playing something else (state stream/play: phone over
+  Bluetooth/Spotify, radio), it keeps the speakers. Paused/stopped: the POWERNODE switches to the TV as before.
+  The TV itself grabs the POWERNODE over HDMI-CEC as it wakes (<System Audio Mode Request> 05:70, POWERNODE switches
+  ~4 s later), so Hjem hands it back: within 30 s of SCREEN_ON, a switch to the TV input while music was playing is
+  undone with /Play?url=Spotify:play or Capture:bluez:bluetooth.
+- Dropped "phone starts at volume 2" and its jump guard (Dec 9, user): a phone taking over keeps its own level,
+  so the phone's remembered volume no longer blips loud on the first press.
+- Remote media keys (play 126, pause 85, next 90 = FAST_FORWARD, prev 89 = REWIND) while the POWERNODE plays anything
+  but the TV: play/pause both toggle (/Pause?toggle=1), next /Skip, prev /Back; swallowed so the TV app doesn't act too.
+- Now playing (NowPlaying.java): cover + title + artist. Sources: POWERNODE /Status (phone/Spotify/radio, not the TV input)
+  and media sessions of Spotify/YouTube Music on the TV (NowListener = notification listener, granted by build.sh with
+  cmd notification allow_listener). Home: top right under the weather box, mirrored, same size as the screensaver; screensaver: mirrored (cover right) at the bottom of the clock group; a slot opens so clock/weather/credit glide up, then the song fades in (reverse when it stops); other apps: small
+  card top right for 6 s on song change. Quick panel "Spotify: vis/skjul" replaces the Bluetooth tile.
+  Home + screensaver: no box, a soft dark band behind it (NowPlaying.Mist): as tall as the cover, from its left edge to
+  past the text, short soft edges, strongest at the cover (alpha 0xA6) and lighter to the right. BluOS text is XML-decoded.
+- PS5 woke at 13:55 because of an install: Hjem died, Android put Sony's TV app (HDMI 1) in front and it sent the PS5 a
+  CEC Play (04:44). build.sh now removes Sony's waiting TV app task before installing when Hjem/screensaver is on screen.
+- Text outline (NowPlaying.Outlined: dark stroke under the letters + soft halo) on the song title/artist and the
+  screensaver's photo name/photographer. Song changes cross-fade; fades avoid offscreen layers (they flashed brighter).
+- Screensaver start with a song on the menu: the song glides (accelerate-decelerate, 2.6 s) from its menu spot
+  (NowPlaying.homeRight/homeTop) to its place in the clock group, then clock/weather/credit fade in.
+  Leaving: the dream is interactive; any key (not volume) ends it at once and notes where the song stood
+  (NowPlaying.dreamRight/dreamTop); the menu, already usable, glides the song up from there to its spot in 1.7 s.
+  Fades go per text/icon via NowPlaying.FadeText so text shadows fade along (no "pop").
+- Entering the screensaver (user): no black. Pauseskærm fades the panel and tiles (photo stays), sets
+  HjemDream.blackStartAt and starts Somnambulator from the panel window (no window animation); the dream opens on
+  the same photo at the same brightness. While blackStartAt is fresh, HomeActivity.onResume leaves the tiles faded
+  (the panel closing brings the menu forward for a moment). 4 s fallback brings the tiles back if no dream came. Leaving by key: rest + photo to black in 0.3 s, finish, blackLeaveAt; the menu starts
+  black and fades photo + tiles in over 0.7 s while the song glides up.
+  Testing note: `input keyevent 189/176` from adb is NOT caught by KeyService: Sony's own quick settings open.
+- WHEN THE SCREENSAVER STARTS (found Dec 9 in /system/framework/services.jar): Sony patched PowerManagerService.
+  `screen_off_timeout` is shown in dumpsys but NOT used for idle: Sony's mSonyUserActivityTimeout is read once at boot from
+  the system property `persist.sys.activity.timer` (seconds, unset = default 300 = 5 min); after each user activity a
+  message fires after that time (and com.sony.dtv.intent.action.USER_ACTIVITY_IDLE is broadcast), then "Nap time (uid 1000)"
+  starts the screensaver. adb shell cannot setprop it (system only). Setting screen_off_timeout 15000 did nothing; it is
+  back at 300000. The earlier "different timers" tests were on the emulator (plain Android, no Sony patch).
+  To test the handover quickly on the TV: use Pauseskærm, or build Hjem with its own idle start.
+- Now playing text width (user, Dec 9): on the menu the title/artist may reach left only to 28 px short of the rightmost app
+  tile (HomeActivity.rightmostTile; the grid's frame spans the screen), then "…". Only the menu shortens (user): the
+  screensaver glides down with the menu's width (NowPlaying.homeTextMax) and widens once landed (View_.widen crossfades).
+  Leaving: the menu takes over with the full title and crossfades to its short one as the song starts rising
+  (View_.fadeToMax; HomeActivity.nowGliding keeps noteNowSpot from snapping it short mid-glide).
+- Photo change race (user, Dec 9: quick prev/next left the menu black): an older crossfade's end action cleared the layer
+  that already held the newest photo. HomeActivity.photoGen: only the latest pick is shown/saved, fades on both layers are
+  cancelled before a new one, and an old fade's end action does nothing once a newer photo took over.
+- Text shadow in fades (user, Dec 9: outline "appears first, leaves last" on song + screensaver texts): Android keeps a
+  semi-transparent shadow colour's own alpha, so it ignores fades of the text and of its parents. NowPlaying.FadeText now
+  sets the paint's shadow itself each draw at base * e^3 (e = own alpha x all parents' alphas) and redraws when a parent's
+  fade changes e (OnDrawListener). Note: the "outline" stroke pass draws in the TEXT colour (mCurTextColor reflection is
+  denied on Android 10), so the visible dark edge is the shadow halo.
+- Song card over other apps (Dec 9): shows 10 s (user). Bug fixed: the card's own window raised a TYPE_WINDOW_STATE_CHANGED
+  for local.tv.hjem, KeyService.front became "Hjem" and every later card was skipped ("menu in front"). KeyService now
+  ignores events from our package unless the class is an Activity; the card also checks the real front app
+  (KeyService.frontNow via getRootInActiveWindow).
+- Music hand-back extended (user: PS5 turning on while music played took the speakers for ARC): tvx coming to the front
+  (KeyService -> AudioRoute.inputShown) counts like the TV waking: within 30 s, music that was playing is put back.
+  Not when Hjem itself put the TV on (weAskedTvAt: Genopret lyd, toTv).
+
+- "Genopret lyd" gentler (Dec 9): the TV keeps ARC established (and STREAM_MUSIC on hdmi_arc) while the POWERNODE plays
+  Spotify/Bluetooth, so restore() now only switches the POWERNODE to its HDMI ARC input over Wi-Fi when ARC is up.
+  Sony's speaker toggle (SoundFix: tv_speakers, 3 s, audio_system) is the fallback for ARC really down / POWERNODE silent.
+  Sony's IAudioOutputService has nothing finer: setSpeakers just flips MtkTvConfig g_audio__aud_speaker, which makes
+  the TV redo ARC; other calls are headphone type, TV+audio-device simultaneous sound, audio patch create/release.
+  Logs: "HjemAudio: restore: HDMI ARC without the speaker toggle" or "restore: ARC down or no answer -> speaker toggle".
+- Volume hold speed doubled (Dec 9): VolumeHold RATE0 4 steps/s, ACCEL 1 step/s² (was 2 / 0.5).
+- TV2 Play consent loop (Dec 9): a "Reject All" at 21:21 got only half saved (OneTrust OT_CMP_LAST_CONSENTED_DATE empty ->
+  server keeps saying "first launch", banner every start); TV2's AdobeConsentConfigurator restarts the app (lx.g:
+  makeRestartActivityTask + System.exit) when the consent status flips, 0.5 s after the banner -> endless loop.
+  Not caused by our disabled packages. Fixed keeping the login: adb backup (user confirms on TV), removed the 6 OneTrust/
+  consent prefs from the tar, adb restore (user confirms). Backups: scratchpad tv2bak (tv2.ab.orig = untouched).
+- "Gammel menu" is a real toggle again (user, Dec 9): LocalAdb.java = small adb client to the TV's own adbd
+  (127.0.0.1:5555, persist.adb.tcp.port=5555), key in Hjem's files (adbkey); first use shows "Tillad fejlfinding?" on the TV
+  (tick "Tillad altid"). Switcher.java: revert = everything in changed.txt back on (install-existing + pm enable),
+  settings back (as restore.sh), home -> tvlauncher, KeyService + Hjem screensaver off; "Ny menu" app (in the old home)
+  = apply all again. Keep Switcher.PKGS in step with changed.txt. Projectivy (uninstalled) is not brought back.
+
+## Parents' reports after a few days (2026-12-12), fixes built but NOT installed (user not on the TV's Wi-Fi)
+Install next time on the Wi-Fi: `cd hjem && ./build.sh install`. Then check the items below.
+1. Volume jumps to 50 or 100, mostly overnight/morning. Likely cause: toTv() (SCREEN_ON) and "Genopret lyd" PUSHED the
+   TV's number to the POWERNODE. That number can be 50 (our re-centring while the speakers played Spotify/Bluetooth) or
+   another output's level (ARC not up yet after standby -> speaker/default index). Now: the speakers keep their level
+   and the TV's number follows (syncTvToAmp). Also a guard: a TV number change > JUMP (6) in one broadcast is not a
+   press -> not sent, logged "TV volume jumped a -> b". Check: `adb logcat -d | grep -E "HjemAudio.*(jumped|TV on)"`.
+   If jumps still happen with no such line, the POWERNODE itself changes level (BluOS app/phone/CEC): look at its log.
+2. SmartTube slows the whole TV after 15-20 min. Suspect on our side: NowListener followed EVERY media session; SmartTube
+   updates its session constantly and each update made Hjem fetch its metadata incl. the thumbnail bitmap over binder.
+   Now only music apps (NowPlaying.TV_MUSIC) are followed. Unknown if that was it: MemLog writes a line every 2 min
+   while the screen is on (logcat tag HjemMem + /sdcard/Android/data/local.tv.hjem/files/memlog.txt): front app,
+   MemAvailable, free, cached, swap used, Hjem's PSS. Pull after the parents watched SmartTube a while:
+   `adb shell cat /sdcard/Android/data/local.tv.hjem/files/memlog.txt`. If availMB sinks during SmartTube and hjemMB
+   stays flat, it's SmartTube (try its buffer/quality settings, e.g. lower video buffer, 1080p cap, no 60 fps).
+   Correction: SmartTube's session has no bitmap (only ALBUM_ART_URI, PlaybackFragment.createMediaSession), so the
+   thumbnail theory is unlikely. User: SmartTube never did this before Hjem, nor on his own TV; it needed a power cut.
+   Structural difference: Hjem's process is never killed or trimmed (accessibility service bound = foreground-level
+   while awake), unlike the stock launcher, and the TV was already tight (2.3 GB, ~500-700 MB free). So Hjem now
+   releases its photos 10 s after another app takes over (HomeActivity.dropPhotos; reloads bg.jpg in onStart before
+   the first frame; log "HjemMem: another app in front: photos released"). Check the return-home look for a flash.
+   SmartTube has known leaks (GitHub issues #2806: 4K/60 fps playback leaks MB per second; "high" buffer; #3889, #5619)
+   -> on the parents' 4K TV set SmartTube: video buffer low/medium, max quality 1080p (or 1440p), maybe no 60 fps.
+   Bigger fix if still needed: run KeyService (+ AudioRoute/VolumeBar/card) in its own small process
+   (android:process=":keys") so the home UI process can be trimmed like a normal launcher; needs NowPlaying/front
+   state shared across processes, so only with the TV at hand.
+3. TV button -> HDMI 1 while SmartTube played: its sound kept going until the video ended (Android TV doesn't pause apps
+   for an input). Now KeyService, when com.sony.dtv.tvx comes to the front, pauses every PLAYING non-music media
+   session (NowListener.pauseVideo: pause + stop). Via Home first it already stopped. Log: "HjemNow: input in front: stopped <pkg>". Spotify on the TV is left playing.
+
+## Big update 2026-12-12 (built + emulator-tested, NOT yet on the TV; install with `cd hjem && ./build.sh install`)
+- TWO PROCESSES (user: whole TV slowed down after 15-20 min, SmartTube is NOT to blame, 2+ years fine before Hjem):
+  KeyService + NowListener run in ":keys" (manifest android:process). The accessibility binding pinned the WHOLE app
+  (photos, menu) at foreground level; now only :keys is (emulator: keys ~33 MB, BFGS adj 100) and the menu/panel/
+  screensaver process is a normal HOME process (adj 600) Android trims/clears like the stock launcher.
+  Cross-process: Bridge.java (private broadcast with signature permission local.tv.hjem.INTERNAL main->keys:
+  inputChosen, weAskedTv, wifiVolume, nowShown; file files/lastOther keys->main), Prefs MODE_MULTI_PROCESS (+commit
+  for shared keys), NowPlaying runs its own POWERNODE + session watchers in the menu process only while the menu or
+  screensaver shows the song (SessionWatch.java; stopped 5 s after). Panel stays in the menu process (user OK).
+- PHOTOS (PhotoBuffer.java): max 5 on disk, all 1920x1080 JPEG q95: menuPrev, bg.jpg (on screen), menuNext,
+  dreamCur, dreamNext, fetched ahead; .json meta per slot. Google photos requested at =w1920-h1080 (server resize,
+  sharper). The TV draws apps at 1920x1080 (lcd_density 320), so 4K photos gain nothing. Offline: the screensaver
+  rotates through the stored ones (emulator: "screensaver shows bg (offline rotation)"). Menu drops its photos 10 s
+  after another app takes over and reloads bg.jpg in onStart.
+- VOLUME (the scary 50/100): never pushes the TV's number to the speakers (TV follows the speakers); jumps > 6 in one
+  broadcast ignored; screen off -> volume changes ignored; when playing the TV, a press moves the speakers only by the
+  steps pressed, from the speakers' real level (log "TV number X far from speakers Y: steps only").
+- HDMI input in front (window change, or the TV / input keys at the press: parents reach the PS5 with the TV button,
+  Sony's TV app opens the last input HDMI 1) -> stopTvApps(): pause+stop EVERY playing local session (music too, user's rule); remote sessions
+  (PLAYBACK_TYPE_REMOTE, e.g. Spotify app steering Spotify Connect on the POWERNODE) left alone.
+- Hand-back (Bluetooth/Spotify on the POWERNODE keeps the speakers when an input grabs them): window 120 s after a
+  wake/input OR any time com.sony.dtv.tvx is in front; blocked only by tvChosen (Hjem asked for the TV: Genopret lyd,
+  TV-on with music paused); max 5 hand-backs / 5 min. (User: PS5 turned on while Bluetooth played -> ARC won; likely
+  a second CEC grab after the old 30 s window, or HDMI 1 already in front so no input event.)
+- POWERNODE watcher sleeps while the screen is off; on SCREEN_ON it reads the current status first, then continues.
+- MemLog: every 2 min while screen on, keysMB + menuMB (-1 = menu process cleared) + system memory.
+- Test on the TV after install: logcat -s HjemAudio HjemNow HjemPhoto HjemMem HjemBridge; PS5 on while phone
+  Bluetooth plays; TV button from SmartTube/Spotify; volume after a night; return-home look (no flash).
+- INSTALLED 2026-12-12 15:30 (user on the Wi-Fi). Both processes up: local.tv.hjem (menu, TOP/HOME) + :keys (BFGS).
+  Before the update: old single Hjem process RSS 191 MB, alive 8.5 h, pinned (our fault: fixed by the split).
+  Dropbox before update: 5 standby reboots overnight (known kernel-panic pattern, SystemUI InfoBoard crash first);
+  SmartTube 32.68 (installed via sideload, last update 2026-10-27, unchanged) ANR x4 (Dec 11 20:13, 20:39, Dec 12
+  09:06, 09:30) + 2 crashes (FinalizerWatchdog timeouts). ANR CPU: SmartTube main thread ~100% of a core in its own
+  VideoGroupObjectAdapter.notifyOtherAdapters (static WeakHashSet of ALL adapters, walked on every row add, grows with
+  process life) + GC waits; Hjem 0%, kswapd 2-4% (low memory pressure at that moment). SmartTube process had been alive
+  5 h. Theory: after our debloat + Hjem, SmartTube lives far longer in the background (stock setup killed it often), so
+  its registry grows -> slow. Option (not built): kill SmartTube's background process after a while in the background
+  / at screen off (KILL_BACKGROUND_PROCESSES, normal permission). Compare with MemLog after a SmartTube evening.
+  Sony com.sony.dtv.connecteddevicesettings crashes (NPE ConfiguredDevice.equals) = Sony bug, harmless.
+- "Gammel menu" toggle TESTED on the TV 2026-12-12: approval given (Hjem's adb key now in adb_keys). Revert took ~1 min
+  (first try failed: 30 s read timeout with no output -> now "echo on/off <pkg>" per package + 120 s per read).
+  Result matched the baseline exactly (6 originally disabled pkgs left, Backdrop screensaver, animations 1.0,
+  accessibility off). Bug found: :keys AudioRoute re-disabled HDMI-CEC volume during the revert -> fixed (revert turns
+  the accessibility service off FIRST, KeyService.onUnbind -> AudioRoute.halt(), halted = no settings changes;
+  start() resumes). "Ny menu" back: 35 disabled, home Hjem, KeyService, Wi-Fi volume, HjemDream - all correct.
+  TODO: visible progress while it runs (~1 min of nothing on screen now).
+- Diary.java (2026-12-12): lasting event log in :keys -> /sdcard/Android/data/local.tv.hjem/files/diary.txt (2x300 KB):
+  all HjemAudio info lines, front changes, stopped apps, signal watch. logcat main is only 1 MB (~3 min on this TV!).
+  Read: `adb shell cat /sdcard/Android/data/local.tv.hjem/files/diary.txt` (+ memlog.txt next to it).
+- TV-button test PASSED (diary 15:44:15 "input in front: stopped org.smarttube.stable", 1 s before tvx in front).
+  PS5 + phone music test: POWERNODE kept playing (Spotify Connect, vol 6); the moment itself was outside the log window.
+- "Gammel menu" now shows a lasting message while switching ("… det tager omkring et minut"), ignores repeat presses;
+  "Ny menu" repeats a toast every 3.5 s until done.
+- SmartTube 4K test 2026-12-12 15:46-16:15 (user at the TV; 1080p video, then 4K VP9 17.9 Mbps from 15:47):
+  MemAvailable flat 720-736 MB, SmartTube RSS flat ~340 MB, after the 15:56 install the menu process is NOT loaded
+  while SmartTube is in front and :keys ~75 MB RSS (old single process: 191 MB pinned). One stutter at 16:05 with
+  743 MB free, 310% CPU idle, 23 Mbps arriving (5 GHz, -58 dBm): decoder/stream moment, not the old lock-up.
+  The parents' pattern (buffering more and more, then stuck, app couldn't be closed) = memory starvation; user: solved.
+  Hold-to-repeat safeguard installed 15:56 (per-device resting KeyDowns, max 4 s / 25 steps).

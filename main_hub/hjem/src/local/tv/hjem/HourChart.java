@@ -5,6 +5,8 @@ import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.view.View;
@@ -57,12 +59,31 @@ final class HourChart extends View {
         area.lineTo(xs[n - 1], bottom + 10);
         area.lineTo(xs[0], bottom + 10);
         area.close();
+        // colour along the curve: warm orange at +1° and above, cold blue at -1° and below, blended in between
+        int[] cols = new int[n];
+        float[] pos = new float[n];
+        for (int k = 0; k < n; k++) { cols[k] = tempColor(temp.getDouble(start + k)); pos[k] = xs[k] / W; }
+        Shader along = new LinearGradient(0, 0, W, 0, cols, pos, Shader.TileMode.CLAMP);
+        // blue shows much less on the dark background than orange: the cold part of the glow gets more strength
+        int[] glow = new int[n];
+        for (int k = 0; k < n; k++) {
+            float f = (float) Math.max(0, Math.min(1, (1 - temp.getDouble(start + k)) / 2));
+            glow[k] = (Math.round(0x73 + (0xD0 - 0x73) * f) << 24) | (cols[k] & 0xFFFFFF);
+        }
+        // the glow: same colours, fading out downwards
+        int layer = c.saveLayer(0, 0, W, getHeight(), null);
         p.setStyle(Paint.Style.FILL);
-        p.setShader(new LinearGradient(0, top, 0, bottom + 10, 0x73FFB74D, 0x00FFB74D, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, 0, W, 0, glow, pos, Shader.TileMode.CLAMP));
         c.drawPath(area, p);
-        p.setShader(null);
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5); p.setStrokeCap(Paint.Cap.ROUND); p.setColor(0xFFFFB74D);
+        p.setShader(new LinearGradient(0, top, 0, bottom + 10, 0xFF000000, 0x00000000, Shader.TileMode.CLAMP));
+        p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        c.drawRect(0, 0, W, getHeight(), p);
+        p.setXfermode(null);
+        c.restoreToCount(layer);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5); p.setStrokeCap(Paint.Cap.ROUND);
+        p.setShader(along);
         c.drawPath(curve, p);
+        p.setShader(null);
         p.setStyle(Paint.Style.FILL);
         p.setTextAlign(Paint.Align.CENTER);
         for (int k = 0; k < n; k++) {
@@ -89,6 +110,18 @@ final class HourChart extends View {
             }
         }
         p.setTextAlign(Paint.Align.LEFT); p.setTextSize(20); p.setColor(0x80FFFFFF);
-        c.drawText("Regnrisiko", 0, barTop - 8, p);
+        // back at the left edge, one line higher, so a full-height bar's "100%" (baseline barTop - 8) fits below it
+        c.drawText("Regnrisiko", 0, barTop - 32, p);
+    }
+
+    static final int WARM = 0xFFFFB74D, COLD = 0xFF5AB8FF; // orange / icy blue
+
+    /** Orange above +1°, blue below -1°, a smooth blend across the zero line. */
+    static int tempColor(double t) {
+        float f = (float) Math.max(0, Math.min(1, (1 - t) / 2)); // +1° -> 0, -1° -> 1
+        int r = Math.round(((WARM >> 16) & 255) * (1 - f) + ((COLD >> 16) & 255) * f);
+        int g = Math.round(((WARM >> 8) & 255) * (1 - f) + ((COLD >> 8) & 255) * f);
+        int b = Math.round((WARM & 255) * (1 - f) + (COLD & 255) * f);
+        return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 }

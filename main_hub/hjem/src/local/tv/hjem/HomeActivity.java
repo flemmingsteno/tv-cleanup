@@ -29,6 +29,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.widget.Toast;
 import android.widget.FrameLayout;
 import android.widget.GridLayout;
 import android.widget.ImageView;
@@ -63,6 +64,10 @@ public class HomeActivity extends Activity {
     static final long PHOTO_EVERY = 5 * 60 * 60_000L, // menu photo stays 5 hours (user), also across restarts
             IDLE_CALM = 30_000L, CALM_FADE = 5 * 60_000L; // OLED: start resting after 30 s, fade over 5 min (user)
     /** Shade over the photo (menu, and the screensaver uses the same so the handover has no jump). Calm mode no longer dims (user). */
+    static final long ICON_FADE_OUT = 250, ICON_FADE_IN = 250, BLACK_IN_MS = 700;
+    /** The menu (not the panel copy), for the panel's Pauseskærm; stopped = not visible behind the panel. */
+    static java.lang.ref.WeakReference<HomeActivity> homeRef;
+    boolean stopped = true;
     static final float CALM_SHADE = .10f; // user: 10% (tried 45, 35, 0)
     static final String SMARTTUBE = "org.smarttube.stable";
 
@@ -92,6 +97,92 @@ public class HomeActivity extends Activity {
     int moveSlot = -1, pickSlot = -1;
     long lastKey = SystemClock.uptimeMillis();
     boolean calm;
+    NowPlaying.View_ now;
+    boolean nowShown;
+    final NowPlaying.Listener nowL = s -> {
+        if (now == null) return;
+        if (s != null) now.bind(s);
+        boolean show = s != null;
+        if (show == nowShown) return;
+        nowShown = show;
+        now.animate().cancel();
+        now.animate().alpha(show ? 1f : 0f).setDuration(show ? 700 : 350).start();
+        noteNowSpot();
+    };
+
+    /** Just back from the screensaver by a key: the song glides from where it stood there up to here (1.7 s, the
+     *  menu is usable meanwhile). */
+    boolean nowGliding;
+
+    void glideFromScreensaver() {
+        if (now == null || !nowShown || NowPlaying.dreamRight < 0
+                || SystemClock.uptimeMillis() - NowPlaying.dreamAt > 3000) return;
+        int fromRight = NowPlaying.dreamRight, fromTop = NowPlaying.dreamTop;
+        NowPlaying.dreamRight = -1;
+        // takes over with the full title, as the screensaver showed it; crossfades to the menu's short one as it rises
+        nowGliding = true;
+        now.setTextMax(now.fullMax);
+        // placed before the first frame is drawn: a post() ran after it, so the song blinked at the menu spot (user)
+        now.animate().cancel();
+        now.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() {
+                if (now.cover.getWidth() == 0) return true; // not laid out yet: wait for the next pass
+                now.getViewTreeObserver().removeOnPreDrawListener(this);
+                int[] xy = new int[2];
+                now.cover.getLocationOnScreen(xy);
+                xy[0] -= Math.round(now.getTranslationX());
+                xy[1] -= Math.round(now.getTranslationY()); // where it rests
+                now.setAlpha(1f);
+                now.setTranslationX(fromRight - (xy[0] + now.cover.getWidth()));
+                now.setTranslationY(fromTop - xy[1]);
+                now.animate().translationX(0).translationY(0).setDuration(1700)
+                        .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
+                        .withEndAction(() -> nowGliding = false).start();
+                if (NowPlaying.homeTextMax > 0) now.fadeToMax(NowPlaying.homeTextMax); // done about halfway up
+                return true;
+            }
+        });
+    }
+
+    void placeNow() {
+        if (now == null) return;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) now.getLayoutParams();
+        int top = right.getBottom() + px(18) - now.mistPad;
+        if (lp.topMargin != top) { lp.topMargin = top; now.setLayoutParams(lp); }
+    }
+
+    /** Remember where the cover is on screen while a song shows (the screensaver's glide starts there). */
+    /** Right edge on screen of the rightmost app tile (the grid's own frame spans the whole screen). */
+    int rightmostTile(View v) {
+        if (v.getVisibility() != View.VISIBLE || v.getWidth() <= 0) return 0;
+        if (v.getWidth() < px(600) || !(v instanceof ViewGroup)) {
+            int[] p = new int[2];
+            v.getLocationOnScreen(p);
+            return p[0] + v.getWidth();
+        }
+        int r = 0;
+        ViewGroup g = (ViewGroup) v;
+        for (int i = 0; i < g.getChildCount(); i++) r = Math.max(r, rightmostTile(g.getChildAt(i)));
+        return r;
+    }
+
+    void noteNowSpot() {
+        if (now == null || !nowShown) { NowPlaying.homeRight = -1; return; }
+        int[] xy = new int[2];
+        now.cover.getLocationOnScreen(xy);
+        xy[0] -= Math.round(now.getTranslationX()); // its resting spot, also mid-glide
+        xy[1] -= Math.round(now.getTranslationY());
+        NowPlaying.homeRight = xy[0] + now.cover.getWidth();
+        NowPlaying.homeTop = xy[1];
+        NowPlaying.lastHomeRight = NowPlaying.homeRight;
+        NowPlaying.lastHomeTop = NowPlaying.homeTop;
+        NowPlaying.homeGone = 0;
+        // text may reach left up to just short of the app tiles, then "…" (the cover's spot doesn't depend on it)
+        int tilesRight = rightmostTile(grid);
+        if (tilesRight <= 0 || xy[0] <= 0) return;
+        int max = xy[0] - px(16) - (tilesRight + px(28));
+        if (max > px(120)) { NowPlaying.homeTextMax = max; if (!nowGliding) now.setTextMax(max); }
+    }
 
     // ------------------------------------------------------------------ lifecycle
     /** PanelActivity: only the settings panel, see-through, on top of whatever is playing. */
@@ -101,6 +192,7 @@ public class HomeActivity extends Activity {
         super.onCreate(b);
         k = getResources().getDisplayMetrics().widthPixels / 1920f;
         buildUi();
+        if (!panelOnly()) homeRef = new java.lang.ref.WeakReference<>(this);
         if (panelOnly()) {
             for (int i = 0; i < root.getChildCount(); i++) {
                 View x = root.getChildAt(i);
@@ -114,9 +206,7 @@ public class HomeActivity extends Activity {
         try {
             java.io.File last = new java.io.File(getFilesDir(), "bg.jpg");
             if (last.exists()) {
-                BitmapFactory.Options o = new BitmapFactory.Options();
-                o.inPreferredConfig = Bitmap.Config.ARGB_8888;
-                bgA.setImageBitmap(BitmapFactory.decodeFile(last.getPath(), o));
+                bgA.setImageBitmap(PhotoBuffer.decode(null, last.getPath()));
                 bgA.setAlpha(1f);
                 bgAOnTop = true;
                 credit.setText(creditText(Prefs.sp(this).getString("bgCredit", "")));
@@ -131,21 +221,41 @@ public class HomeActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (panelOnly()) return;
+        if (panelOnly()) { launched = false; return; }
+        NowPlaying.add(this, nowL);
+        glideFromScreensaver();
+        // Home pressed inside a settings screen opened from the panel over an app: that panel must not linger
+        HomeActivity w = waitingPanel == null ? null : waitingPanel.get();
+        if (w != null && w != this) w.finish();
+        waitingPanel = null;
         try { ((TvInputManager) getSystemService(Context.TV_INPUT_SERVICE)).registerCallback(inputWatch, ui); }
         catch (Exception ignored) { }
         // Back from the screensaver/an app: full menu, and the 30 s calm countdown starts now (the key that woke
         // the screensaver never reaches us)
         endCalm(false);
+        // Pauseskærm faded the tiles and the screensaver is on its way: the panel closing brings us to the front for
+        // a moment first; leave the tiles faded, or they came back just before the screensaver (user)
+        boolean dreamComing = SystemClock.uptimeMillis() - HjemDream.blackStartAt < 3000;
+        // back from the screensaver (or anything that left them faded): a very short fade in, no pop (user)
+        if (!dreamComing)
+            for (View v : calmViews()) if (v.getAlpha() < 1) v.animate().alpha(1).setStartDelay(0).setDuration(ICON_FADE_IN).start();
+        // left the screensaver through black: the photo fades back in from black, the tiles with it (user)
+        if (!panelOnly() && SystemClock.uptimeMillis() - HjemDream.blackLeaveAt < 3000) {
+            HjemDream.blackLeaveAt = 0;
+            shade.animate().cancel();
+            shade.setAlpha(1);
+            shade.animate().alpha(CALM_SHADE).setStartDelay(0).setDuration(BLACK_IN_MS).start();
+            for (View v : calmViews()) {
+                v.animate().cancel();
+                v.setAlpha(0);
+                v.animate().alpha(1).setStartDelay(0).setDuration(BLACK_IN_MS).start();
+            }
+        } else if (!panelOnly() && !dreamComing && shade.getAlpha() > CALM_SHADE + .01f) { // e.g. black left by a start that failed
+            shade.animate().alpha(CALM_SHADE).setStartDelay(0).setDuration(ICON_FADE_IN).start();
+        }
         lastKey = SystemClock.uptimeMillis();
-        // Old home switched off from the laptop (pm disable-user): no "Gammel menu" button then
-        boolean oldHome;
-        try {
-            int st = getPackageManager().getApplicationEnabledSetting(Router.OLD_HOME.getPackageName());
-            oldHome = st == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT || st == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
-        } catch (Exception e) { oldHome = false; }
-        util.getChildAt(2).setVisibility(oldHome ? View.VISIBLE : View.GONE);
-        if (!oldHome) Prefs.setNewMode(this, true);
+        // "Gammel menu" is always there: it switches the old home back on itself (Switcher via LocalAdb)
+        util.getChildAt(2).setVisibility(View.VISIBLE);
         if (!Prefs.newMode(this)) { Router.go(this); finish(); return; }
         renderGrid();
         renderInputs();
@@ -175,11 +285,40 @@ public class HomeActivity extends Activity {
      *  that looked like home -> black -> home. So then we stay black until it's done and fade in once. */
     static final long HDMI_SETTLE = 900;
 
+    // ---- memory: Hjem is never cleared from memory (its remote/volume service keeps the process important), so while
+    // another app is in front it lets go of its photos (the full-size picture + the GPU copy). Back home: the last photo
+    // is read again from bg.jpg before the first frame (user: TV slowed down badly after 15-20 min of SmartTube; the TV
+    // has 2.3 GB and was tight before Hjem)
+    static final long DROP_PHOTOS_AFTER = 10_000;
+    final Handler trim = new Handler(android.os.Looper.getMainLooper());
+    boolean photosDropped;
+    final Runnable dropPhotos = () -> {
+        if (!stopped || panelOnly()) return;
+        bgA.animate().cancel(); bgB.animate().cancel();
+        bgA.setImageDrawable(null); bgB.setImageDrawable(null);
+        photosDropped = true;
+        this.photoGen++; // a download still on its way must not put a photo back while we're away
+        android.util.Log.i("HjemMem", "another app in front: photos released");
+    };
+
+    void reloadPhoto() {
+        try {
+            java.io.File last = new java.io.File(getFilesDir(), "bg.jpg");
+            if (!last.exists()) return;
+            bgA.setImageBitmap(PhotoBuffer.decode(null, last.getPath()));
+            bgA.setAlpha(1f);
+            bgB.setAlpha(0f);
+            bgAOnTop = true;
+        } catch (Exception e) { android.util.Log.w("HjemMem", "reload: " + e); }
+    }
+
     @Override protected void onStart() {
         super.onStart();
+        stopped = false;
+        trim.removeCallbacks(dropPhotos);
+        if (photosDropped && !panelOnly()) { photosDropped = false; reloadPhoto(); }
         if (panelOnly()) return;
-        if ("com.sony.dtv.tvx".equals(KeyService.lastOther)) {
-            KeyService.lastOther = "";
+        if ("com.sony.dtv.tvx".equals(Bridge.takeLastOther(this))) {
             root.animate().cancel();
             root.setAlpha(0);
             root.animate().alpha(1).setStartDelay(HDMI_SETTLE).setDuration(250).start();
@@ -191,11 +330,17 @@ public class HomeActivity extends Activity {
 
     @Override protected void onStop() {
         super.onStop();
-        if (panelOnly() && !fixing) finish(); // an app/settings screen opened from the panel: don't come back to it
+        stopped = true;
+        if (!panelOnly()) trim.postDelayed(dropPhotos, DROP_PHOTOS_AFTER);
+        if (!panelOnly() || fixing) return;
+        if (launched) waitingPanel = new java.lang.ref.WeakReference<>(this); // Back from that screen returns here
+        else finish(); // anything else took over (an app, the TV): don't come back to the panel
     }
 
     @Override protected void onPause() {
         super.onPause();
+        NowPlaying.remove(nowL);
+        if (NowPlaying.homeGone == 0) NowPlaying.homeGone = SystemClock.uptimeMillis(); // a screensaver may glide it on
         try { ((TvInputManager) getSystemService(Context.TV_INPUT_SERVICE)).unregisterCallback(inputWatch); }
         catch (Exception ignored) { }
         ui.removeCallbacksAndMessages(null);
@@ -341,11 +486,16 @@ public class HomeActivity extends Activity {
     final Runnable hideToast = () -> toast.animate().alpha(0).setDuration(300)
             .withEndAction(() -> toast.setVisibility(View.GONE)).start();
 
+    /** A settings screen opened from the panel: the panel waits behind it, so Back returns to it. */
+    boolean launched;
+    static java.lang.ref.WeakReference<HomeActivity> waitingPanel;
+
     void launch(Intent... intents) {
         for (Intent i : intents) {
             if (i == null) continue;
             try {
                 startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                launched = true;
                 return;
             } catch (Exception ignored) { }
         }
@@ -578,6 +728,18 @@ public class HomeActivity extends Activity {
         credit.setMaxWidth(px(700));
         credit.setGravity(Gravity.END);
         home.addView(credit, corner(Gravity.BOTTOM | Gravity.END, 52, 104));
+
+        // what music plays (POWERNODE or Spotify on the TV), centred at the bottom (user)
+        // what music plays: top right, under the weather (user), mirrored like the screensaver (cover right).
+        // Same size as on the screensaver, which glides it down from here when it starts.
+        now = new NowPlaying.View_(this, k, 84, false, true);
+        now.setAlpha(0);
+        FrameLayout.LayoutParams nlp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+        nlp.rightMargin = px(52 + 20) - now.mistPad; // the column's right edge (box margin + its padding)
+        home.addView(now, nlp);
+        // follows the weather box's bottom (it grows when selected)
+        right.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> placeNow());
+        now.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> noteNowSpot());
 
         // previous / next background photo, bottom left (same style as the round buttons on the right)
         photoBtns = new LinearLayout(this);
@@ -958,7 +1120,7 @@ public class HomeActivity extends Activity {
         s.setPadding(0, px(6), 0, 0);
         t.addView(n);
         if (!sub.isEmpty()) t.addView(s);
-        t.setOnClickListener(v -> { KeyService.inputChosenAt = SystemClock.uptimeMillis(); launch(intents); });
+        t.setOnClickListener(v -> { Bridge.send(this, Bridge.INPUT_CHOSEN); launch(intents); });
         t.setOnFocusChangeListener((v, has) -> {
             v.setBackground(round(has ? FOCUS_BG : bgc, 12 * k));
             n.setTextColor(has ? TEXT_FOCUSED : Color.WHITE);
@@ -1091,8 +1253,7 @@ public class HomeActivity extends Activity {
     /** Back one photo in the (shuffled) list. */
     void prevPhoto() {
         if (photos.isEmpty()) return;
-        photoIdx = (photoIdx - 2 + 2 * photos.size()) % photos.size(); // nextPhoto adds one again
-        nextPhoto();
+        stepPhoto(-1);
         restartPhotoTimer();
     }
 
@@ -1108,47 +1269,59 @@ public class HomeActivity extends Activity {
         for (int i = 0; i < photos.size(); i++) if (photos.get(i).url.equals(url)) { photoIdx = i; return; }
     }
 
-    void nextPhoto() {
+    /** Latest photo asked for: with quick presses only that one is shown (older downloads finishing later are
+     *  dropped), and an older crossfade can no longer clear the newest photo (rapid presses left it black, user). */
+    int photoGen;
+
+    void nextPhoto() { stepPhoto(1); }
+
+    /** One photo forward or back. Uses the photo fetched ahead (PhotoBuffer: menuNext / menuPrev) when it is the
+     *  right one, so the change is a quick read from the TV, then fetches the following one in the background. */
+    void stepPhoto(int dir) {
         if (photos.isEmpty()) return;
-        photoIdx = (photoIdx + 1) % photos.size();
+        int n = photos.size();
+        photoIdx = ((photoIdx + dir) % n + n) % n;
         Wallpapers.Photo p = photos.get(photoIdx);
+        Wallpapers.Photo after = photos.get(((photoIdx + dir) % n + n) % n);
+        int gen = ++photoGen;
+        String ahead = dir > 0 ? PhotoBuffer.MENU_NEXT : PhotoBuffer.MENU_PREV,
+               behind = dir > 0 ? PhotoBuffer.MENU_PREV : PhotoBuffer.MENU_NEXT;
         bg.execute(() -> {
-            Bitmap bmp = null;
-            try {
-                byte[] data = Net.get(p.url);
-                BitmapFactory.Options o = new BitmapFactory.Options();
-                o.inPreferredConfig = Bitmap.Config.ARGB_8888; // full colour: 565 showed banding in skies (parents noticed "lower quality")
-                bmp = BitmapFactory.decodeByteArray(data, 0, data.length, o);
-                if (bmp != null) {
-                    try (java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(getFilesDir(), "bg.jpg"))) {
-                        out.write(data);
-                    }
-                    Prefs.sp(this).edit().putString("bgCredit", p.credit).putLong("bgTime", System.currentTimeMillis())
-                            .putString("bgUrl", p.url).apply();
-                }
-            } catch (Exception ignored) { }
-            Bitmap shown = bmp;
+            boolean ok = PhotoBuffer.has(this, ahead, p.url) || PhotoBuffer.fetch(this, p, ahead);
+            if (ok && gen == photoGen) { // (a newer press handles its own)
+                PhotoBuffer.move(this, "bg", behind); // the photo on screen becomes the one to go back to
+                PhotoBuffer.move(this, ahead, "bg");
+            }
+            Bitmap shown = ok && gen == photoGen ? PhotoBuffer.load(this, "bg") : null;
             ui.post(() -> {
-                if (shown == null) { // dead link: drop it and try the next one shortly
-                    photos.remove(p);
-                    photoIdx--;
-                    if (!photos.isEmpty()) ui.postDelayed(this::nextPhoto, 2000);
+                if (gen != photoGen) return; // a newer photo was picked meanwhile
+                if (shown == null) {
+                    if (!Net.online(this)) return; // offline: keep the photo on screen
+                    photos.remove(p); // dead link: drop it and try the next one shortly
+                    photoIdx -= dir;
+                    if (!photos.isEmpty()) ui.postDelayed(() -> stepPhoto(dir), 2000);
                     return;
                 }
                 ImageView in = bgAOnTop ? bgB : bgA, out = bgAOnTop ? bgA : bgB;
-                in.setImageBitmap(shown);
+                in.animate().cancel();
+                out.animate().cancel(); // an unfinished fade must not end later and clear this photo
+                if (out.getDrawable() != null) out.setAlpha(1f); // the photo it faded towards stays as the base
                 in.bringToFront();
                 shade.bringToFront();
                 home.bringToFront();
                 overlay.bringToFront();
                 toast.bringToFront();
                 in.setAlpha(0f);
+                in.setImageBitmap(shown);
                 in.animate().alpha(1).setDuration(1500).withEndAction(() -> {
+                    if (gen != photoGen) return; // a newer photo took over: leave the layers to it
                     out.setImageDrawable(null);
                     out.setAlpha(0f);
                 }).start();
                 bgAOnTop = !bgAOnTop;
                 credit.setText(creditText(p.credit));
+                // the next one in this direction, ready before it's asked for
+                bg.execute(() -> { if (gen == photoGen && !PhotoBuffer.has(this, ahead, after.url)) PhotoBuffer.fetch(this, after, ahead); });
             });
         });
     }
@@ -1246,6 +1419,12 @@ public class HomeActivity extends Activity {
         } catch (Exception e) { return isoDate; }
     }
 
+    /** A temperature's colour relative to this week: the coldest hour gets the scale's blue, the warmest its orange. */
+    static int weekColor(double t, double wMin, double wMax) {
+        double f = (t - wMin) / Math.max(1, wMax - wMin);
+        return Weather.tempColor(-10 + Math.max(0, Math.min(1, f)) * 35);
+    }
+
     void openWeather() {
         if (weather == null) { showToast("Vejret kunne ikke hentes lige nu", 2500); return; }
         if (Weather.due(this)) refreshWeather(); // show what we have now, refresh quietly
@@ -1294,14 +1473,23 @@ public class HomeActivity extends Activity {
                 v.addView(card, at(1010 + (i % 3) * 280, 136 + (i / 3) * 124, 260, 114));
             }
 
-            // 7 days, as columns with temperature range bars
+            // 7 days, as columns with a temperature timeline per day
             v.addView(text("7 dage", 26, 0xAAFFFFFF, true), at(96, 380, -1, -1));
             JSONArray time = dl.getJSONArray("time"), mx = dl.getJSONArray("temperature_2m_max"),
                     mn = dl.getJSONArray("temperature_2m_min"), pp = dl.getJSONArray("precipitation_probability_max"),
                     dc = dl.getJSONArray("weather_code");
+            // the week's coldest and warmest hour: the colours stretch between them (blue .. orange)
             double wMin = 99, wMax = -99;
-            for (int i = 0; i < time.length(); i++) { wMin = Math.min(wMin, mn.getDouble(i)); wMax = Math.max(wMax, mx.getDouble(i)); }
-            double span = Math.max(1, wMax - wMin);
+            {
+                JSONArray hd = h.getJSONArray("time"), hv = h.getJSONArray("temperature_2m");
+                String first = time.getString(0), last = time.getString(Math.min(7, time.length()) - 1);
+                for (int j = 0; j < hd.length(); j++) {
+                    String dd = hd.getString(j).substring(0, 10);
+                    if (dd.compareTo(first) < 0 || dd.compareTo(last) > 0) continue;
+                    wMin = Math.min(wMin, hv.getDouble(j)); wMax = Math.max(wMax, hv.getDouble(j));
+                }
+                if (wMin > wMax) for (int i = 0; i < time.length(); i++) { wMin = Math.min(wMin, mn.getDouble(i)); wMax = Math.max(wMax, mx.getDouble(i)); }
+            }
             for (int i = 0; i < Math.min(7, time.length()); i++) {
                 float x = 96 + i * 250;
                 FrameLayout col = new FrameLayout(this);
@@ -1331,21 +1519,19 @@ public class HomeActivity extends Activity {
                 l2.rightMargin = px(18); l2.bottomMargin = px(16);
                 col.addView(los, l1);
                 col.addView(his, l2);
-                // range bar across the week's coldest..warmest
-                View track = new View(this);
-                track.setBackground(round(0x22FFFFFF, 4 * k));
-                FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(px(190), px(8), Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
-                tlp.bottomMargin = px(56);
-                col.addView(track, tlp);
+                // timeline of the day, midnight to midnight: each spot coloured by that hour's temperature
+                String date = time.getString(i);
+                JSONArray ht = h.getJSONArray("time"), htemp = h.getJSONArray("temperature_2m");
+                java.util.ArrayList<Integer> hc = new java.util.ArrayList<>();
+                for (int j = 0; j < ht.length(); j++) if (ht.getString(j).startsWith(date)) hc.add(weekColor(htemp.getDouble(j), wMin, wMax));
+                int[] cols;
+                if (hc.size() >= 2) { cols = new int[hc.size()]; for (int j = 0; j < cols.length; j++) cols[j] = hc.get(j); }
+                else cols = new int[]{weekColor(lo, wMin, wMax), weekColor(hi, wMin, wMax)};
                 View bar = new View(this);
-                GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                        new int[]{Weather.tempColor(lo), Weather.tempColor(hi)});
+                GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, cols);
                 gd.setCornerRadius(4 * k);
                 bar.setBackground(gd);
-                float l = (float) ((lo - wMin) / span), r = (float) ((hi - wMin) / span);
-                FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(Math.max(px(8), px(190 * (r - l))), px(8),
-                        Gravity.START | Gravity.BOTTOM);
-                blp.leftMargin = px(20 + 190 * l);
+                FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(px(190), px(8), Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
                 blp.bottomMargin = px(56);
                 col.addView(bar, blp);
                 v.addView(col, at(x, 420, 230, 196));
@@ -1563,14 +1749,28 @@ public class HomeActivity extends Activity {
         showOverlay(dim, first, onBack);
     }
 
+    static boolean switching;
+
     void confirmOldMenu() {
         List<String[]> items = new ArrayList<>();
         List<Runnable> runs = new ArrayList<>();
         items.add(new String[]{"Ja, skift til den gamle menu"});
-        runs.add(() -> { Prefs.setNewMode(this, false); Router.go(this); });
+        runs.add(() -> {
+            if (switching) return; // already on its way: a second press must not start it again
+            switching = true;
+            // stays on screen the whole time (about a minute of nothing visible otherwise: parents would press again)
+            showToast("Skifter til den gamle menu… vent venligst, det tager omkring et minut", 0);
+            Switcher.revert(this, (ok, msg) -> {
+                switching = false;
+                if (!ok) { showToast("Kunne ikke skifte: " + msg, 8000); return; }
+                showToast("Den gamle menu åbner nu", 3000);
+                Prefs.setNewMode(this, false);
+                Router.go(this);
+            });
+        });
         items.add(new String[]{"Nej, bliv her"});
         runs.add(() -> util.getChildAt(2).requestFocus());
-        menu("Skift til den gamle menu? (Du kan komme tilbage med appen \"Ny menu\")", items, runs,
+        menu("Skift til den gamle menu? Alt sættes tilbage som før. (Du kan komme tilbage med appen \"Ny menu\")", items, runs,
                 () -> util.getChildAt(2).requestFocus());
     }
 
@@ -1676,21 +1876,77 @@ public class HomeActivity extends Activity {
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setBackground(round(0xCC000000, 24 * k));
         panel.setPadding(px(24), px(24), px(24), px(24));
+        // header: title left, a small cogwheel right that opens all settings and shows its label when focused
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
         TextView t = text("Indstillinger", 32, Color.WHITE, true);
-        t.setPadding(px(4), 0, 0, px(18));
-        panel.addView(t);
+        t.setPadding(px(4), 0, 0, 0);
+        head.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout all = new LinearLayout(this);
+        all.setFocusable(true);
+        all.setGravity(Gravity.CENTER_VERTICAL);
+        all.setBackground(round(TILE_BG, 32 * k));
+        all.setMinimumWidth(px(64));
+        all.setPadding(px(14), 0, px(14), 0);
+        TextView allT = text("Alle indstillinger", 24, TEXT_FOCUSED, true);
+        allT.setShadowLayer(0, 0, 0, 0);
+        allT.setPadding(px(6), 0, px(12), 0);
+        allT.setVisibility(View.GONE);
+        all.addView(allT);
+        ImageView allI = new ImageView(this);
+        allI.setImageResource(R.drawable.ic_settings);
+        allI.setColorFilter(TEXT);
+        all.addView(allI, new LinearLayout.LayoutParams(px(36), px(36)));
+        all.setOnClickListener(x -> launch(new Intent(Settings.ACTION_SETTINGS)));
+        all.setOnFocusChangeListener((x, has) -> {
+            x.setBackground(round(has ? FOCUS_BG : TILE_BG, 32 * k));
+            allI.setColorFilter(has ? TEXT_FOCUSED : TEXT);
+            allT.setVisibility(has ? View.VISIBLE : View.GONE);
+        });
+        head.addView(all, new LinearLayout.LayoutParams(-2, px(64)));
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-1, -2);
+        hlp.bottomMargin = px(14);
+        hlp.rightMargin = px(7);
+        panel.addView(head, hlp);
         GridLayout g = new GridLayout(this);
         g.setColumnCount(2);
         final LinearLayout[] wifiTile = new LinearLayout[1]; // so the toggle can relabel itself
+        final LinearLayout[] spotTile = new LinearLayout[1];
         Object[][] tiles = {
                 {R.drawable.ic_speaker, "Genopret lyd", (Runnable) () -> { closeOverlay(); fixSound(); }},
-                {R.drawable.ic_speaker, "Wi-Fi-lydstyrke: " + (AudioRoute.wifiVolume(this) ? "til" : "fra"), (Runnable) () -> {
+                {R.drawable.ic_speaker, "Wi-Fi lydkontrol: " + (AudioRoute.wifiVolume(this) ? "til" : "fra"), (Runnable) () -> {
                     boolean on = !AudioRoute.wifiVolume(this);
                     AudioRoute.setWifiVolume(this, on);
-                    if (wifiTile[0] != null) ((TextView) wifiTile[0].getChildAt(1)).setText("Wi-Fi-lydstyrke: " + (on ? "til" : "fra"));
-                    showToast(on ? "Wi-Fi-lydstyrke: til (hurtig, hvert tryk tæller)" : "Wi-Fi-lydstyrke: fra (lydstyrken går over HDMI)", 3500); }},
-                {R.drawable.ic_moon, "Pauseskærm", (Runnable) () -> { closeOverlay();
-                    launch(cmp("com.android.systemui", "com.android.systemui.Somnambulator")); }},
+                    if (wifiTile[0] != null) ((TextView) wifiTile[0].getChildAt(1)).setText("Wi-Fi lydkontrol: " + (on ? "til" : "fra"));
+                    showToast(on ? "Wi-Fi lydkontrol: til (hurtig, hvert tryk tæller)" : "Wi-Fi lydkontrol: fra (lydstyrken går over HDMI)", 3500); }},
+                {R.drawable.ic_moon, "Pauseskærm", (Runnable) () -> { // closes itself after the fade (below)
+                    // the menu's tiles and buttons (and the panel) fade out briefly first, instead of vanishing under
+                    // the screensaver (user). Started from this window, as before, with no window animation: handing
+                    // the start to the menu behind the panel made two window changes = two black flashes (user)
+                    HomeActivity h = panelOnly() ? (homeRef == null ? null : homeRef.get()) : this;
+                    if (h != null && !h.stopped) {
+                        for (View c : h.calmViews()) c.animate().alpha(0).setStartDelay(0).setDuration(ICON_FADE_OUT).start();
+                        // the photo stays: the screensaver opens on the very same photo at the same brightness, so
+                        // the switch is invisible (user); black only on the way back to the menu
+                        h.ui.postDelayed(() -> { // the screensaver never came: tiles back
+                            if (h.stopped || HjemDream.running) return;
+                            for (View c : h.calmViews()) c.animate().alpha(1).setStartDelay(0).setDuration(ICON_FADE_IN).start();
+                        }, 4000);
+                    }
+                    overlay.animate().alpha(0).setDuration(ICON_FADE_OUT).start();
+                    ui.postDelayed(() -> {
+                        HjemDream.blackStartAt = SystemClock.uptimeMillis();
+                        try {
+                            startActivity(cmp("com.android.systemui", "com.android.systemui.Somnambulator")
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION),
+                                    android.app.ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle());
+                        } catch (Exception e) { showToast("Kunne ikke åbne", 2500); }
+                        if (panelOnly()) {
+                            // the panel (already faded out) closes only once the screensaver is up: closing it at the
+                            // same moment sometimes gave a black flash (user); no closing animation either
+                            ui.postDelayed(() -> { closeOverlay(); overlay.setAlpha(1); finish(); overridePendingTransition(0, 0); }, 1500);
+                        } else { closeOverlay(); overlay.setAlpha(1); }
+                    }, ICON_FADE_OUT); }},
                 {R.drawable.ic_input, "Indgange", (Runnable) () -> { closeOverlay();
                     if (panelOnly()) startActivity(new Intent(this, HomeActivity.class).putExtra("inputs", true)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -1703,12 +1959,11 @@ public class HomeActivity extends Activity {
                         cmp("com.sony.dtv.configsettings", "com.sony.dtv.configsettings.SoundSettingActivity"),
                         new Intent(Settings.ACTION_SOUND_SETTINGS))},
                 {R.drawable.ic_wifi, "Wi-Fi", (Runnable) () -> launch(new Intent(Settings.ACTION_WIFI_SETTINGS))},
-                {R.drawable.ic_bluetooth, "Bluetooth", (Runnable) () -> launch(
-                        new Intent("android.settings.BLUETOOTH_SETTINGS"),
-                        cmp("com.android.tv.settings", "com.android.tv.settings.connectivity.ConnectivityActivity"),
-                        new Intent(Settings.ACTION_SETTINGS))},
-                {R.drawable.ic_accessibility, "Hjælpefunktioner", (Runnable) () -> launch(
-                        new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))},
+                {R.drawable.ic_music, "Spotify: " + (NowPlaying.shown(this) ? "vis" : "skjul"), (Runnable) () -> {
+                    boolean on = !NowPlaying.shown(this);
+                    NowPlaying.setShown(this, on);
+                    if (spotTile[0] != null) ((TextView) spotTile[0].getChildAt(1)).setText("Spotify: " + (on ? "vis" : "skjul"));
+                    showToast(on ? "Sangen der spiller vises nederst" : "Sangen der spiller vises ikke", 2500); }},
         };
         View first = null;
         for (Object[] tile : tiles) {
@@ -1718,16 +1973,11 @@ public class HomeActivity extends Activity {
             lp.height = px(108);
             lp.setMargins(px(7), px(7), px(7), px(7));
             g.addView(b, lp);
-            if (((String) tile[1]).startsWith("Wi-Fi-lydstyrke")) wifiTile[0] = (LinearLayout) b;
+            if (((String) tile[1]).startsWith("Wi-Fi lydkontrol")) wifiTile[0] = (LinearLayout) b;
+            if (((String) tile[1]).startsWith("Spotify:")) spotTile[0] = (LinearLayout) b;
             if (first == null) first = b;
         }
         panel.addView(g);
-        View all = qpTile(R.drawable.ic_settings, "Alle indstillinger",
-                () -> launch(new Intent(Settings.ACTION_SETTINGS)), 494);
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(px(494), px(108));
-        alp.leftMargin = px(7);
-        alp.topMargin = px(7);
-        panel.addView(all, alp);
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(px(560), -2, Gravity.TOP | Gravity.END);
         plp.topMargin = px(32);
         plp.rightMargin = px(48);

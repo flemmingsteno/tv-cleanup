@@ -16,6 +16,16 @@ final class Net {
 
     static byte[] get(String url) throws Exception { return request(url, null, null); }
 
+    /** Is there a working internet connection right now? */
+    @SuppressWarnings("deprecation")
+    static boolean online(android.content.Context c) {
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
+            android.net.NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
+            return nc != null && nc.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        } catch (Exception e) { return true; }
+    }
+
     static byte[] request(String url, byte[] body, String contentType) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(10000);

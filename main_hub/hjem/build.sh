@@ -24,9 +24,17 @@ if [ "$1" = install ]; then
   WAS_HOME=$(adb -s ${TV:-192.168.50.82:5555} shell dumpsys activity activities | grep -m1 ResumedActivity | grep -c local.tv.hjem || true)
   # Updating Hjem kills its screensaver; if the TV has been idle past its timeout it then goes to sleep. Remember and restore.
   WAS_DREAMING=$(adb -s ${TV:-192.168.50.82:5555} shell dumpsys power | grep -c 'mWakefulness=Dreaming' || true)
+  # The update kills Hjem and Android puts the previous task in front: Sony's TV app on HDMI 1 then sent the PS5
+  # a CEC "Play" and woke it (2026-12-09). If Sony's TV app is only waiting in the background, remove its task first.
+  if [ "$WAS_HOME" = 1 ] || [ "$WAS_DREAMING" = 1 ]; then
+    for sid in $(adb -s ${TV:-192.168.50.82:5555} shell am stack list | awk '/^Stack id=/{split($2,a,"=");id=a[2]} /com.sony.dtv.tvx.*visible=false/{print id}'); do
+      adb -s ${TV:-192.168.50.82:5555} shell am stack remove "$sid" || true
+    done
+  fi
   adb -s ${TV:-192.168.50.82:5555} install -r Hjem.apk
   adb -s ${TV:-192.168.50.82:5555} shell pm grant local.tv.hjem android.permission.DUMP || true  # hold-to-repeat volume
   adb -s ${TV:-192.168.50.82:5555} shell pm grant local.tv.hjem android.permission.WRITE_SECURE_SETTINGS || true  # Wi-Fi volume with HDMI
+  adb -s ${TV:-192.168.50.82:5555} shell cmd notification allow_listener local.tv.hjem/local.tv.hjem.NowListener || true  # now playing from TV apps
   # an update unbinds the settings-button service: switch it off and on again
   adb -s ${TV:-192.168.50.82:5555} shell settings put secure enabled_accessibility_services '""'
   sleep 1

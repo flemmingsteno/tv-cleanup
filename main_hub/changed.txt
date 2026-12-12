@@ -31,5 +31,6 @@ com.sony.dtv.broadcastservicesetup  # 2026-12-09 no antenna: channel setup servi
 com.sony.dtv.broadcastclock.broadcastrequirementcontrol  # 2026-12-09 no antenna: broadcast clock
 com.sony.dtv.broadcastclock.clocksyncservice  # 2026-12-09 no antenna: clock from broadcast (network time used)
 com.sony.dtv.tvinput.tuner  # 2026-12-09 no antenna: tuner TV input (TV-kanaler)
+com.sony.dtv.livingfit  # 2026-12-12 Sony ambient/"living" display app + smart-home media link + tips: never on screen, 310 MB (user: disable; smart home not used)
 2026-12-09 com.spocky.projengmenu  UNINSTALLED (adb uninstall; reinstall from Play Store if ever needed) - user: remove Projectivy, Hjem is home
 2026-12-09 setting system dim_screen 0 (was 1) - user: no dimming before the screensaver

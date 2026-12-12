@@ -24,7 +24,10 @@ import java.util.regex.Pattern;
 final class VolumeHold {
     static final String TAG = "HjemHold";
     static final long HOLD_DELAY = 500, POLL = 100;
-    static final float RATE0 = 2f, ACCEL = 0.5f; // steps/s, steps/s per s (user's pick)
+    /** One hold: at most 4 s / 25 steps (was 15 s, enough to reach 100 from anywhere). */
+    static final long MAX_HOLD_MS = 4000;
+    static final int MAX_STEPS = 25;
+    static final float RATE0 = 4f, ACCEL = 1f; // steps/s, steps/s per s (user: doubled from 2 / 0.5, Dec 9)
 
     final Context ctx;
     final AudioManager am;
@@ -40,6 +43,7 @@ final class VolumeHold {
         am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
         poller = thread("vol-hold-poll");
         stepper = thread("vol-hold-step");
+        poller.post(VolumeHold::settle); // resting counts at start
     }
 
     static Handler thread(String name) {
@@ -68,7 +72,13 @@ final class VolumeHold {
             int held = keysDown();
             if (held > 0) heldAt = SystemClock.uptimeMillis();
             else { active = false; stepper.removeCallbacksAndMessages(null); return; } // released / unreadable
-            if (SystemClock.uptimeMillis() - since > 15_000) { active = false; return; } // safety
+            if (SystemClock.uptimeMillis() - since > MAX_HOLD_MS || n >= MAX_STEPS) { // safety: never a runaway
+                active = false;
+                stepper.removeCallbacksAndMessages(null);
+                Log.i(TAG, "hold stopped by the safety limit (" + n + " steps)");
+                settle(); // a count stuck "down" is the resting state from now on
+                return;
+            }
             poller.postDelayed(this, POLL);
         }
     };
@@ -83,7 +93,7 @@ final class VolumeHold {
     final Runnable stepRun = new Runnable() {
         @Override public void run() {
             // only step if the latest reading (at most ~250 ms old) still says "held": never runs on after release
-            if (!active || SystemClock.uptimeMillis() - heldAt > 250) return;
+            if (!active || SystemClock.uptimeMillis() - heldAt > 250 || n >= MAX_STEPS) return;
             n++;
             step();
             scheduleNext();
@@ -98,28 +108,64 @@ final class VolumeHold {
         } catch (Exception e) { Log.w(TAG, "step: " + e); }
     }
 
-    static final Pattern DOWN = Pattern.compile("KeyDowns: (\\d+)");
+    static final Pattern DEV = Pattern.compile("^\\s*Device (-?\\d+):", Pattern.MULTILINE),
+            DOWN = Pattern.compile("KeyDowns: (\\d+)");
 
-    /** Sum of "KeyDowns" over all input devices; -1 if the status can't be read (permission missing). */
+    /** Each input device's "keys down" count when nothing is held. A count stuck above 0 (a Bluetooth remote that
+     *  lost a key-up, e.g. going to sleep mid-press) used to look like a held key forever: one short press then ran
+     *  the volume up for the whole safety time, to 100 (suspected cause of the parents' jumps). Now only counts
+     *  ABOVE the device's resting count mean "held"; resting counts are refreshed whenever a hold ends. */
+    static final java.util.Map<String, Integer> rest = new java.util.HashMap<>();
+
+    /** Keys held beyond the resting counts (0 = none); -1 if the status can't be read. */
     static int keysDown() {
+        java.util.Map<String, Integer> now = readDowns();
+        if (now == null) return -1;
+        int n = 0;
+        synchronized (rest) {
+            for (java.util.Map.Entry<String, Integer> e : now.entrySet()) {
+                Integer r = rest.get(e.getKey());
+                n += Math.max(0, e.getValue() - (r == null ? 0 : r));
+            }
+        }
+        return n;
+    }
+
+    /** After a hold (or at start): whatever is "down" now while nobody holds a key is the resting state. */
+    static void settle() {
+        java.util.Map<String, Integer> now = readDowns();
+        if (now == null) return;
+        synchronized (rest) { rest.clear(); rest.putAll(now); }
+        int stuck = 0;
+        for (int v : now.values()) stuck += v;
+        if (stuck > 0) Log.i(TAG, "input devices report " + stuck + " key(s) down at rest: ignored from now on");
+    }
+
+    /** Device id -> its "KeyDowns" count, from the input service's status; null if unreadable. */
+    static java.util.Map<String, Integer> readDowns() {
         try {
             IBinder b = (IBinder) Class.forName("android.os.ServiceManager")
                     .getMethod("getService", String.class).invoke(null, "input");
-            if (b == null) return -1;
+            if (b == null) return null;
             ParcelFileDescriptor[] p = ParcelFileDescriptor.createPipe();
             b.dumpAsync(p[1].getFileDescriptor(), new String[0]);
             p[1].close();
             String out;
             try (FileInputStream in = new FileInputStream(p[0].getFileDescriptor())) { out = Net.str(Net.readAll(in)); }
             p[0].close();
-            Matcher m = DOWN.matcher(out);
-            int n = 0;
-            boolean any = false;
-            while (m.find()) { any = true; n += Integer.parseInt(m.group(1)); }
-            return any ? n : -1;
+            java.util.Map<String, Integer> res = new java.util.HashMap<>();
+            // walk the dump once: each "KeyDowns" belongs to the last "Device N:" line above it
+            Matcher d = DEV.matcher(out), k = DOWN.matcher(out);
+            String dev = "?";
+            boolean more = d.find();
+            while (k.find()) {
+                while (more && d.start() < k.start()) { dev = d.group(1); more = d.find(); }
+                res.put(dev, Integer.parseInt(k.group(1)));
+            }
+            return res.isEmpty() ? null : res;
         } catch (Throwable e) {
             Log.w(TAG, "keysDown: " + e);
-            return -1;
+            return null;
         }
     }
 }
